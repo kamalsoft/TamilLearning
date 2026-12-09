@@ -14,7 +14,7 @@ function Cell({ l, onPick, selected }: { l: Letter; onPick: (l: Letter) => void;
   return (
     <button type="button" className="glyph-cell" aria-pressed={selected} aria-label={l.glyph} onClick={() => onPick(l)}>
       <span className="g" aria-hidden="true">{l.glyph}</span>
-      {l.length && <span className="r">{l.length === "short" ? "short" : "long"}</span>}
+      {l.length && <span className="r">{l.length}</span>}
     </button>
   );
 }

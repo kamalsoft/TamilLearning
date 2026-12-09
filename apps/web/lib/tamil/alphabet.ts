@@ -4,14 +4,14 @@
 
 export type LetterKind = "uyir" | "mei" | "uyirmei" | "aytham";
 export type ConsonantGroup = "வல்லினம்" | "மெல்லினம்" | "இடையினம்";
-export type VowelLength = "short" | "long";
+export type VowelLength = "short" | "long" | "diphthong";
 
 export interface Letter {
   id: string;
   glyph: string;
   kind: LetterKind;
   romanization: string;
-  // Uyir: short or long vowel (as the reference chart labels it).
+  // Uyir: short, long, or diphthong (ஐ, ஔ), following the Wikipedia article.
   length?: VowelLength;
   // Mei: the consonant group (வல்லினம் hard, மெல்லினம் soft, இடையினம் in-between).
   group?: ConsonantGroup;
@@ -32,10 +32,10 @@ export const VOWELS: { glyph: string; sign: string; roman: string; length: Vowel
   { glyph: "ஊ", sign: "ூ", roman: "ū", length: "long" },
   { glyph: "எ", sign: "ெ", roman: "e", length: "short" },
   { glyph: "ஏ", sign: "ே", roman: "ē", length: "long" },
-  { glyph: "ஐ", sign: "ை", roman: "ai", length: "long" },
+  { glyph: "ஐ", sign: "ை", roman: "ai", length: "diphthong" },
   { glyph: "ஒ", sign: "ொ", roman: "o", length: "short" },
   { glyph: "ஓ", sign: "ோ", roman: "ō", length: "long" },
-  { glyph: "ஔ", sign: "ௌ", roman: "au", length: "long" },
+  { glyph: "ஔ", sign: "ௌ", roman: "au", length: "diphthong" },
 ];
 
 // Column order of the reference uyirmei table: hard, soft, in-between groups.

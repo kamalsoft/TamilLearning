@@ -31,10 +31,11 @@ describe("247-letter chart", () => {
 });
 
 describe("matches the reference chart", () => {
-  it("vowels: 5 short and 7 long", () => {
+  it("vowels: 5 short, 5 long, and the 2 diphthongs ஐ ஔ", () => {
     const uyir = ALPHABET.filter((l) => l.kind === "uyir");
     expect(uyir.filter((l) => l.length === "short").map((l) => l.glyph)).toEqual(["அ", "இ", "உ", "எ", "ஒ"]);
-    expect(uyir.filter((l) => l.length === "long")).toHaveLength(7);
+    expect(uyir.filter((l) => l.length === "long").map((l) => l.glyph)).toEqual(["ஆ", "ஈ", "ஊ", "ஏ", "ஓ"]);
+    expect(uyir.filter((l) => l.length === "diphthong").map((l) => l.glyph)).toEqual(["ஐ", "ஔ"]);
   });
 
   it("mei: three groups of six, in the reference order", () => {
