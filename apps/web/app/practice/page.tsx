@@ -7,7 +7,7 @@ import { ALPHABET, KIND_LABELS, type LetterKind } from "@/lib/tamil/alphabet";
 import { grade, pickSession } from "@/lib/practice/leitner";
 import { buildQuestion, type Question } from "@/lib/practice/quiz";
 import type { Letter } from "@/lib/tamil/alphabet";
-import { speakTamil } from "@/lib/speech";
+import { speakTamil } from "@/lib/audio/speech";
 
 const SESSION_SIZE = 10;
 const KINDS: LetterKind[] = ["uyir", "mei", "uyirmei", "aytham"];

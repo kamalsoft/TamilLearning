@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useProfile } from "@/components/ProfileProvider";
 import { CATEGORIES, DEMO_WORDS } from "@/lib/vocab/seed";
 import { searchWords, type SearchMode } from "@/lib/vocab/search";
-import { speakTamil } from "@/lib/speech";
+import { speakTamil } from "@/lib/audio/speech";
 
 const MODES: [SearchMode, string][] = [["any", "Any"], ["tamil", "Tamil"], ["meaning", "Meaning"]];
 

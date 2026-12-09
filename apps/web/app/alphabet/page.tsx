@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ALPHABET, KIND_LABELS, type Letter, type LetterKind } from "@/lib/tamil/alphabet";
-import { speakTamil } from "@/lib/speech";
+import { speakTamil } from "@/lib/audio/speech";
 
 const TABS: LetterKind[] = ["uyir", "mei", "uyirmei", "aytham"];
 

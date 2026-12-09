@@ -7,7 +7,7 @@ import { grade, pickSession } from "@/lib/practice/leitner";
 import { buildWordQuestion } from "@/lib/practice/word-quiz";
 import type { Question } from "@/lib/practice/quiz";
 import { DEMO_WORDS, type WordEntry } from "@/lib/vocab/seed";
-import { speakTamil } from "@/lib/speech";
+import { speakTamil } from "@/lib/audio/speech";
 
 const SESSION_SIZE = 8;
 const key = (w: WordEntry) => `word:${w.id}`;

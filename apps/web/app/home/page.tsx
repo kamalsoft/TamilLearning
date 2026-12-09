@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useProfile } from "@/components/ProfileProvider";
 import { DEMO_WORDS } from "@/lib/vocab/seed";
-import { speakTamil } from "@/lib/speech";
+import { speakTamil } from "@/lib/audio/speech";
 
 const PATHS = [
   { name: "Discover Tamil", desc: "Letters and sounds · practice", href: "/alphabet", live: true },
