@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useProfile } from "@/components/ProfileProvider";
 import { ALPHABET, KIND_LABELS, type LetterKind } from "@/lib/tamil/alphabet";
@@ -8,6 +9,7 @@ import { grade, pickSession } from "@/lib/srs/sm2";
 import { buildQuestion, type Question } from "@/lib/practice/quiz";
 import type { Letter } from "@/lib/tamil/alphabet";
 import { speakTamil } from "@/lib/audio/speech";
+import { ART } from "@/lib/art";
 import { addActiveDay, currentStreak, dayKey } from "@/lib/streak";
 
 const SESSION_SIZE = 10;
@@ -71,6 +73,7 @@ export default function Practice() {
   if (done) {
     return (
       <div className="stack hero">
+        <Image src={done.correct === done.total ? ART.badge.trophy : ART.badge.star} alt="" width={96} height={96} className="art" style={{ margin: "0 auto" }} />
         <h1><span aria-hidden="true">🎉 </span>Practice complete</h1>
         <p>You got {done.correct} of {done.total} right.</p>
         <p className="muted">Letters you miss come back sooner. Letters you know come back less often.</p>

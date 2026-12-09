@@ -5,6 +5,8 @@ import { useProfile } from "@/components/ProfileProvider";
 import { CATEGORIES, DEMO_WORDS } from "@/lib/vocab/seed";
 import { searchWords, type SearchMode } from "@/lib/vocab/search";
 import { speakTamil } from "@/lib/audio/speech";
+import { wordArt } from "@/lib/art";
+import Image from "next/image";
 
 const MODES: [SearchMode, string][] = [["any", "Any"], ["tamil", "Tamil"], ["meaning", "Meaning"]];
 
@@ -49,6 +51,7 @@ export default function Vocabulary() {
       <ul className="grid two" style={{ listStyle: "none", padding: 0 }}>
         {results.map((x) => (
           <li key={x.id} className="card">
+            {wordArt(x.id) && <Image src={wordArt(x.id)!} alt="" width={64} height={64} className="art" style={{ float: "right" }} />}
             <div className="tamil-word tamil" lang="ta">{x.tamil}</div>
             <div>{x.meaning}</div>
             <div className="row muted" style={{ fontSize: "0.85rem", marginTop: 4 }}>

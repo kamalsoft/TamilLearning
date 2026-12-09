@@ -1,6 +1,7 @@
 "use client";
 
 import { EmptyState } from "@/components/EmptyState";
+import { ART } from "@/lib/art";
 import { useState } from "react";
 import passagesFile from "@/content/passages.json";
 import type { PassageRecord } from "@/lib/content/schema";
@@ -21,6 +22,7 @@ export default function Reader() {
     if (passages.length === 0) {
     return (
       <EmptyState
+        art={ART.empty.reading}
         title="Reading"
         body="Short stories and dialogues will appear here. Until then, practise the words you already know."
         links={[{ href: "/words", label: "Vocabulary" }, { href: "/practice/words", label: "Practice words" }]}

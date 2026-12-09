@@ -1,6 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { ART } from "@/lib/art";
 import { useProfile } from "@/components/ProfileProvider";
 import { UI_LANGUAGES, type AgeMode, type Goal, type Proficiency, type UiLanguage } from "@/lib/profile";
 
@@ -11,6 +13,13 @@ const AGE: [AgeMode, string, string][] = [
   ["adults", "Adults", "18+ · goal-led, flexible practice"],
   ["family", "Family", "Mixed · parent/guardian-managed"],
 ];
+const MASCOT: Record<AgeMode, string> = {
+  little: ART.mascot.child,
+  kids: ART.mascot.child,
+  teens: ART.mascot.teen,
+  adults: ART.mascot.adult,
+  family: ART.mascot.adult,
+};
 const PROF: [Proficiency, string][] = [
   ["new", "New to Tamil"],
   ["beginner", "Beginner"],
@@ -54,6 +63,7 @@ export default function Onboarding() {
         {AGE.map(([v, label, hint]) => (
           <label key={v} className="radio-option">
             <input type="radio" name="age" value={v} checked={profile.ageMode === v} onChange={() => update({ ageMode: v })} />
+            <Image src={MASCOT[v]} alt="" width={48} height={48} className="art" />
             <span><strong>{label}</strong><br /><span className="muted">{hint}</span></span>
           </label>
         ))}

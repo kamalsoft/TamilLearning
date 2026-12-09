@@ -1,6 +1,7 @@
 "use client";
 
 import { EmptyState } from "@/components/EmptyState";
+import { ART } from "@/lib/art";
 import sentencesFile from "@/content/sentences.json";
 import { TileBuilder } from "@/components/TileBuilder";
 import { useState } from "react";
@@ -13,6 +14,7 @@ export default function Build() {
     if (sentences.length === 0) {
     return (
       <EmptyState
+        art={ART.empty.builder}
         title="Sentence builder"
         body="Build simple Tamil sentences tile by tile. This is coming soon."
         links={[{ href: "/practice/words", label: "Practice words" }, { href: "/words", label: "Vocabulary" }]}

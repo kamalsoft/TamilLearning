@@ -8,6 +8,7 @@ import { speakTamil } from "@/lib/audio/speech";
 import { ALPHABET } from "@/lib/tamil/alphabet";
 import { summarize } from "@/lib/progress";
 import { currentStreak, dayKey } from "@/lib/streak";
+import { ART } from "@/lib/art";
 
 // Learning path steps. Emoji are decorative (aria-hidden); each step has a text label.
 const PATH = [
@@ -35,6 +36,7 @@ export default function Home() {
 
   return (
     <div className="stack">
+      <div className="banner" style={{ backgroundImage: `url(${ART.homeBanner})` }} aria-hidden="true" />
       <section style={{ padding: 0 }}>
         <h1 className="tamil">வணக்கம்! Welcome back</h1>
         <p className="muted">{greet}</p>

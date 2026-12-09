@@ -1,6 +1,7 @@
 "use client";
 
 import { EmptyState } from "@/components/EmptyState";
+import { ART } from "@/lib/art";
 import { useState } from "react";
 import pairsFile from "@/content/minimal-pairs.json";
 import { buildPairQuestion, isCorrectChoice, type MinimalPair, type PairQuestion } from "@/lib/practice/minimal-pair";
@@ -15,6 +16,7 @@ export default function Pairs() {
     if (pairs.length === 0) {
     return (
       <EmptyState
+        art={ART.empty.pairs}
         title="Listening pairs"
         body="Tell apart similar Tamil sounds by ear. This is coming soon."
         links={[{ href: "/speak", label: "Speaking studio" }, { href: "/alphabet", label: "Alphabet" }]}

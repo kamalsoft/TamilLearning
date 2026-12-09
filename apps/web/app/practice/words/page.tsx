@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useProfile } from "@/components/ProfileProvider";
 import { grade, pickSession } from "@/lib/srs/sm2";
@@ -8,6 +9,7 @@ import { buildWordQuestion, DRILL_MODES, type DrillMode } from "@/lib/practice/w
 import type { Question } from "@/lib/practice/quiz";
 import { DEMO_WORDS, type WordEntry } from "@/lib/vocab/seed";
 import { speakTamil } from "@/lib/audio/speech";
+import { ART } from "@/lib/art";
 import { addActiveDay, currentStreak, dayKey } from "@/lib/streak";
 
 const SESSION_SIZE = 8;
@@ -69,6 +71,7 @@ export default function WordPractice() {
   if (done) {
     return (
       <div className="stack hero">
+        <Image src={done.correct === done.total ? ART.badge.trophy : ART.badge.star} alt="" width={96} height={96} className="art" style={{ margin: "0 auto" }} />
         <h1><span aria-hidden="true">🎉 </span>Word practice complete</h1>
         <p>You got {done.correct} of {done.total} right.</p>
         <div className="row" style={{ justifyContent: "center" }}>
