@@ -30,5 +30,5 @@ export function buildChoice<T extends { id: string }>(
 
 // Question: "which glyph is this sound?"
 export function buildQuestion(target: Letter, pool: Letter[], rng: () => number, count = 3): Question<Letter> {
-  return buildChoice(target, pool, (l) => l.romanization, rng, count);
+  return buildChoice(target, pool, (l) => l.glyph, rng, count);
 }

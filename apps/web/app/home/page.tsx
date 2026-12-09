@@ -47,7 +47,7 @@ export default function Home() {
         <div style={{ flex: 1 }}>
           <p className="muted" style={{ margin: 0 }}>Today&apos;s word <span className="badge demo">Demo · unreviewed</span></p>
           <p className="tamil-word tamil" lang="ta">{word.tamil}</p>
-          <p style={{ margin: 0 }}>{word.translit} — {word.meaning}</p>
+          <p style={{ margin: 0 }}>{word.meaning}</p>
         </div>
         <button type="button" className="btn" aria-label={`Hear ${word.tamil}`} onClick={() => speakTamil(word.tamil)}>
           Hear

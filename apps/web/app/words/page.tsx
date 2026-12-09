@@ -6,7 +6,7 @@ import { CATEGORIES, DEMO_WORDS } from "@/lib/vocab/seed";
 import { searchWords, type SearchMode } from "@/lib/vocab/search";
 import { speakTamil } from "@/lib/speech";
 
-const MODES: [SearchMode, string][] = [["any", "Any"], ["tamil", "Tamil"], ["transliteration", "Transliteration"], ["meaning", "Meaning"]];
+const MODES: [SearchMode, string][] = [["any", "Any"], ["tamil", "Tamil"], ["meaning", "Meaning"]];
 
 export default function Vocabulary() {
   const { profile, update } = useProfile();
@@ -28,7 +28,7 @@ export default function Vocabulary() {
       <div className="row">
         <label style={{ flex: "1 1 240px" }}>
           <span className="sr-only">Search words</span>
-          <input className="input" type="search" placeholder="Search Tamil, romanization or meaning" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input className="input" type="search" placeholder="Search Tamil or meaning" value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
         <label>
           <span className="sr-only">Search in</span>
@@ -51,7 +51,7 @@ export default function Vocabulary() {
           <li key={x.id} className="card word-tile">
             <div style={{ flex: 1 }}>
               <div className="tamil-word tamil" lang="ta">{x.tamil}</div>
-              <div>{x.translit} — {x.meaning}</div>
+              <div>{x.meaning}</div>
               <div className="row muted" style={{ fontSize: "0.85rem", marginTop: 4 }}>
                 <span>{x.category}</span><span>· {x.level}</span><span className="badge demo">Demo</span>
               </div>

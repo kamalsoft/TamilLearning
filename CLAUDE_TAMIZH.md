@@ -317,7 +317,9 @@ accessible UI components from this document.
 -   Conventional 247 chart with clear grouping and explanatory labels.
 -   Search and tap-to-hear.
 -   Tap a glyph to open its detail/lesson.
--   Toggle transliteration and pronunciation hints.
+-   Pronunciation hints. (Product decision: romanization is not shown on
+    screen. Letters and words display Tamil script only. Romanization data
+    stays in the code for later use, not in the UI.)
 -   Zoom-friendly grid and printable chart view.
 
 ### 5.5 Letter detail / lesson

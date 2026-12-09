@@ -6,14 +6,14 @@ import { useProfile } from "@/components/ProfileProvider";
 import { ALPHABET, KIND_LABELS, type LetterKind } from "@/lib/tamil/alphabet";
 import { grade, pickSession } from "@/lib/practice/leitner";
 import { buildQuestion, type Question } from "@/lib/practice/quiz";
+import type { Letter } from "@/lib/tamil/alphabet";
 import { speakTamil } from "@/lib/speech";
 
 const SESSION_SIZE = 10;
 const KINDS: LetterKind[] = ["uyir", "mei", "uyirmei", "aytham"];
 
 interface Session {
-  kind: LetterKind;
-  questions: Question[];
+  questions: Question<Letter>[];
   index: number;
   answer: string | null; // chosen letter id
   correct: number;
@@ -33,7 +33,8 @@ export default function Practice() {
     const ids = pickSession(pool.map((l) => l.id), profile.review, Date.now(), SESSION_SIZE);
     const questions = ids.map((id) => buildQuestion(pool.find((l) => l.id === id)!, distractors, Math.random));
     setDone(null);
-    setSession({ kind, questions, index: 0, answer: null, correct: 0, startedAt: Date.now() });
+    setSession({ questions, index: 0, answer: null, correct: 0, startedAt: Date.now() });
+    speakTamil(questions[0].target.glyph);
   };
 
   const choose = (letterId: string) => {
@@ -41,7 +42,6 @@ export default function Practice() {
     const q = session.questions[session.index];
     const correct = letterId === q.target.id;
     update({ review: grade(profile.review, q.target.id, correct, session.startedAt) });
-    speakTamil(q.target.glyph);
     setSession({ ...session, answer: letterId, correct: session.correct + (correct ? 1 : 0) });
   };
 
@@ -52,7 +52,9 @@ export default function Practice() {
       setSession(null);
       return;
     }
-    setSession({ ...session, index: session.index + 1, answer: null });
+    const nextIndex = session.index + 1;
+    speakTamil(session.questions[nextIndex].target.glyph);
+    setSession({ ...session, index: nextIndex, answer: null });
   };
 
   if (done) {
@@ -73,7 +75,7 @@ export default function Practice() {
     return (
       <div className="stack">
         <h1>Letter practice</h1>
-        <p className="muted">Hear or read a letter&apos;s sound, then pick its glyph. Sessions have {SESSION_SIZE} questions and no timer.</p>
+        <p className="muted">Listen to a letter&apos;s sound, then pick the letter. Sessions have {SESSION_SIZE} questions and no timer.</p>
         <div className="row" role="radiogroup" aria-label="Letter group">
           {KINDS.map((k) => (
             <button key={k} type="button" role="radio" aria-checked={kind === k} className="chip" onClick={() => setKind(k)}>
@@ -90,20 +92,18 @@ export default function Practice() {
 
   const q = session.questions[session.index];
   const answered = session.answer !== null;
-  const chosen = session.questions[session.index].options.find((o) => o.id === session.answer);
+  const chosen = q.options.find((o) => o.id === session.answer);
   const isRight = session.answer === q.target.id;
 
   return (
     <div className="stack">
       <p className="muted" style={{ margin: 0 }}>Question {session.index + 1} of {session.questions.length}</p>
       <div className="card hero">
-        <p className="glyph-hero" aria-hidden="true">{q.target.glyph}</p>
-        <p className="sr-only">Letter sound: {q.target.romanization}</p>
-        <p>Which sound is this letter?</p>
-        <button type="button" className="btn" onClick={() => speakTamil(q.target.glyph)}>Hear again</button>
+        <p>Which letter makes this sound?</p>
+        <button type="button" className="btn primary" onClick={() => speakTamil(q.target.glyph)}>Hear the sound</button>
       </div>
 
-      <div className="grid two" role="group" aria-label="Answer choices">
+      <div className="grid three" role="group" aria-label="Answer choices">
         {q.options.map((o) => {
           const isAnswer = o.id === q.target.id;
           const state = !answered ? "" : isAnswer ? " (correct)" : o.id === session.answer ? " (your choice)" : "";
@@ -111,13 +111,13 @@ export default function Practice() {
             <button
               key={o.id}
               type="button"
-              className="btn"
-              style={{ minHeight: 64, fontSize: "1.1rem" }}
+              className="btn glyph"
+              style={{ minHeight: 88, fontSize: "2.4rem" }}
               disabled={answered && !isAnswer && o.id !== session.answer}
               onClick={() => choose(o.id)}
-              aria-label={`${o.romanization}${state}`}
+              aria-label={`${o.glyph}${state}`}
             >
-              {o.romanization}
+              {o.glyph}
               {answered && isAnswer && <span aria-hidden="true"> ✓</span>}
               {answered && o.id === session.answer && !isAnswer && <span aria-hidden="true"> ✗</span>}
             </button>
@@ -129,10 +129,10 @@ export default function Practice() {
         <section className="card" aria-live="polite">
           <p style={{ margin: 0 }}>
             {isRight
-              ? <strong>Correct. {q.target.glyph} is “{q.target.romanization}”.</strong>
-              : <strong>Not quite. {q.target.glyph} is “{q.target.romanization}”, not “{chosen?.romanization}”.</strong>}
+              ? <strong>Correct. This is {q.target.glyph}.</strong>
+              : <strong>Not quite. This is {q.target.glyph}, not {chosen?.glyph}.</strong>}
           </p>
-          <p className="muted" style={{ fontSize: "0.85rem" }}>Romanization is a draft convention. Sound is from your device voice.</p>
+          <p className="muted" style={{ fontSize: "0.85rem" }}>Sound is from your device voice, not reviewed native audio.</p>
           <div className="row" style={{ justifyContent: "flex-end" }}>
             <button type="button" className="btn primary" onClick={next}>
               {session.index + 1 >= session.questions.length ? "See results" : "Next"}

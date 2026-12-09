@@ -39,7 +39,7 @@ describe("quiz questions", () => {
     const q = buildQuestion(pool[0], pool, seq(0.1, 0.7, 0.3, 0.9, 0.5));
     expect(q.options).toHaveLength(4);
     expect(q.options.some((o) => o.id === pool[0].id)).toBe(true);
-    expect(new Set(q.options.map((o) => o.romanization)).size).toBe(4);
+    expect(new Set(q.options.map((o) => o.glyph)).size).toBe(4);
   });
   it("works for a single-letter kind by drawing distractors from the whole chart", () => {
     const aytham = ALPHABET.find((l) => l.kind === "aytham")!;

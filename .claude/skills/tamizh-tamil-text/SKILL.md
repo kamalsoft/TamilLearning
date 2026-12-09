@@ -15,6 +15,6 @@ Source of truth: `CLAUDE_TAMIZH.md` sections 3, 8, 9.
 - Store transliteration separately from Tamil script. Fold diacritics only for Latin transliteration search, never for Tamil search.
 - Render Tamil with Noto Sans Tamil (`next/font/google`, `subsets: ["tamil"]`). Never render Tamil letterforms in a Latin decorative font.
 - The 247 conventional chart = 12 uyir + 18 mei + 1 aytham + 216 uyirmei (18 × 12). Any change to it must keep that count; `lib/tamil/alphabet.test.ts` enforces it.
-- Romanization is a **draft convention** until a qualified Tamil reviewer signs off. Show it with a visible "draft" label. Do not present it as authoritative pronunciation.
+- Do not display romanization in the UI (product decision). Keep the data field in `lib/` only. Quizzes ask for sounds and show Tamil glyphs as answers.
 - Pronunciation: use the device text-to-speech (`ta-IN`) only, and say so in the UI. Do not claim reviewed native audio.
 - Do not invent etymology, grammar rules, or translations. If unsure, mark the item unreviewed.
