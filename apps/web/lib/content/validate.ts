@@ -79,4 +79,31 @@ export function validatePassages(file: unknown): string[] {
   return errs;
 }
 
+export const SENTENCE_PATTERNS = ["pronoun", "postposition", "tense", "negation", "polite"] as const;
+
+export function validateSentences(file: unknown): string[] {
+  const errs: string[] = [];
+  if (!isObj(file) || file.schemaVersion !== SCHEMA_VERSION || !Array.isArray(file.sentences)) {
+    return [`sentences file: expected { schemaVersion: ${SCHEMA_VERSION}, sentences: [...] }`];
+  }
+  const seen = new Set<string>();
+  file.sentences.forEach((raw, i) => {
+    if (!isObj(raw)) return void errs.push(`sentences[${i}]: must be an object`);
+    const where = `sentence ${String(raw.id)}`;
+    if (!isStr(raw.id) || !ID.test(raw.id)) errs.push(`${where}: id must be lowercase-kebab`);
+    else if (seen.has(raw.id)) errs.push(`${where}: duplicate id`);
+    else seen.add(raw.id);
+    if (!Array.isArray(raw.tiles) || raw.tiles.length < 2 || !raw.tiles.every((t) => typeof t === "string" && TAMIL_ONLY.test(t))) {
+      errs.push(`${where}: tiles must be at least two Tamil strings`);
+    }
+    if (!isStr(raw.translation)) errs.push(`${where}: translation is required`);
+    if (!SENTENCE_PATTERNS.includes(raw.pattern as never)) errs.push(`${where}: pattern must be one of ${SENTENCE_PATTERNS.join(", ")}`);
+    if (!isStr(raw.source ?? "")) errs.push(`${where}: source is required`);
+    if (typeof raw.demo !== "boolean") errs.push(`${where}: demo must be true or false`);
+    if (raw.demo === true && raw.reviewStatus === "reviewed") errs.push(`${where}: demo content cannot be marked reviewed`);
+    if (!REVIEW_STATUSES.includes(raw.reviewStatus as never)) errs.push(`${where}: reviewStatus invalid`);
+  });
+  return errs;
+}
+
 export type { WordsFile, LessonFile };

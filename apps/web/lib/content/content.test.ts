@@ -63,3 +63,18 @@ describe("passages", () => {
     expect(validatePassages(f).some((e: string) => e.includes("Tamil script"))).toBe(true);
   });
 });
+
+import sentencesFile from "@/content/sentences.json";
+import { validateSentences } from "./validate";
+
+describe("sentences", () => {
+  it("sentences.json is valid (empty until reviewed)", () => {
+    expect(validateSentences(sentencesFile)).toEqual([]);
+  });
+  it("requires a known pattern tag and Tamil tiles", () => {
+    const f = { schemaVersion: 1, sentences: [{ id: "s1", tiles: ["hello"], translation: "x", pattern: "other", demo: true, reviewStatus: "unreviewed" }] };
+    const errs = validateSentences(f);
+    expect(errs.some((e: string) => e.includes("pattern"))).toBe(true);
+    expect(errs.some((e: string) => e.includes("tiles"))).toBe(true);
+  });
+});
