@@ -31,6 +31,8 @@ Not verified:
 
 Fixed in this pass: active alphabet tab, desktop wordmark contrast, faded "coming later" cards, one primary action on home, vocabulary card layout and badges, alphabet intro collapsed, sticky onboarding button, radio alignment, practice streak, empty progress hint, untracked skills collapsed, welcome glyph size and halo.
 
+Alphabet chart rebuilt to the 247-letter reference structure (2026-12-09): 12 uyir (short/long), 18 mei in three groups, 216 uyirmei by vowel series, aytham; a vowel-sign guide; word examples with syllable splits from the demo vocabulary. The reference page gives no example words for most letters, so no real-world examples were added. Those need a reviewer.
+
 Open decision:
 - **UI-D1 Default theme.** Default is "System", which shows Palm Leaf to most visitors. The spec's signature theme is Royal Night. Owner to decide.
 
