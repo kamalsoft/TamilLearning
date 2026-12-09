@@ -109,6 +109,26 @@ export default function Settings() {
       </section>
 
       <section className="card stack">
+        <h2>Combined chart</h2>
+        <p className="muted" style={{ margin: 0 }}>How the sweep runs on the combined chart. Press Play sweep on the chart to start it.</p>
+        <p style={{ margin: 0 }}><strong>Pattern</strong></p>
+        <div className="grid three" role="radiogroup" aria-label="Sweep pattern">
+          {([["vertical", "Vertical"], ["horizontal", "Horizontal"], ["diagonal", "Diagonal →"]] as const).map(([v, l]) => (
+            <button key={v} type="button" role="radio" aria-checked={profile.chartPattern === v} className="chip" onClick={() => update({ chartPattern: v })}>{l}</button>
+          ))}
+        </div>
+        <p style={{ margin: 0 }}><strong>Speed</strong></p>
+        <div className="grid three" role="radiogroup" aria-label="Sweep speed">
+          {([[600, "Slow"], [400, "Normal"], [200, "Fast"]] as const).map(([v, l]) => (
+            <button key={v} type="button" role="radio" aria-checked={profile.chartSpeed === v} className="chip" onClick={() => update({ chartSpeed: v })}>{l}</button>
+          ))}
+        </div>
+        <button type="button" className="chip" aria-pressed={profile.chartSpeak} onClick={() => update({ chartSpeak: !profile.chartSpeak })} style={{ width: "fit-content" }}>
+          Speak as it passes
+        </button>
+      </section>
+
+      <section className="card stack">
         <h2>Listen to</h2>
         <p className="muted" style={{ margin: 0 }}>
           Choose the voice every listen button plays. My recordings uses your own recording of a word or letter, and

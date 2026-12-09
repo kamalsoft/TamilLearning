@@ -6,6 +6,7 @@ import { splitSyllables } from "@/lib/tamil/syllables";
 import { DEMO_WORDS } from "@/lib/vocab/seed";
 import { speakTamil } from "@/lib/audio/speech";
 import { PageHeader } from "@/components/PageTemplate";
+import { useProfile } from "@/components/ProfileProvider";
 
 const BY_ID = new Map(ALPHABET.map((l) => [l.id, l]));
 const uyirmei = (consonantRoman: string, vowelRoman: string) => BY_ID.get(`uyirmei:${consonantRoman}:${vowelRoman}`)!;
@@ -13,8 +14,6 @@ const GROUP_HINT: Record<ConsonantGroup, string> = { வல்லினம்: "
 
 type Pattern = "vertical" | "horizontal" | "diagonal";
 type Cell = { r: number; c: number }; // r: vowel row, c: index into the consonants shown
-const PATTERNS: [Pattern, string][] = [["vertical", "Vertical"], ["horizontal", "Horizontal"], ["diagonal", "Diagonal →"]];
-const SPEEDS: [number, string][] = [[600, "Slow"], [400, "Normal"], [200, "Fast"]];
 
 // Each step is one full line of cells: a column, a row, or a diagonal from top-left to bottom-right.
 function buildSteps(pattern: Pattern, rows: number, cols: number): Cell[][] {
@@ -53,9 +52,10 @@ function useWide() {
 export default function CombinedChart() {
   const wide = useWide();
   const [group, setGroup] = useState<ConsonantGroup>("வல்லினம்");
-  const [pattern, setPattern] = useState<Pattern>("vertical");
-  const [speed, setSpeed] = useState(400);
-  const [speak, setSpeak] = useState(false);
+  const { profile } = useProfile();
+  const pattern: Pattern = profile.chartPattern;
+  const speed = profile.chartSpeed;
+  const speak = profile.chartSpeak;
   const [selected, setSelected] = useState<Cell | null>(null);
   const [running, setRunning] = useState(false);
   const [stepIdx, setStepIdx] = useState(-1);
@@ -152,16 +152,6 @@ export default function CombinedChart() {
 
       <div className="chart-controls" role="group" aria-label="Sweep">
         <button type="button" className="btn primary" onClick={running ? stop : play}>{running ? "Stop" : "Play sweep"}</button>
-        {PATTERNS.map(([p, label]) => (
-          <button key={p} type="button" className="chip" aria-pressed={pattern === p} onClick={() => { stop(); setPattern(p); }}>{label}</button>
-        ))}
-        <label className="chart-speed">
-          <span className="sr-only">Speed</span>
-          <select className="select" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
-            {SPEEDS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-          </select>
-        </label>
-        <button type="button" className="chip" aria-pressed={speak} onClick={() => setSpeak((v) => !v)}>Speak as it passes</button>
       </div>
 
       <div className="chart-wrap">
