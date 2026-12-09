@@ -6,7 +6,7 @@ export default function Landing() {
   return (
     <div className="home">
       <div className="home-hero" aria-hidden="true">
-        <div className="home-hero-img" style={{ backgroundImage: `url(${ART.heroSunrise})` }} />
+        <div className="home-hero-img" style={{ backgroundImage: `url(${ART.heroModern})` }} />
       </div>
       <div className="home-center">
         <h1 className="home-title">Learn to read and write Tamil</h1>
