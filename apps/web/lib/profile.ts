@@ -1,5 +1,5 @@
-import type { ReviewState, Card } from "./practice/leitner";
-import { MAX_BOX } from "./practice/leitner";
+import type { ReviewState } from "./srs/sm2";
+import { START_EF } from "./srs/sm2";
 // Pure profile model. Persistence is a per-viewer convenience only (localStorage), not synced state.
 export type AgeMode = "little" | "kids" | "teens" | "adults" | "family";
 export type Proficiency = "new" | "beginner" | "intermediate" | "advanced" | "expert";
@@ -42,13 +42,17 @@ function parseDays(v: unknown): string[] {
   return [...new Set(v.filter((d): d is string => typeof d === "string" && DAY_KEY.test(d)))].sort();
 }
 
+// Stored cards. Older saves used Leitner boxes ({ box, due }); those convert to SM-2 cards.
 function parseReview(v: unknown): ReviewState {
   const out: ReviewState = {};
   if (!v || typeof v !== "object") return out;
-  for (const [id, c] of Object.entries(v as Record<string, unknown>)) {
-    const card = c as Partial<Card> | null;
-    if (card && Number.isInteger(card.box) && card.box! >= 1 && card.box! <= MAX_BOX && typeof card.due === "number") {
-      out[id] = { box: card.box!, due: card.due };
+  for (const [id, raw] of Object.entries(v as Record<string, unknown>)) {
+    const c = raw as Record<string, unknown> | null;
+    if (!c || typeof c.due !== "number") continue;
+    if (typeof c.ef === "number" && typeof c.interval === "number" && typeof c.reps === "number") {
+      out[id] = { ef: c.ef, interval: c.interval, reps: c.reps, due: c.due };
+    } else if (Number.isInteger(c.box) && (c.box as number) >= 1 && (c.box as number) <= 5) {
+      out[id] = { ef: START_EF, interval: 1, reps: c.box as number, due: c.due };
     }
   }
   return out;

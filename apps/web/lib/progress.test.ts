@@ -6,9 +6,9 @@ describe("summarize", () => {
     const now = 1_000;
     const s = summarize(
       {
-        "mei:k": { box: 5, due: 2_000 },
-        "uyir:a": { box: 2, due: 500 },
-        "word:maram": { box: 1, due: 2_000 },
+        "mei:k": { ef: 2.5, interval: 16, reps: 5, due: 2_000 },
+        "uyir:a": { ef: 2.5, interval: 6, reps: 2, due: 500 },
+        "word:maram": { ef: 2.5, interval: 1, reps: 0, due: 2_000 },
       },
       now,
     );

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useProfile } from "@/components/ProfileProvider";
-import { grade, pickSession } from "@/lib/practice/leitner";
-import { buildWordQuestion } from "@/lib/practice/word-quiz";
+import { grade, pickSession } from "@/lib/srs/sm2";
+import { buildWordQuestion, DRILL_MODES, type DrillMode } from "@/lib/practice/word-quiz";
 import type { Question } from "@/lib/practice/quiz";
 import { DEMO_WORDS, type WordEntry } from "@/lib/vocab/seed";
 import { speakTamil } from "@/lib/audio/speech";
@@ -14,6 +14,7 @@ const SESSION_SIZE = 8;
 const key = (w: WordEntry) => `word:${w.id}`;
 
 interface Session {
+  mode: DrillMode;
   questions: Question<WordEntry>[];
   index: number;
   answer: string | null; // chosen word id
@@ -25,22 +26,23 @@ export default function WordPractice() {
   const { profile, update } = useProfile();
   const [session, setSession] = useState<Session | null>(null);
   const [done, setDone] = useState<{ correct: number; total: number } | null>(null);
+  const [mode, setMode] = useState<DrillMode>("tamil-to-meaning");
 
   const start = () => {
     const ids = pickSession(DEMO_WORDS.map(key), profile.review, Date.now(), SESSION_SIZE);
-    const questions = ids.map((id) => buildWordQuestion(DEMO_WORDS.find((w) => key(w) === id)!, DEMO_WORDS, Math.random));
+    const questions = ids.map((id) => buildWordQuestion(DEMO_WORDS.find((w) => key(w) === id)!, DEMO_WORDS, Math.random, mode));
     setDone(null);
-    setSession({ questions, index: 0, answer: null, correct: 0, startedAt: Date.now() });
+    setSession({ mode, questions, index: 0, answer: null, correct: 0, startedAt: Date.now() });
+    if (mode === "listening-to-meaning") speakTamil(questions[0].target.tamil);
   };
 
   const choose = (wordId: string) => {
     if (!session || session.answer) return;
     const q = session.questions[session.index];
     const correct = wordId === q.target.id;
-    const today = dayKey(new Date());
     update({
       review: grade(profile.review, key(q.target), correct, session.startedAt),
-      activeDays: addActiveDay(profile.activeDays, today),
+      activeDays: addActiveDay(profile.activeDays, dayKey(new Date())),
     });
     speakTamil(q.target.tamil);
     setSession({ ...session, answer: wordId, correct: session.correct + (correct ? 1 : 0) });
@@ -53,6 +55,8 @@ export default function WordPractice() {
       setSession(null);
       return;
     }
+    const following = session.questions[session.index + 1];
+    if (session.mode === "listening-to-meaning") speakTamil(following.target.tamil);
     setSession({ ...session, index: session.index + 1, answer: null });
   };
 
@@ -73,8 +77,15 @@ export default function WordPractice() {
     return (
       <div className="stack">
         <h1>Word practice</h1>
-        <p className="muted">Read a word, then pick its meaning. {SESSION_SIZE} questions, no timer.</p>
+        <p className="muted">Pick a drill type. {SESSION_SIZE} questions, no timer.</p>
         <p className="notice"><span className="badge demo">Demo · unreviewed</span> Words and meanings come from the demo seed.</p>
+        <div className="row" role="radiogroup" aria-label="Drill type">
+          {DRILL_MODES.map((m) => (
+            <button key={m.mode} type="button" role="radio" aria-checked={mode === m.mode} className="chip" onClick={() => setMode(m.mode)}>
+              {m.label}
+            </button>
+          ))}
+        </div>
         <div className="row">
           <button type="button" className="btn primary" onClick={start}>Start practice</button>
         </div>
@@ -85,14 +96,20 @@ export default function WordPractice() {
   const q = session.questions[session.index];
   const answered = session.answer !== null;
   const chosen = q.options.find((o) => o.id === session.answer);
+  const optionText = (w: WordEntry) => (session.mode === "meaning-to-tamil" ? w.tamil : w.meaning);
+  const optionClass = session.mode === "meaning-to-tamil" ? "tamil" : "";
 
   return (
     <div className="stack">
       <p className="muted" style={{ margin: 0 }}>Question {session.index + 1} of {session.questions.length}</p>
       <div className="card hero">
-        <p className="tamil" style={{ fontSize: "2.4rem", fontWeight: 700, margin: 0 }} lang="ta">{q.target.tamil}</p>
-        <p>What does this word mean?</p>
-        <button type="button" className="btn" onClick={() => speakTamil(q.target.tamil)}>Hear again</button>
+        {session.mode === "tamil-to-meaning" && (
+          <p className="tamil" style={{ fontSize: "2.4rem", fontWeight: 700, margin: 0 }} lang="ta">{q.target.tamil}</p>
+        )}
+        {session.mode === "meaning-to-tamil" && <p style={{ fontSize: "1.3rem", margin: 0 }}>“{q.target.meaning}”</p>}
+        {session.mode === "listening-to-meaning" && <p style={{ margin: 0 }}>Listen, then pick the meaning.</p>}
+        <p>{session.mode === "meaning-to-tamil" ? "Which Tamil word means this?" : "What does this word mean?"}</p>
+        <button type="button" className="btn" onClick={() => speakTamil(q.target.tamil)}>Hear word</button>
       </div>
 
       <div className="grid two" role="group" aria-label="Answer choices">
@@ -102,12 +119,12 @@ export default function WordPractice() {
             <button
               key={o.id}
               type="button"
-              className="btn"
+              className={`btn ${optionClass}`}
               style={{ minHeight: 64 }}
               disabled={answered && !isAnswer && o.id !== session.answer}
               onClick={() => choose(o.id)}
             >
-              {o.meaning}
+              {optionText(o)}
               {answered && isAnswer && <span aria-hidden="true"> ✓</span>}
               {answered && o.id === session.answer && !isAnswer && <span aria-hidden="true"> ✗</span>}
             </button>
@@ -120,7 +137,7 @@ export default function WordPractice() {
           <p style={{ margin: 0 }}>
             {chosen?.id === q.target.id
               ? <strong>Correct. {q.target.tamil} means “{q.target.meaning}”.</strong>
-              : <strong>Not quite. {q.target.tamil} means “{q.target.meaning}”, not “{chosen?.meaning}”.</strong>}
+              : <strong>Not quite. {q.target.tamil} means “{q.target.meaning}”, not “{chosen && optionText(chosen)}”.</strong>}
           </p>
           <p className="muted" style={{ fontSize: "0.85rem" }}>Demo meaning, not verified by a reviewer.</p>
           <div className="row" style={{ justifyContent: "flex-end" }}>

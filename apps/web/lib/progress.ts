@@ -1,5 +1,4 @@
-import type { ReviewState } from "./practice/leitner";
-import { MAX_BOX } from "./practice/leitner";
+import type { ReviewState } from "./srs/sm2";
 import { ALPHABET } from "./tamil/alphabet";
 import { DEMO_WORDS } from "./vocab/seed";
 
@@ -10,10 +9,13 @@ export interface Tally {
   total: number;
 }
 
+// "Strong" = recalled correctly this many times in a row.
+const STRONG_REPS = 5;
+
 const tally = (ids: string[], review: ReviewState, now: number): Tally => ({
   total: ids.length,
   started: ids.filter((id) => review[id]).length,
-  strong: ids.filter((id) => review[id]?.box === MAX_BOX).length,
+  strong: ids.filter((id) => (review[id]?.reps ?? 0) >= STRONG_REPS).length,
   due: ids.filter((id) => review[id] && review[id].due <= now).length,
 });
 

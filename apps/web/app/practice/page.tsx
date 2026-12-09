@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useProfile } from "@/components/ProfileProvider";
 import { ALPHABET, KIND_LABELS, type LetterKind } from "@/lib/tamil/alphabet";
-import { grade, pickSession } from "@/lib/practice/leitner";
+import { grade, pickSession } from "@/lib/srs/sm2";
 import { buildQuestion, type Question } from "@/lib/practice/quiz";
 import type { Letter } from "@/lib/tamil/alphabet";
 import { speakTamil } from "@/lib/audio/speech";
