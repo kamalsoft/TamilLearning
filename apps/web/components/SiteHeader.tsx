@@ -7,7 +7,7 @@ import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { ART } from "@/lib/art";
 
 // One header for every page: the logo, icon links to the main sections, the learning-style switcher, and the start action.
-// Each icon link keeps its name for screen readers and shows it as a tooltip.
+// Each link shows its icon with its name.
 const NAV = [
   { href: "/home", label: "Home", icon: "🏠" },
   { href: "/alphabet", label: "Letters", icon: "🔤" },
@@ -28,15 +28,8 @@ export function SiteHeader() {
       </Link>
       <nav aria-label="Main" className="site-nav">
         {NAV.map((n) => (
-          <Link
-            key={n.href}
-            href={n.href}
-            title={n.label}
-            aria-label={n.label}
-            aria-current={pathname === n.href ? "page" : undefined}
-            className="site-icon"
-          >
-            <span aria-hidden="true">{n.icon}</span>
+          <Link key={n.href} href={n.href} aria-current={pathname === n.href ? "page" : undefined} className="site-link">
+            <span aria-hidden="true">{n.icon}</span> {n.label}
           </Link>
         ))}
       </nav>
