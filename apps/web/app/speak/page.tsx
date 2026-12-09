@@ -5,6 +5,7 @@ import { RecordPad } from "@/components/RecordPad";
 import { DEMO_WORDS } from "@/lib/vocab/seed";
 import { ALPHABET } from "@/lib/tamil/alphabet";
 import { speakTamil } from "@/lib/audio/speech";
+import { PageHeader } from "@/components/PageTemplate";
 
 // Items you can record: demo words and the vowels and consonants. Each is recorded under its Tamil text,
 // which is also the text the listen buttons play, so a recording plays wherever that item is heard.
@@ -19,11 +20,7 @@ export default function Speak() {
 
   return (
     <div className="stack">
-      <h1>Speaking studio</h1>
-      <p className="muted">
-        Record yourself, then play it back. Choose in Settings whether listen buttons play the device voice or your recordings.
-        Nothing is scored, and recordings stay in this browser.
-      </p>
+      <PageHeader eyebrow="Practice" title="Speaking studio" lead="Record yourself, then play it back. Choose in Settings whether listen buttons play the device voice or your recordings. Nothing is scored, and recordings stay in this browser." />
       <p className="notice"><span className="badge demo">Demo · unreviewed</span> Words come from the demo seed.</p>
 
       <div className="stack">

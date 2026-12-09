@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { useProfile } from "@/components/ProfileProvider";
 import { summarize, type Tally } from "@/lib/progress";
 import { currentStreak, dayKey as dayKeyOf } from "@/lib/streak";
+import { PageHeader } from "@/components/PageTemplate";
 
 const SKILLS: { name: string; tracked: "letters" | "words" | null }[] = [
   { name: "Script", tracked: "letters" },
@@ -43,7 +44,7 @@ export default function Progress() {
 
   return (
     <div className="stack">
-      <h1>Progress</h1>
+      <PageHeader eyebrow="Your data" title="Progress" lead="What you have started, what is strong, and what is due. Stays in this browser." />
       <div className="card">
         <h2>Streak</h2>
         <p style={{ margin: 0 }}>{streak} {streak === 1 ? "day" : "days"} in a row</p>

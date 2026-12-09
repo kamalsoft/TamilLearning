@@ -6,6 +6,7 @@ import { useProfile } from "@/components/ProfileProvider";
 import { exportBackup, importBackup } from "@/lib/backup";
 import { dayKey } from "@/lib/streak";
 import type { AgeMode, Profile, Proficiency, ThemeChoice } from "@/lib/profile";
+import { PageHeader } from "@/components/PageTemplate";
 
 const THEMES: [ThemeChoice, string][] = [
   ["explorer", "Explorer"],
@@ -58,7 +59,7 @@ export default function Settings() {
 
   return (
     <div className="stack">
-      <h1>Settings</h1>
+      <PageHeader eyebrow="Preferences" title="Settings" lead="Look, learner details, listening and your data. Everything stays in this browser." />
 
       <section className="card stack">
         <h2>Theme</h2>

@@ -581,3 +581,32 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 
 /* Onboarding: age choices in two columns on wider screens */
 @media (min-width: 600px) { .age-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Page template: header, lead, sections, jump links, chart tables */
+.page-head { display: grid; gap: 6px; margin-bottom: 8px; }
+.eyebrow { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
+.lead { margin: 0; color: var(--muted); max-width: 64ch; }
+.count-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.count-bar li {
+  padding: 8px 12px; border-radius: var(--radius); background: var(--surface-2);
+  border: var(--border-w) solid var(--border); font-size: 0.9rem;
+}
+.count-bar strong { font-family: var(--font-display); font-size: 1.1rem; margin-right: 4px; }
+.jump-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.jump-nav a {
+  flex: none; padding: 8px 12px; min-height: 44px; display: inline-flex; align-items: center;
+  border-radius: 999px; border: var(--border-w) solid var(--border); color: var(--text); text-decoration: none; font-weight: 600;
+}
+.page-section { display: grid; gap: 12px; scroll-margin-top: 80px; }
+.page-section h2 { margin: 0; font-size: 1.25rem; }
+.table-wrap { overflow-x: auto; border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--card); }
+.chart-table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+.chart-table th, .chart-table td { padding: 4px; text-align: center; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+.chart-table th { font-size: 0.85rem; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+.chart-table th.row-head { position: sticky; left: 0; z-index: 1; background: var(--surface-2); }
+.chart-table td .cell-btn {
+  width: 100%; min-width: 48px; min-height: 48px; border: 0; background: transparent; color: var(--glyph);
+  font: inherit; font-size: 1.4rem; cursor: pointer; border-radius: 8px;
+}
+.chart-table td .cell-btn[aria-pressed="true"] { outline: 2px solid var(--accent); background: var(--surface-2); }
+.group-label { margin: 0; font-weight: 700; color: var(--muted); font-size: 0.95rem; }

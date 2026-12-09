@@ -7,6 +7,7 @@ import { searchWords, type SearchMode } from "@/lib/vocab/search";
 import { speakTamil } from "@/lib/audio/speech";
 import { wordArt } from "@/lib/art";
 import Image from "next/image";
+import { PageHeader } from "@/components/PageTemplate";
 
 const MODES: [SearchMode, string][] = [["any", "Any"], ["tamil", "Tamil"], ["meaning", "Meaning"]];
 
@@ -24,7 +25,7 @@ export default function Vocabulary() {
 
   return (
     <div className="stack">
-      <h1>Vocabulary Atlas</h1>
+      <PageHeader eyebrow="Explore" title="Vocabulary Atlas" lead="Search Tamil words by script or meaning. Filter by topic and level." />
       <p className="notice"><span className="badge demo">Demo · unreviewed</span> These entries are sample data for the prototype. Meanings are not verified.</p>
 
       <div className="row">

@@ -12,6 +12,7 @@ import { speakTamil } from "@/lib/audio/speech";
 import { ART } from "@/lib/art";
 import { addActiveDay, currentStreak, dayKey } from "@/lib/streak";
 import { XP_CORRECT, XP_WRONG } from "@/lib/rank";
+import { PageHeader } from "@/components/PageTemplate";
 
 const SESSION_SIZE = 8;
 const key = (w: WordEntry) => `word:${w.id}`;
@@ -87,7 +88,7 @@ export default function WordPractice() {
   if (!session) {
     return (
       <div className="stack">
-        <h1>Word practice</h1>
+        <PageHeader eyebrow="Practice" title="Word practice" lead={`Pick a drill type. ${SESSION_SIZE} questions, no timer.`} />
         <p className="muted">Pick a drill type. {SESSION_SIZE} questions, no timer.</p>
         {today && (
           <p style={{ margin: 0 }}>

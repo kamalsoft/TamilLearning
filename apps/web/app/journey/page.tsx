@@ -3,6 +3,7 @@
 import { useProfile } from "@/components/ProfileProvider";
 import { JourneyMap } from "@/components/JourneyMap";
 import { buildJourney } from "@/lib/journey";
+import { PageHeader } from "@/components/PageTemplate";
 
 export default function Journey() {
   const { profile } = useProfile();
@@ -11,8 +12,7 @@ export default function Journey() {
   const layout = profile.theme === "explorer" ? "winding" : "graph";
   return (
     <div className="stack">
-      <h1>Your journey</h1>
-      <p className="muted">Finish each stage to unlock the next. Stages marked Coming later are not tracked yet.</p>
+      <PageHeader eyebrow="Path" title="Your journey" lead="Finish each stage to unlock the next. Stages marked Coming later are not tracked yet." />
       <div className="card">
         <JourneyMap nodes={nodes} layout={layout} />
       </div>

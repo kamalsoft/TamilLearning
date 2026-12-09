@@ -1,134 +1,93 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ALPHABET, CONSONANT_GROUPS, CONSONANTS, KIND_LABELS, VOWEL_SIGNS, VOWELS, type ConsonantGroup, type Letter, type LetterKind } from "@/lib/tamil/alphabet";
+import { ALPHABET, CONSONANTS, CONSONANT_GROUPS, KIND_LABELS, VOWEL_SIGNS, VOWELS, type ConsonantGroup, type Letter } from "@/lib/tamil/alphabet";
 import { splitSyllables } from "@/lib/tamil/syllables";
 import { DEMO_WORDS } from "@/lib/vocab/seed";
 import { speakTamil } from "@/lib/audio/speech";
 import { TracePad } from "@/components/TracePad";
+import { PageHeader, Section } from "@/components/PageTemplate";
 
-const TABS: LetterKind[] = ["uyir", "mei", "uyirmei", "aytham"];
-const byKind = (k: LetterKind) => ALPHABET.filter((l) => l.kind === k);
+const BY_ID = new Map(ALPHABET.map((l) => [l.id, l]));
+const uyirmei = (consonantRoman: string, vowelRoman: string) => BY_ID.get(`uyirmei:${consonantRoman}:${vowelRoman}`)!;
+const mei = (consonantRoman: string) => BY_ID.get(`mei:${consonantRoman}`)!;
+const uyir = (vowelRoman: string) => BY_ID.get(`uyir:${vowelRoman}`)!;
 
-function Cell({ l, onPick, selected }: { l: Letter; onPick: (l: Letter) => void; selected: boolean }) {
-  return (
-    <button type="button" className="glyph-cell" aria-pressed={selected} aria-label={l.glyph} onClick={() => onPick(l)}>
-      <span className="g" aria-hidden="true">{l.glyph}</span>
-      {l.length && <span className="r">{l.length}</span>}
-    </button>
-  );
-}
+const JUMP = [
+  { id: "vowels", label: "Vowels · உயிர்" },
+  { id: "consonants", label: "Consonants · மெய்" },
+  { id: "combined", label: "Combined · உயிர்மெய்" },
+  { id: "aytham", label: "Aytham · ஃ" },
+  { id: "signs", label: "Vowel signs" },
+];
 
 export default function AlphabetChart() {
-  const [tab, setTab] = useState<LetterKind>("uyir");
-  const [series, setSeries] = useState("a"); // uyirmei: which vowel series is shown
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Letter | null>(null);
-
-  const searching = query.trim().length > 0;
-  const searchHits = useMemo(() => {
-    const q = query.trim();
-    return ALPHABET.filter((l) => l.glyph.includes(q));
-  }, [query]);
 
   const pick = (l: Letter) => {
     setSelected(l);
     speakTamil(l.glyph);
   };
 
-  // Vocabulary words that contain the selected letter as a syllable (real words from the demo seed).
+  const searchHits = useMemo(() => {
+    const q = query.trim();
+    return q ? ALPHABET.filter((l) => l.glyph.includes(q)) : [];
+  }, [query]);
+
+  // Vocabulary words with the selected letter as a syllable (demo seed; unreviewed).
   const examples = useMemo(() => {
     if (!selected) return [];
-    // A uyir or uyirmei letter must be a whole syllable; a mei letter closes a syllable (ends with pulli).
     const matches = (syl: string) => (selected.kind === "mei" ? syl.endsWith(selected.glyph) : syl === selected.glyph);
     return DEMO_WORDS.filter((w) => splitSyllables(w.tamil).some(matches)).slice(0, 4);
   }, [selected]);
 
-  const seriesVowel = VOWELS.find((v) => v.roman === series) ?? VOWELS[0];
-  const seriesLetters = ALPHABET.filter((l) => l.kind === "uyirmei" && l.id.endsWith(`:${series}`));
+  const cell = (l: Letter, label?: string) => (
+    <button
+      type="button"
+      className="cell-btn"
+      aria-pressed={selected?.id === l.id}
+      aria-label={label ?? l.glyph}
+      onClick={() => pick(l)}
+    >
+      <span aria-hidden="true">{l.glyph}</span>
+    </button>
+  );
 
   return (
     <div className="stack">
-      <h1>Tamil alphabet</h1>
-      <p className="card" style={{ margin: 0 }}>
-        <strong>247 letters</strong> = 12 உயிர் + 18 மெய் + 216 உயிர்மெய் + 1 ஆய்தம்
-        <br />
-        <span className="muted">A traditional teaching chart. It is not a full account of modern spelling or loanwords.</span>
-      </p>
+      <PageHeader
+        eyebrow="Script"
+        title="Tamil alphabet"
+        lead="The conventional teaching chart: vowels, consonants, combined letters and aytham. It is a traditional framework, not a full account of modern spelling or loanwords."
+      >
+        <ul className="count-bar" aria-label="Letter counts">
+          <li><strong>12</strong>உயிர் vowels</li>
+          <li><strong>18</strong>மெய் consonants</li>
+          <li><strong>216</strong>உயிர்மெய் combined</li>
+          <li><strong>1</strong>ஆய்தம்</li>
+          <li><strong>247</strong>letters in total</li>
+        </ul>
+      </PageHeader>
+
+      <nav className="jump-nav" aria-label="Jump to a section">
+        {JUMP.map((j) => <a key={j.id} href={`#${j.id}`}>{j.label}</a>)}
+      </nav>
 
       <label>
-        <span className="sr-only">Search letters</span>
+        <span className="sr-only">Find a letter</span>
         <input className="input" type="search" placeholder="Find a letter, for example கா" value={query} onChange={(e) => setQuery(e.target.value)} />
       </label>
-
-      {searching ? (
-        <>
-          <p className="muted" style={{ margin: 0 }}>{searchHits.length} matching letters</p>
-          <div className="glyph-grid">
-            {searchHits.map((l) => <Cell key={l.id} l={l} onPick={pick} selected={selected?.id === l.id} />)}
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="row" role="tablist" aria-label="Letter groups">
-            {TABS.map((t) => (
-              <button key={t} role="tab" type="button" className="chip" aria-selected={tab === t} onClick={() => setTab(t)}>
-                <span className="tamil">{KIND_LABELS[t].tamil}</span>
-              </button>
-            ))}
-          </div>
-
-          {tab === "uyir" && (
-            <div className="glyph-grid" aria-label="Vowels">
-              {byKind("uyir").map((l) => <Cell key={l.id} l={l} onPick={pick} selected={selected?.id === l.id} />)}
-            </div>
-          )}
-
-          {tab === "mei" && CONSONANT_GROUPS.map((g: ConsonantGroup) => (
-            <section key={g} className="stack">
-              <h2 style={{ fontSize: "1rem" }}>
-                <span className="tamil">{g}</span> <span className="muted">· {g === "வல்லினம்" ? "hard" : g === "மெல்லினம்" ? "soft" : "in-between"}</span>
-              </h2>
-              <div className="glyph-grid">
-                {ALPHABET.filter((l) => l.kind === "mei" && l.group === g).map((l) => (
-                  <Cell key={l.id} l={l} onPick={pick} selected={selected?.id === l.id} />
-                ))}
-              </div>
-            </section>
-          ))}
-
-          {tab === "uyirmei" && (
-            <section className="stack">
-              <p className="muted" style={{ margin: 0 }}>Pick a vowel sign, then a consonant.</p>
-              <div className="scroll-row" role="radiogroup" aria-label="Vowel series">
-                {VOWELS.map((v) => (
-                  <button key={v.roman} type="button" role="radio" aria-checked={series === v.roman} className="chip" onClick={() => setSeries(v.roman)}>
-                    <span className="tamil">{v.glyph}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="glyph-grid">
-                {seriesLetters.map((l) => <Cell key={l.id} l={l} onPick={pick} selected={selected?.id === l.id} />)}
-              </div>
-              <p className="muted" style={{ margin: 0 }}>Series {seriesVowel.glyph} · {seriesVowel.length}</p>
-            </section>
-          )}
-
-          {tab === "aytham" && (
-            <section className="card hero">
-              <p className="glyph-hero" aria-hidden="true">ஃ</p>
-              <h2>ஆய்தம்</h2>
-              <p className="muted">A special letter. It is counted in the 247 but has no row in the uyirmei table.</p>
-              <button type="button" className="btn" onClick={() => pick(ALPHABET.find((l) => l.kind === "aytham")!)}>Hear ஃ</button>
-            </section>
-          )}
-        </>
+      {query.trim() && (
+        <div className="glyph-grid" aria-label="Matching letters">
+          {searchHits.map((l) => <button key={l.id} type="button" className="glyph-cell" aria-label={l.glyph} onClick={() => pick(l)}><span className="g" aria-hidden="true">{l.glyph}</span></button>)}
+        </div>
       )}
 
       {selected && (
-        <section className="card hero" aria-live="polite">
+        <section className="card hero" aria-live="polite" aria-label="Selected letter">
           <p className="glyph-hero" aria-hidden="true">{selected.glyph}</p>
-          <h2>{KIND_LABELS[selected.kind].english}</h2>
+          <h2>{selected.kind === "uyir" ? `${selected.length} vowel` : KIND_LABELS[selected.kind].english}</h2>
           {selected.kind === "uyirmei" && selected.base !== undefined && selected.sign !== undefined && (
             <div className="breakdown" aria-label="Letter parts">
               <span className="part tamil" aria-label={`consonant ${selected.base}`}>{selected.base}</span>
@@ -155,25 +114,95 @@ export default function AlphabetChart() {
               </ul>
             </div>
           )}
-          <p className="muted" style={{ fontSize: "0.85rem", margin: 0 }}>Sound is from your device voice, not reviewed native audio.</p>
           <TracePad glyph={selected.glyph} />
         </section>
       )}
 
-      <details className="card">
-        <summary><strong>How vowel signs join a consonant</strong></summary>
-        <p className="muted">Each consonant carries அ. A vowel sign changes it. The dot (புள்ளி) on a consonant means no vowel.</p>
-        <div className="stack">
-          {VOWEL_SIGNS.map((s) => (
-            <div key={s.vowel} className="row" style={{ alignItems: "center" }}>
-              <span className="glyph" style={{ fontSize: "1.8rem", width: 64 }} aria-label={`${CONSONANTS[0].glyph} with ${s.vowel}`}>
-                {CONSONANTS[0].glyph}{s.sign}
-              </span>
-              <span className="muted" style={{ flex: 1 }}>{s.vowel} · {s.placement}</span>
-            </div>
-          ))}
+      <Section id="vowels" title="Vowels · உயிர்" lead="Five short vowels, five long, and two diphthongs (ஐ, ஔ).">
+        <div className="glyph-grid">
+          {VOWELS.map((v) => {
+            const l = uyir(v.roman);
+            return <button key={l.id} type="button" className="glyph-cell" aria-pressed={selected?.id === l.id} aria-label={`${l.glyph}, ${l.length}`} onClick={() => pick(l)}>
+              <span className="g" aria-hidden="true">{l.glyph}</span><span className="r">{l.length}</span>
+            </button>;
+          })}
         </div>
-      </details>
+      </Section>
+
+      <Section id="consonants" title="Consonants · மெய்" lead="Eighteen consonants in three groups of six. Each is written with the dot (புள்ளி) that removes its vowel.">
+        {CONSONANT_GROUPS.map((g: ConsonantGroup) => (
+          <div key={g} className="stack" style={{ gap: 6 }}>
+            <p className="group-label"><span className="tamil">{g}</span> · {g === "வல்லினம்" ? "hard" : g === "மெல்லினம்" ? "soft" : "in-between"}</p>
+            <div className="glyph-grid">
+              {CONSONANTS.filter((c) => c.group === g).map((c) => {
+                const l = mei(c.roman);
+                return (
+                  <button key={l.id} type="button" className="glyph-cell" aria-pressed={selected?.id === l.id} aria-label={l.glyph} onClick={() => pick(l)}>
+                    <span className="g" aria-hidden="true">{l.glyph}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </Section>
+
+      <Section id="combined" title="Combined · உயிர்மெய்" lead="Each consonant with each vowel: 18 × 12 = 216 letters. Scroll sideways; tap a letter.">
+        <div className="table-wrap">
+          <table className="chart-table">
+            <caption className="sr-only">Combined letters: vowel signs down, consonants across</caption>
+            <thead>
+              <tr>
+                <th className="row-head" scope="col">Vowel</th>
+                {CONSONANT_GROUPS.map((g) => (
+                  <th key={g} scope="colgroup" colSpan={6}>{g}</th>
+                ))}
+              </tr>
+              <tr>
+                <th className="row-head" scope="col" aria-label="Vowel">·</th>
+                {CONSONANTS.map((c) => <th key={c.roman} scope="col">{c.glyph}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {VOWELS.map((v) => (
+                <tr key={v.roman}>
+                  <th className="row-head" scope="row">{v.glyph}</th>
+                  {CONSONANTS.map((c) => {
+                    const l = uyirmei(c.roman, v.roman);
+                    return <td key={l.id}>{cell(l)}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section id="aytham" title="Aytham · ஃ" lead="A special letter. It is counted in the 247 but has no row in the combined table.">
+        <div className="card" style={{ display: "grid", justifyItems: "center", gap: 12 }}>
+          <span className="g" style={{ fontSize: "4rem", lineHeight: 1.2, color: "var(--glyph)" }} aria-hidden="true">ஃ</span>
+          <button type="button" className="btn" onClick={() => pick(BY_ID.get("aytham")!)}>Hear ஃ</button>
+        </div>
+      </Section>
+
+      <Section id="signs" title="Vowel signs" lead="How each vowel sign joins a consonant. Shown on க, which carries அ on its own.">
+        <div className="table-wrap">
+          <table className="chart-table">
+            <thead><tr><th scope="col">Vowel</th><th scope="col">Sign</th><th scope="col">With க</th><th scope="col" style={{ textAlign: "left" }}>Placement</th></tr></thead>
+            <tbody>
+              {VOWEL_SIGNS.map((s) => (
+                <tr key={s.vowel}>
+                  <th scope="row">{s.vowel}</th>
+                  <td><span className="tamil">{s.sign || "—"}</span></td>
+                  <td><span className="tamil" style={{ fontSize: "1.4rem" }}>{CONSONANTS[0].glyph}{s.sign}</span></td>
+                  <td style={{ textAlign: "left" }} className="muted">{s.placement}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="muted" style={{ margin: 0 }}>A dot (புள்ளி) on a consonant means it has no vowel.</p>
+      </Section>
     </div>
   );
 }

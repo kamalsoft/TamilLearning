@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ART } from "@/lib/art";
 import { useProfile } from "@/components/ProfileProvider";
 import { UI_LANGUAGES, type AgeMode, type Goal, type Proficiency, type UiLanguage } from "@/lib/profile";
+import { PageHeader } from "@/components/PageTemplate";
 
 const AGE: [AgeMode, string, string][] = [
   ["little", "Little Learners", "3–6 · large buttons, audio-first"],
@@ -44,8 +45,7 @@ export default function Onboarding() {
 
   return (
     <main className="main stack">
-      <h1>Set up your learning</h1>
-      <p className="muted">You can change any of this later in Settings. Your progress is kept.</p>
+      <PageHeader eyebrow="Start" title="Set up your learning" lead="You can change any of this later in Settings. Your progress is kept." />
 
       <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
         <legend><strong>Interface language</strong></legend>

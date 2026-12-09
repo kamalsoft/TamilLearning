@@ -12,6 +12,7 @@ import { speakTamil } from "@/lib/audio/speech";
 import { ART } from "@/lib/art";
 import { addActiveDay, currentStreak, dayKey } from "@/lib/streak";
 import { XP_CORRECT, XP_WRONG } from "@/lib/rank";
+import { PageHeader } from "@/components/PageTemplate";
 
 const SESSION_SIZE = 10;
 const KINDS: LetterKind[] = ["uyir", "mei", "uyirmei", "aytham"];
@@ -90,7 +91,7 @@ export default function Practice() {
   if (!session) {
     return (
       <div className="stack">
-        <h1>Letter practice</h1>
+        <PageHeader eyebrow="Practice" title="Letter practice" lead={`Listen to a letter's sound, then pick the letter. Sessions have ${SESSION_SIZE} questions and no timer.`} />
         <p className="muted">Listen to a letter&apos;s sound, then pick the letter. Sessions have {SESSION_SIZE} questions and no timer.</p>
         {today && (
           <p style={{ margin: 0 }}>
