@@ -90,18 +90,6 @@ export default function CombinedChart() {
     if (speak && running && focusLetter) speakTamil(focusLetter.glyph);
   }, [speak, running, focusLetter]);
 
-  const play = () => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      // Reduced motion: no sweep, just land on the last line's last cell.
-      const last = steps[steps.length - 1]?.at(-1) ?? null;
-      setSelected(last);
-      return;
-    }
-    setSelected(null);
-    setStepIdx(0);
-    setRunning(true);
-  };
   const stop = () => {
     setRunning(false);
     setStepIdx(-1);
@@ -150,10 +138,6 @@ export default function CombinedChart() {
           <button type="button" className="chip" aria-label="Next group" onClick={() => stepGroup(1)}>›</button>
         </div>
       )}
-
-      <div className="chart-controls" role="group" aria-label="Sweep">
-        <button type="button" className="btn primary" onClick={running ? stop : play}>{running ? "Stop" : "Play sweep"}</button>
-      </div>
 
       <div className="chart-wrap">
         <table className="chart-table chart-fit">
