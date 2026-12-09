@@ -1,0 +1,84 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useProfile } from "@/components/ProfileProvider";
+import type { AgeMode, Goal, Proficiency } from "@/lib/profile";
+
+const AGE: [AgeMode, string, string][] = [
+  ["little", "Little Learners", "3–6 · large buttons, audio-first"],
+  ["kids", "Kids", "7–12 · guided lessons and mini-games"],
+  ["teens", "Teens", "13–17 · goals, practical vocabulary"],
+  ["adults", "Adults", "18+ · goal-led, flexible practice"],
+  ["family", "Family", "Mixed · parent/guardian-managed"],
+];
+const PROF: [Proficiency, string][] = [
+  ["new", "New to Tamil"],
+  ["beginner", "Beginner"],
+  ["intermediate", "Intermediate"],
+  ["advanced", "Advanced"],
+  ["expert", "Expert / Scholar"],
+];
+const GOALS: [Goal, string][] = [
+  ["read", "Read"], ["speak", "Speak"], ["write", "Write"], ["heritage", "Family & heritage"],
+  ["travel", "Travel"], ["school", "School"], ["literature", "Literature"], ["explore", "Explore"],
+];
+
+export default function Onboarding() {
+  const router = useRouter();
+  const { profile, update } = useProfile();
+  const isChild = profile.ageMode === "little" || profile.ageMode === "kids";
+
+  const finish = () => {
+    update({ onboarded: true });
+    router.push("/home");
+  };
+
+  return (
+    <main className="main stack">
+      <h1>Set up your learning</h1>
+      <p className="muted">You can change any of this later in Settings. Your progress is kept.</p>
+
+      <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
+        <legend><strong>Learner mode (age band)</strong></legend>
+        {AGE.map(([v, label, hint]) => (
+          <label key={v} className="radio-option">
+            <input type="radio" name="age" value={v} checked={profile.ageMode === v} onChange={() => update({ ageMode: v })} />
+            <span><strong>{label}</strong><br /><span className="muted">{hint}</span></span>
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
+        <legend><strong>Your Tamil level</strong></legend>
+        {PROF.map(([v, label]) => (
+          <label key={v} className="radio-option">
+            <input type="radio" name="prof" value={v} checked={profile.proficiency === v} onChange={() => update({ proficiency: v })} />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset className="card" style={{ border: "1px solid var(--border)" }}>
+        <legend><strong>Learning goal</strong></legend>
+        <div className="row">
+          {GOALS.map(([v, label]) => (
+            <button key={v} type="button" className="chip" aria-pressed={profile.goal === v} onClick={() => update({ goal: v })}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      {isChild && (
+        <p className="notice">
+          Child profiles are private by default. A parent or guardian should set this up.
+          The guardian consent flow is not built yet.
+        </p>
+      )}
+
+      <div className="row" style={{ justifyContent: "flex-end" }}>
+        <button type="button" className="btn primary" onClick={finish}>Finish setup</button>
+      </div>
+    </main>
+  );
+}
