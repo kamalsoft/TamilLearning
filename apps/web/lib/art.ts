@@ -4,6 +4,7 @@ import { asset } from "./site";
 // Decorative: every use sets alt="" unless the image carries meaning.
 export const ART = {
   heroSunrise: asset("/art/hero-sunrise.webp"),
+  brandLogo: asset("/art/brand-logo.webp"),
   homeBanner: asset("/art/home-banner.webp"),
   mascot: { child: asset("/art/mascot-child.webp"), teen: asset("/art/mascot-teen.webp"), adult: asset("/art/mascot-adult.webp") },
   badge: { medal: asset("/art/badge-medal.webp"), trophy: asset("/art/badge-trophy.webp"), star: asset("/art/badge-star.webp"), lamp: asset("/art/badge-lamp.webp") },
