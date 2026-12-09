@@ -64,7 +64,7 @@ export default function Settings() {
       <section className="card stack">
         <h2>Theme</h2>
         <div className="persona-grid" role="radiogroup" aria-label="Learning style">
-          {[["explorer", "Explorer", "Kids & beginners. Bright, playful and tactile."], ["scholar", "Scholar", "Students. Clean and focused."], ["architect", "Architect", "Experts. Dark, dense, distraction-free."]].map(([v, l, d]) => (
+          {[["explorer", "Explorer", "Kids & beginners. Bright, playful and tactile."], ["scholar", "Scholar", "Students. Clean and focused."], ["architect", "Architect", "Experts. Dark, dense and uncluttered."]].map(([v, l, d]) => (
             <button key={v} type="button" role="radio" aria-checked={profile.theme === v} className="persona-card" onClick={() => update({ theme: v as ThemeChoice })}>
               <strong>{l}</strong>
               <span>{d}</span>

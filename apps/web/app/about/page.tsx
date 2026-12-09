@@ -13,7 +13,7 @@ const NOTES = [
 export default function About() {
   return (
     <div className="stack">
-      <PageHeader title="About TAMIZH" lead="A free app for learning to read, write and speak Tamil." />
+      <PageHeader title="About TAMIZH" lead="An app for learning to read, write and speak Tamil." />
       <Section id="notes" title="Good to know">
         <ul className="about-notes">
           {NOTES.map((n) => <li key={n}>{n}</li>)}

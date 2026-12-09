@@ -33,7 +33,7 @@ Source: `docs/ui_overhaul_spec.md`. This plan turns that spec into ordered steps
 4. **Journey map.** Node-based path with locked, active (pulsing) and completed nodes, drawn as a winding path (Explorer) or a node graph (Architect).
 5. **Motion.** Install Framer Motion. Staggered entrances, spring button states, animated counters and progress bars, skeleton loaders. Respect reduced motion.
 6. **Celebrations.** Confetti on lesson completion and streak milestones, badge modal with 3D tilt. Only if the bundle stays light.
-7. **Focus studio.** Lesson view with a collapsible sidebar, sticky progress bar and a distraction-free toggle.
+7. **Focus studio.** Lesson view with a collapsible sidebar, sticky progress bar and a focus toggle.
 8. **Motivation copy.** Dynamic greeting by time of day and status; trophy case with silhouetted badges; hover previews on curriculum cards.
 9. **Verify.** Mobile, tablet and desktop at 360, 768 and 1440 px in all three themes; contrast checks; keyboard path; reduced motion.
 

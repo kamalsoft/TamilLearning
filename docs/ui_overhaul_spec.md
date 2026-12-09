@@ -42,7 +42,7 @@ Motivational Framing: "Modules," "Skill Trees," "Streaks," and milestone progres
 
 Mode C: Architect Mode (Experts & Professionals)
 
-Vibe: Sleek, dark-mode-first, high-density, minimalist, and distraction-free (inspired by Vercel, Raycast, & GitHub).
+Vibe: Sleek, dark-mode-first, high-density, minimalist, and uncluttered (inspired by Vercel, Raycast, & GitHub).
 
 Color Palette: Deep, sophisticated dark tones with glowing accents.
 
@@ -82,7 +82,7 @@ Collapsible sidebar for curriculum navigation.
 
 Split-screen or centered reading/interactive canvas with a sticky top progress bar.
 
-Distraction-free toggle that hides all non-essential UI chrome during deep work.
+Focus toggle that hides all non-essential UI chrome during deep work.
 
 3. High-Impact Animations & Micro-Interactions
 
