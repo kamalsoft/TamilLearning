@@ -16,3 +16,4 @@ This pack contains compressed visual references for the Tamil learning app.
 
 ## Brand direction
 Royal Indigo & Gold; deep indigo backgrounds, warm gold highlights, ivory reading surfaces, subtle Tamil cultural motifs, and reduced-motion support.
+ 

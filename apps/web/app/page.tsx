@@ -38,7 +38,7 @@ export default function Landing() {
   return (
     <div className="landing">
       <section className="landing-hero" aria-labelledby="hero-title">
-        <div className="landing-hero-scene" style={{ backgroundImage: `url(${ART.heroDusk})` }} aria-hidden="true" />
+        <div className="landing-hero-scene" style={{ backgroundImage: `url(${ART.heroSunrise})` }} aria-hidden="true" />
         <div className="landing-hero-copy">
           <p className="landing-kicker">Learn Tamil script and speaking</p>
           <h1 id="hero-title">Learn to read and write Tamil, one group at a time.</h1>
