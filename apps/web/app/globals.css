@@ -596,3 +596,9 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
   .landing-hero::after { content: none; }
   .landing-hero-copy { padding: 24px 16px 40px; }
 }
+
+/* Landing hero on wide screens: the box has the image's 16:9 ratio, so the whole picture shows */
+@media (min-width: 800px) {
+  .landing-hero { min-height: 0; aspect-ratio: 16 / 9; max-height: 92vh; }
+  .landing-hero-scene { background-position: center; }
+}
