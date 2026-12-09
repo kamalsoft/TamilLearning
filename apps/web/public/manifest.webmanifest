@@ -1,0 +1,9 @@
+{
+  "name": "தமிழ் | TAMIZH — Learn Tamil",
+  "short_name": "TAMIZH",
+  "start_url": "/home",
+  "display": "standalone",
+  "background_color": "#080F2E",
+  "theme_color": "#080F2E",
+  "lang": "en"
+}
