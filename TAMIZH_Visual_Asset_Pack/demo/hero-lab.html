@@ -50,7 +50,7 @@
 <body>
 <div class="wrap">
   <h1>Hero lab (demo, not on the site)</h1>
-  <p class="lead">The actual site picture, with highlights that brighten one object at a time. At rest it is the picture unchanged. Use Show regions to check where each highlight sits.</p>
+  <p class="lead">The actual site picture, shown unchanged. Press Play highlights to brighten one object at a time; Show regions outlines where each highlight sits.</p>
 
   <div class="hero" id="hero" data-controls>
     <div class="stage">
@@ -67,11 +67,10 @@
       <div class="ring" style="left:70.8%;top:59.8%;width:14%;height:30%"></div>
       <div class="ring" style="left:70.4%;top:-1.6%;width:30.8%;height:75.6%"></div>
     </div>
-    <div class="motes" id="motes"></div>
   </div>
 
   <div class="controls" role="group" aria-label="Highlight test">
-    <button type="button" id="pause" aria-pressed="false">Pause highlights</button>
+    <button type="button" id="pause" aria-pressed="true">Play highlights</button>
     <button type="button" id="calib" aria-pressed="false">Show regions</button>
     <button type="button" data-pick="random" aria-pressed="true">Random</button>
     <button type="button" data-pick="book">Book</button>
@@ -79,19 +78,11 @@
     <button type="button" data-pick="studying">Students</button>
     <button type="button" data-pick="tree">Tree</button>
   </div>
-  <p class="note">Each highlight is the picture's own pixels, brightened inside a soft region, so it cannot drift off its object. Reduced motion stops the cycle.</p>
+  <p class="note">Nothing is drawn over the picture until a highlight is played. Reduced motion stops the cycle.</p>
 </div>
 
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const motes = [[12,80,11,0],[27,92,13,3],[41,88,10,6],[56,95,14,1.5],[63,84,12,4.5],[78,90,9,7],[90,86,13,2.5],[34,76,11,8]];
-  const motesBox = document.getElementById('motes');
-  for (const [x, y, d, delay] of motes) {
-    const m = document.createElement('span');
-    m.className = 'mote';
-    m.style.cssText = `left:${x}%;top:${y}%;animation-duration:${d}s;animation-delay:${delay}s`;
-    motesBox.appendChild(m);
-  }
 
   const hero = document.getElementById('hero');
   const items = [...hero.querySelectorAll('.spot')];
@@ -106,7 +97,8 @@
     timer = setTimeout(() => { show(null); timer = setTimeout(next, pick === 'random' ? 1500 : 2600); }, 2600);
   };
   const start = () => { clearTimeout(timer); show(null); timer = setTimeout(next, 600); };
-  if (reduce) show(items.filter(i => i.dataset.id === 'book')[0]); else start();
+  // Opens on the plain picture: nothing is drawn on top until Play highlights is pressed.
+  paused = true;
 
   const pauseBtn = document.getElementById('pause');
   const calibBtn = document.getElementById('calib');
@@ -115,7 +107,7 @@
   pauseBtn.addEventListener('click', () => {
     const now = pauseBtn.getAttribute('aria-pressed') !== 'true';
     pauseBtn.setAttribute('aria-pressed', String(now));
-    pauseBtn.textContent = now ? 'Resume highlights' : 'Pause highlights';
+    pauseBtn.textContent = now ? 'Play highlights' : 'Pause highlights';
     setPause(now);
   });
   calibBtn.addEventListener('click', () => {
@@ -127,7 +119,7 @@
   });
   document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', (e) => {
     document.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', String(x === e.currentTarget)));
-    pauseBtn.setAttribute('aria-pressed', 'false'); pauseBtn.textContent = 'Pause highlights';
+    pauseBtn.setAttribute('aria-pressed', 'false'); pauseBtn.textContent = 'Play highlights';
     calibBtn.setAttribute('aria-pressed', 'false'); calibBtn.textContent = 'Show regions';
     hero.classList.remove('calibrate');
     pick = e.currentTarget.dataset.pick; paused = false;
