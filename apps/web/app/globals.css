@@ -454,3 +454,34 @@ h1 { text-wrap: balance; }
 /* XP bar */
 .xp-bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: var(--border-w) solid var(--border); }
 .xp-bar > span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--accent); }
+
+/* Journey map: winding path (Explorer) or node graph (other personas) */
+.journey { position: relative; width: 100%; }
+.journey-scroll { overflow-x: auto; padding-bottom: 8px; }
+.journey-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.journey-lines path, .journey-lines line {
+  fill: none; stroke: var(--border); stroke-width: 3; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke;
+}
+.journey-node {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 3px solid var(--border); background: var(--card); color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; box-shadow: var(--shadow);
+}
+.journey-node .jn-icon { position: absolute; font-size: 1.3rem; }
+.journey-node .jn-label {
+  position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: 0.8rem; font-weight: 700; text-align: center;
+}
+.journey-node .jn-sub { display: block; font-weight: 500; color: var(--muted); font-size: 0.72rem; }
+.journey-node.completed { border-color: var(--success); }
+.journey-node.active { border-color: var(--accent); box-shadow: var(--glow); animation: journey-pulse 2.4s ease-in-out infinite; }
+.journey-node.locked { border-style: dashed; color: var(--muted); cursor: not-allowed; }
+.journey-node.locked .jn-icon { opacity: 0.7; }
+.journey-node.later { border-style: dashed; color: var(--muted); }
+.journey-node:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@keyframes journey-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent); }
+  50% { box-shadow: 0 0 0 10px transparent; }
+}

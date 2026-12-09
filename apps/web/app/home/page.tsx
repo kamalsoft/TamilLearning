@@ -126,6 +126,7 @@ export default function Home() {
 
         <section className="card bento-wide tile" aria-labelledby="path-title">
           <h2 id="path-title">Your learning path</h2>
+          <Link className="chip" href="/journey" style={{ width: "fit-content" }}>Open journey map →</Link>
           <ol className="path" aria-label="Learning path">
             {PATH.map((p) => (
               <li key={p.label} className="path-step">

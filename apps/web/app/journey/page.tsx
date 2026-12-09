@@ -1,0 +1,21 @@
+"use client";
+
+import { useProfile } from "@/components/ProfileProvider";
+import { JourneyMap } from "@/components/JourneyMap";
+import { buildJourney } from "@/lib/journey";
+
+export default function Journey() {
+  const { profile } = useProfile();
+  const nodes = buildJourney(profile.review);
+  // Explorer gets the winding path; the other personas get the node graph.
+  const layout = profile.theme === "explorer" ? "winding" : "graph";
+  return (
+    <div className="stack">
+      <h1>Your journey</h1>
+      <p className="muted">Finish each stage to unlock the next. Stages marked Coming later are not tracked yet.</p>
+      <div className="card">
+        <JourneyMap nodes={nodes} layout={layout} />
+      </div>
+    </div>
+  );
+}
