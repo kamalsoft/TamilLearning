@@ -7,6 +7,7 @@
   --card: #17244a;
   --accent: #f5b82e;
   --accent-soft: #ffe08a;
+  --glyph: #ffe08a;
   --on-accent: #080f2e;
   --text: #fff9ec;
   --muted: #aeb9d2;
@@ -26,6 +27,7 @@
   --card: #ffffff;
   --accent: #b7841a;
   --accent-soft: #f3e2a8;
+  --glyph: #17213b;
   --on-accent: #ffffff;
   --text: #17213b;
   --muted: #4c5670;
@@ -45,6 +47,7 @@
   --card: #fff8e8;
   --accent: #a9472a;
   --accent-soft: #f6c9a8;
+  --glyph: #3a1f14;
   --on-accent: #fff9ec;
   --text: #3a1f14;
   --muted: #5e4234;
@@ -64,6 +67,7 @@
   --card: #000000;
   --accent: #ffd400;
   --accent-soft: #ffd400;
+  --glyph: #ffd400;
   --on-accent: #000000;
   --text: #ffffff;
   --muted: #e6e6e6;
@@ -107,7 +111,7 @@ html[data-font="xlarge"] .glyph { line-height: 1.7; }
 .glyph-hero {
   font-size: clamp(6rem, 22vw, 10rem);
   line-height: 1.2;
-  color: var(--accent-soft);
+  color: var(--glyph);
   text-shadow: var(--glow), 0 3px 0 rgba(0, 0, 0, 0.25);
   animation: float 6s ease-in-out infinite;
   text-align: center;
@@ -229,7 +233,7 @@ html[data-mode="little"] .chip { min-height: 64px; font-size: 1.15rem; }
 }
 .glyph-cell {
   min-height: 76px; border-radius: 16px; border: 1px solid var(--border);
-  background: var(--surface); color: var(--accent-soft); cursor: pointer; padding: 6px;
+  background: var(--surface); color: var(--glyph); cursor: pointer; padding: 6px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   font: inherit;
 }
@@ -243,7 +247,7 @@ html[data-mode="little"] .chip { min-height: 64px; font-size: 1.15rem; }
 .trace-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
   border-radius: 16px; border: 2px dashed var(--border); background: transparent;
-  touch-action: none; cursor: crosshair; color: var(--accent-soft);
+  touch-action: none; cursor: crosshair; color: var(--glyph);
 }
 .trace-ref {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;

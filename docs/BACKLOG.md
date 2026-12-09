@@ -18,13 +18,14 @@ Ordered by dependency and value. Each item is built and tested before the next s
 | B-10 | Minimal-pair listening engine | FR-4.1 | Done (no pairs) |
 | B-11 | Offline app shell (service worker) | FR-9.1 | Done |
 
-## Verification gaps (not yet checked in a browser)
+## Verification gaps (checked in a headless browser on 2026-12-09)
 
-- B-05: light and high-contrast themes at extra-large text (screenshot did not render).
-- B-06: trace pad drawing and breakdown on a selected uyirmei letter.
-- B-07: microphone recording and playback.
-- B-08 to B-10: reader, sentence builder and pairs screens (empty states only; their logic is unit-tested).
-- B-11: offline behaviour (service worker serves cached pages with the network off).
+Verified: alphabet breakdown and trace pad drawing, letter quiz feedback, both word drills, empty states of reader/sentence builder/pairs, recording error message when no microphone, palm-leaf and high-contrast themes at extra-large text, offline loading of the alphabet and practice pages with the network off.
+
+Not verified:
+- B-07: a successful microphone recording and playback (headless Chrome has no microphone; only the error path was checked).
+- B-08 to B-10: the interactive flows (reading a passage, building a sentence, answering a pair). Only the empty states were checked in a browser; their logic is unit-tested.
+- Real phones and iOS Safari, which were not tested.
 
 ## Blocked — not scheduled until the owner unblocks them
 
