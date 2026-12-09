@@ -78,3 +78,18 @@ describe("sentences", () => {
     expect(errs.some((e: string) => e.includes("tiles"))).toBe(true);
   });
 });
+
+import pairsFile from "@/content/minimal-pairs.json";
+import { validatePairs } from "./validate";
+
+describe("minimal pairs file", () => {
+  it("minimal-pairs.json is valid (empty until reviewed)", () => {
+    expect(validatePairs(pairsFile)).toEqual([]);
+  });
+  it("rejects identical sides and missing contrast", () => {
+    const side = { tamil: "கல்", gloss: "stone" };
+    const errs = validatePairs({ schemaVersion: 1, pairs: [{ id: "p", contrast: "", a: side, b: side, source: "s", license: "l", demo: true, reviewStatus: "unreviewed" }] });
+    expect(errs.some((e: string) => e.includes("identical"))).toBe(true);
+    expect(errs.some((e: string) => e.includes("contrast"))).toBe(true);
+  });
+});

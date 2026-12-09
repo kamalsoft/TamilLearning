@@ -106,4 +106,32 @@ export function validateSentences(file: unknown): string[] {
   return errs;
 }
 
+export function validatePairs(file: unknown): string[] {
+  const errs: string[] = [];
+  if (!isObj(file) || file.schemaVersion !== SCHEMA_VERSION || !Array.isArray(file.pairs)) {
+    return [`minimal-pairs file: expected { schemaVersion: ${SCHEMA_VERSION}, pairs: [...] }`];
+  }
+  const seen = new Set<string>();
+  file.pairs.forEach((raw, i) => {
+    if (!isObj(raw)) return void errs.push(`pairs[${i}]: must be an object`);
+    const where = `pair ${String(raw.id)}`;
+    if (!isStr(raw.id) || !ID.test(raw.id)) errs.push(`${where}: id must be lowercase-kebab`);
+    else if (seen.has(raw.id)) errs.push(`${where}: duplicate id`);
+    else seen.add(raw.id);
+    if (!isStr(raw.contrast)) errs.push(`${where}: contrast is required`);
+    const a = raw.a as Obj | undefined;
+    const b = raw.b as Obj | undefined;
+    for (const [name, side] of [["a", a], ["b", b]] as const) {
+      if (!isObj(side) || !isStr(side.tamil) || !TAMIL_ONLY.test(String(side.tamil))) errs.push(`${where}: side ${name} needs Tamil text`);
+      if (!isObj(side) || !isStr(side.gloss)) errs.push(`${where}: side ${name} needs a gloss`);
+    }
+    if (isObj(a) && isObj(b) && a.tamil === b.tamil) errs.push(`${where}: sides are identical`);
+    if (!isStr(raw.source)) errs.push(`${where}: source is required`);
+    if (typeof raw.demo !== "boolean") errs.push(`${where}: demo must be true or false`);
+    if (raw.demo === true && raw.reviewStatus === "reviewed") errs.push(`${where}: demo content cannot be marked reviewed`);
+    if (!REVIEW_STATUSES.includes(raw.reviewStatus as never)) errs.push(`${where}: reviewStatus invalid`);
+  });
+  return errs;
+}
+
 export type { WordsFile, LessonFile };
