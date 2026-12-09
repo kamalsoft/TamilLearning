@@ -3,6 +3,7 @@ import { Noto_Sans_Tamil, Fredoka, Nunito, Plus_Jakarta_Sans, Inter, JetBrains_M
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { ProfileProvider } from "@/components/ProfileProvider";
+import { MotionRoot } from "@/components/motion";
 import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 
 const tamil = Noto_Sans_Tamil({
@@ -31,9 +32,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${tamil.variable} ${fredoka.variable} ${nunito.variable} ${jakarta.variable} ${inter.variable} ${jetbrains.variable}`} data-theme="royal-night" data-mode="adults">
       <body>
-        <ProfileProvider>
-          <AppShell>{children}</AppShell>
-        </ProfileProvider>
+        <MotionRoot>
+          <ProfileProvider>
+            <AppShell>{children}</AppShell>
+          </ProfileProvider>
+        </MotionRoot>
         <ServiceWorkerRegistration />
       </body>
     </html>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useProfile } from "@/components/ProfileProvider";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import { AnimatedNumber, MotionLink, MotionSection, Press, ProgressBar, Skeleton, Stagger, fadeUp } from "@/components/motion";
 import { Heatmap } from "@/components/Heatmap";
 import { DEMO_WORDS } from "@/lib/vocab/seed";
 import { speakTamil } from "@/lib/audio/speech";
@@ -54,12 +55,14 @@ export default function Home() {
         <div style={{ marginTop: 8 }}><ThemeSwitcher /></div>
       </section>
 
-      <div className="bento">
-        <section className="card bento-hero" aria-labelledby="hero-title">
+      <Stagger className="bento">
+        <MotionSection variants={fadeUp} className="card bento-hero" aria-labelledby="hero-title">
           <h2 id="hero-title">Pick up where you left off</h2>
           <div className="row" style={{ alignItems: "center", justifyContent: "space-between" }}>
             <div>
-              <p style={{ margin: 0, fontWeight: 700 }}>{started} of {ALPHABET.length} letters started</p>
+              <p style={{ margin: 0, fontWeight: 700 }}>
+                {now === null ? <Skeleton width={120} /> : <AnimatedNumber value={started} />} of {ALPHABET.length} letters started
+              </p>
               <p className="muted" style={{ margin: "4px 0 0" }}>
                 {due} due for review · about {SESSION_MINUTES} min per session
               </p>
@@ -68,20 +71,20 @@ export default function Home() {
               <span>{pct}%</span>
             </div>
           </div>
-          <Link className="btn primary" href="/practice" style={{ width: "100%" }}>Resume →</Link>
+          <Press><Link className="btn primary" href="/practice" style={{ width: "100%", display: "flex" }}>Resume →</Link></Press>
           <div className="row">
             <Link className="chip" href="/practice/words">Practise words</Link>
             <Link className="chip" href="/alphabet">Alphabet chart</Link>
           </div>
-        </section>
+        </MotionSection>
 
-        <section className="card bento-wide tile" aria-labelledby="momentum-title">
+        <MotionSection variants={fadeUp} className="card bento-wide tile" aria-labelledby="momentum-title">
           <h2 id="momentum-title">Momentum</h2>
           <div className="row" style={{ alignItems: "flex-start", justifyContent: "space-between" }}>
             <div>
               <p className="muted" style={{ margin: 0 }}>Daily streak</p>
               <p style={{ margin: 0, fontSize: "2rem", fontWeight: 700 }}>
-                <span aria-hidden="true">🔥 </span>{streak}
+                <span aria-hidden="true">🔥 </span>{now === null ? <Skeleton width={40} height={28} /> : <AnimatedNumber value={streak} />}
               </p>
               <p className="muted" style={{ margin: 0 }}>{streak === 1 ? "day" : "days"} in a row</p>
             </div>
@@ -91,40 +94,38 @@ export default function Home() {
           </div>
           <div>
             <p style={{ margin: 0 }}>
-              <strong>{rank.name}</strong> · {profile.xp} XP
+              <strong>{rank.name}</strong> · <AnimatedNumber value={profile.xp} /> XP
               {rank.next && <span className="muted"> · {rank.toNext} XP to {rank.next}</span>}
             </p>
-            <div className="xp-bar" style={{ ["--p" as string]: rank.progress }} role="progressbar" aria-label="XP to next rank" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(rank.progress * 100)}>
-              <span />
-            </div>
+            <ProgressBar value={rank.progress} label="XP to next rank" />
           </div>
-        </section>
+        </MotionSection>
 
-        <Link href="/practice" className="card quick" aria-label="Quick review, about 2 minutes">
+        <MotionLink variants={fadeUp} href="/practice" className="card quick" aria-label="Quick review, about 2 minutes">
           <span aria-hidden="true" style={{ fontSize: "1.8rem" }}>🎯</span>
           <strong>Quick review</strong>
           <span className="muted">~{SESSION_MINUTES} min</span>
-        </Link>
-        <Link href="/practice/words" className="card quick" aria-label="Word quiz, about 2 minutes">
+        </MotionLink>
+        <MotionLink variants={fadeUp} href="/practice/words" className="card quick" aria-label="Word quiz, about 2 minutes">
           <span aria-hidden="true" style={{ fontSize: "1.8rem" }}>🧩</span>
           <strong>Word quiz</strong>
           <span className="muted">~{SESSION_MINUTES} min</span>
-        </Link>
-        <Link href="/speak" className="card quick" aria-label="Speak a word">
+        </MotionLink>
+        <MotionLink variants={fadeUp} href="/speak" className="card quick" aria-label="Speak a word">
           <span aria-hidden="true" style={{ fontSize: "1.8rem" }}>🗣️</span>
           <strong>Speak</strong>
           <span className="muted">record and compare</span>
-        </Link>
+        </MotionLink>
 
-        <section className="card tile" aria-labelledby="word-title">
+        <MotionSection variants={fadeUp} className="card tile" aria-labelledby="word-title">
           <h2 id="word-title">Today&apos;s word <span className="badge demo">Demo</span></h2>
           {wordArt(word.id) && <Image src={wordArt(word.id)!} alt="" width={96} height={96} className="art" />}
           <p className="tamil-word tamil" lang="ta" style={{ margin: 0 }}>{word.tamil}</p>
           <p style={{ margin: 0 }}>{word.meaning}</p>
           <button type="button" className="btn" aria-label={`Hear ${word.tamil}`} onClick={() => speakTamil(word.tamil)}>Hear</button>
-        </section>
+        </MotionSection>
 
-        <section className="card bento-wide tile" aria-labelledby="path-title">
+        <MotionSection variants={fadeUp} className="card bento-wide tile" aria-labelledby="path-title">
           <h2 id="path-title">Your learning path</h2>
           <Link className="chip" href="/journey" style={{ width: "fit-content" }}>Open journey map →</Link>
           <ol className="path" aria-label="Learning path">
@@ -144,8 +145,8 @@ export default function Home() {
               </li>
             ))}
           </ol>
-        </section>
-      </div>
+        </MotionSection>
+      </Stagger>
     </div>
   );
 }
