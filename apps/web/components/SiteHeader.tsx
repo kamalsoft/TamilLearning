@@ -43,7 +43,6 @@ export function SiteHeader() {
         </nav>
         <div className="site-tools">
           <ThemeSwitcher compact />
-          {pathname === "/" && <Link className="btn primary site-cta" href="/onboarding" onClick={close}>Start learning</Link>}
         </div>
       </div>
     </header>
