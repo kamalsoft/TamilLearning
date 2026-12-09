@@ -3,14 +3,16 @@
 import { useEffect, useState } from "react";
 import { ART } from "@/lib/art";
 
-// The hero is one scene in layers: a base plate, then one transparent layer per item.
+// The hero is one scene in layers: a base plate, then transparent layers. Some layers are always visible, others appear on their turn.
 // Each layer is the same size as the plate, so its edges sit exactly over the item.
-// One item is highlighted at a time, picked at random, with a glow or an emboss.
+// One item is highlighted at a time, picked at random, with a glow, shimmer, emboss or shadow.
 const LAYERS = [
-  { id: "book", src: ART.layers.book, effect: "glow" },
-  { id: "pond", src: ART.layers.pond, effect: "shimmer" },
-  { id: "studying", src: ART.layers.studying, effect: "emboss" },
-  { id: "tree", src: ART.layers.tree, effect: "shadow" },
+  // Always visible: the pond and the students keep the scene lively without covering the school.
+  { id: "pond", src: ART.layers.pond, effect: "shimmer", rest: 1 },
+  { id: "studying", src: ART.layers.studying, effect: "emboss", rest: 1 },
+  // Appear on their turn: the open book and the tree, which would otherwise cover the school.
+  { id: "book", src: ART.layers.book, effect: "glow", rest: 0 },
+  { id: "tree", src: ART.layers.tree, effect: "shadow", rest: 0 },
 ] as const;
 
 // Light motes drift over the scene. Positions are fixed so server and client render the same markup.
@@ -54,7 +56,7 @@ export function HeroStage() {
           <div
             key={l.id}
             className={`layer layer-${l.effect}${active === l.id ? " is-on" : ""}`}
-            style={{ backgroundImage: `url(${l.src})` }}
+            style={{ backgroundImage: `url(${l.src})`, ["--rest" as string]: l.rest }}
           />
         ))}
       </div>

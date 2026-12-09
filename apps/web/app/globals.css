@@ -601,16 +601,16 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 }
 .home-hero-img { position: absolute; inset: -6%; background-size: cover; background-position: center; transform-origin: 62% 72%; animation: hero-zoom 24s ease-in-out infinite, hero-drift 8s ease-in-out 1; will-change: transform, filter; }
 /* Layers: hidden at rest, so the plate shows the school. Each item appears on its own shape when highlighted. */
-.layer { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; }
+.layer { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: var(--rest, 0); }
 .layer-base { opacity: 1; }
 .layer-glow.is-on { animation: layer-glow 2.6s ease-in-out both; }
 .layer-shimmer.is-on { animation: layer-shimmer 2.6s ease-in-out both; }
 .layer-emboss.is-on { animation: layer-emboss 2.6s ease-in-out both; }
 .layer-shadow.is-on { animation: layer-shadow 2.6s ease-in-out both; }
-@keyframes layer-glow { 0%, 100% { opacity: 0; filter: none; } 40% { opacity: 1; filter: brightness(1.12) drop-shadow(0 0 12px rgba(255, 220, 130, 0.9)); } }
-@keyframes layer-shimmer { 0%, 100% { opacity: 0; filter: none; } 40% { opacity: 1; filter: brightness(1.1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); } }
-@keyframes layer-emboss { 0%, 100% { opacity: 0; filter: none; } 40% { opacity: 1; filter: drop-shadow(-2px -2px 2px rgba(255, 255, 255, 0.6)) drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.4)); } }
-@keyframes layer-shadow { 0%, 100% { opacity: 0; filter: none; } 40% { opacity: 1; filter: brightness(0.92) drop-shadow(3px 4px 6px rgba(8, 15, 46, 0.55)); } }
+@keyframes layer-glow { 0%, 100% { opacity: var(--rest, 0); filter: none; } 40% { opacity: 1; filter: brightness(1.12) drop-shadow(0 0 12px rgba(255, 220, 130, 0.9)); } }
+@keyframes layer-shimmer { 0%, 100% { opacity: var(--rest, 0); filter: none; } 40% { opacity: 1; filter: brightness(1.1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); } }
+@keyframes layer-emboss { 0%, 100% { opacity: var(--rest, 0); filter: none; } 40% { opacity: 1; filter: drop-shadow(-2px -2px 2px rgba(255, 255, 255, 0.6)) drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.4)); } }
+@keyframes layer-shadow { 0%, 100% { opacity: var(--rest, 0); filter: none; } 40% { opacity: 1; filter: brightness(0.92) drop-shadow(3px 4px 6px rgba(8, 15, 46, 0.55)); } }
 @media (prefers-reduced-motion: reduce) {
   .layer-glow.is-on { opacity: 1; filter: brightness(1.08) drop-shadow(0 0 10px rgba(255, 220, 130, 0.8)); }
 }
