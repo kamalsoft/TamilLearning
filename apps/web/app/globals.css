@@ -391,7 +391,7 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 /* Art used inline */
 .art { display: block; object-fit: contain; flex: none; }
 .banner {
-  height: 120px; border-radius: 18px; border: 1px solid var(--border);
+  height: clamp(140px, 22vw, 220px); border-radius: 18px; border: 1px solid var(--border);
   background-size: cover; background-position: center;
 }
 

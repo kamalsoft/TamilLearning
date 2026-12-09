@@ -5,7 +5,6 @@ import { asset } from "./site";
 export const ART = {
   heroSunrise: asset("/art/hero-sunrise.webp"),
   brandLogo: asset("/art/brand-logo.webp"),
-  homeBanner: asset("/art/home-banner.webp"),
   mascot: { child: asset("/art/mascot-child.webp"), teen: asset("/art/mascot-teen.webp"), adult: asset("/art/mascot-adult.webp") },
   badge: { medal: asset("/art/badge-medal.webp"), trophy: asset("/art/badge-trophy.webp"), star: asset("/art/badge-star.webp"), lamp: asset("/art/badge-lamp.webp") },
   empty: { reading: asset("/art/empty-reading.webp"), builder: asset("/art/empty-builder.webp"), pairs: asset("/art/empty-pairs.webp") },

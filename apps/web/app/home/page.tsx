@@ -49,7 +49,7 @@ export default function Home() {
   return (
     <div className="stack">
       <section style={{ padding: 0 }}>
-        <div className="banner" style={{ backgroundImage: `url(${ART.homeBanner})` }} aria-hidden="true" />
+        <div className="banner" style={{ backgroundImage: `url(${ART.heroSunrise})` }} aria-hidden="true" />
         <h1 className="tamil" style={{ marginTop: 12 }}>வணக்கம்! Welcome back</h1>
         <p className="muted">{greet}</p>
         <div style={{ marginTop: 8 }}><ThemeSwitcher /></div>
