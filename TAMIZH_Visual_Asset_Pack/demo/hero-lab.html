@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAMIZH hero lab (demo)</title>
+<style>
+  :root { --bg: #080f2e; --text: #fff9ec; --muted: #aeb9d2; --accent: #f5b82e; --panel: #14265b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  .lead { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
+
+  /* The hero panel: the plate's own ratio, so every layer lines up. */
+  .hero { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1493 / 640; border-radius: 28px; background: #0c1a40; }
+  .stage { position: absolute; inset: 0; }
+  .layer { position: absolute; inset: 0; background-size: 100% 100%; background-position: center; opacity: var(--rest, 0); }
+  .layer.base { opacity: 1; }
+
+  /* Pond and students are always visible; book and tree appear on their turn. */
+  .layer.is-on { animation-duration: 2.6s; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+  .layer.glow.is-on { animation-name: glow; }
+  .layer.shimmer.is-on { animation-name: shimmer; }
+  .layer.emboss.is-on { animation-name: emboss; }
+  .layer.shadow.is-on { animation-name: shadow; }
+  @keyframes glow { 0%, 100% { opacity: var(--rest, 0); filter: none; } 40% { opacity: 1; filter: brightness(1.12) drop-shadow(0 0 12px rgba(255, 220, 130, 0.9)); } }
+  @keyframes shimmer { 0%, 100% { opacity: var(--rest, 0); filter: none; } 40% { opacity: 1; filter: brightness(1.1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); } }
+  @keyframes emboss { 0%, 100% { opacity: var(--rest, 0); filter: none; } 40% { opacity: 1; filter: drop-shadow(-2px -2px 2px rgba(255, 255, 255, 0.6)) drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.4)); } }
+  @keyframes shadow { 0%, 100% { opacity: var(--rest, 0); filter: none; } 40% { opacity: 1; filter: brightness(0.92) drop-shadow(3px 4px 6px rgba(8, 15, 46, 0.55)); } }
+
+  /* Colour drift over the whole scene, once, then it stops. */
+  .stage { animation: drift 8s ease-in-out 1; }
+  @keyframes drift { 0% { filter: hue-rotate(0deg) saturate(1) brightness(1); } 50% { filter: hue-rotate(-4deg) saturate(1.08) brightness(1.04); } 100% { filter: hue-rotate(0deg) saturate(1) brightness(1); } }
+
+  /* Light motes */
+  .mote { position: absolute; width: 6px; height: 6px; border-radius: 50%; opacity: 0; pointer-events: none;
+    background: radial-gradient(circle, #fff6c8 0%, rgba(255, 230, 150, 0) 70%); animation: rise linear infinite; }
+  @keyframes rise { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translate3d(14px, -140px, 0); opacity: 0; } }
+
+  /* Entrance */
+  .hero { animation: enter 1.2s ease both; }
+  @keyframes enter { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; align-items: center; }
+  button { font: inherit; font-weight: 600; min-height: 40px; padding: 8px 14px; border-radius: 12px; border: 1px solid #2c4378; background: var(--panel); color: var(--text); cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--accent); color: #080f2e; border-color: var(--accent); }
+  .note { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage, .hero, .mote, .layer.is-on { animation: none !important; }
+    .layer.glow.is-on { opacity: 1; filter: brightness(1.08) drop-shadow(0 0 10px rgba(255, 220, 130, 0.8)); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hero lab (demo, not on the site)</h1>
+  <p class="lead">The school, pond and students are visible; the book and the tree appear on their turn. Use the buttons to test each item.</p>
+
+  <div class="hero" id="hero">
+    <div class="stage" id="stage">
+      <div class="layer base" style="background-image:url(../generated/hero-layer.png)"></div>
+      <div class="layer shimmer" data-id="pond" style="--rest:1;background-image:url(../generated/pond.png)"></div>
+      <div class="layer emboss" data-id="studying" style="--rest:1;background-image:url(../generated/studying.png)"></div>
+      <div class="layer glow" data-id="book" style="background-image:url(../generated/book.png)"></div>
+      <div class="layer shadow" data-id="tree" style="background-image:url(../generated/tree.png)"></div>
+    </div>
+    <div id="motes"></div>
+  </div>
+
+  <div class="controls" role="group" aria-label="Highlight test">
+    <button type="button" id="pause" aria-pressed="false">Pause highlights</button>
+    <button type="button" data-pick="random" aria-pressed="true">Random</button>
+    <button type="button" data-pick="book">Book</button>
+    <button type="button" data-pick="pond">Pond</button>
+    <button type="button" data-pick="studying">Students</button>
+    <button type="button" data-pick="tree">Tree</button>
+  </div>
+  <p class="note">Demo for review. Once approved, the same layers and timings move to the landing page. Reduced motion stops the cycle and keeps a soft glow on the book.</p>
+</div>
+
+<script>
+  // Motes (fixed positions)
+  const motes = [[12,80,11,0],[27,92,13,3],[41,88,10,6],[56,95,14,1.5],[63,84,12,4.5],[78,90,9,7],[90,86,13,2.5],[34,76,11,8]];
+  const box = document.getElementById('motes');
+  for (const [x, y, d, delay] of motes) {
+    const m = document.createElement('span');
+    m.className = 'mote';
+    m.style.cssText = `left:${x}%;top:${y}%;animation-duration:${d}s;animation-delay:${delay}s`;
+    box.appendChild(m);
+  }
+
+  // Highlights: one item at a time; random by default, or a chosen item.
+  const items = [...document.querySelectorAll('.layer[data-id]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paused = false, pick = 'random', current = null, last = -1, timer = null;
+
+  function show(el) {
+    if (current) current.classList.remove('is-on');
+    current = el;
+    if (el) el.classList.add('is-on');
+  }
+  function next() {
+    if (paused) return;
+    let el;
+    if (pick !== 'random') el = items.find(i => i.dataset.id === pick);
+    else {
+      let i; do { i = Math.floor(Math.random() * items.length); } while (i === last && items.length > 1);
+      last = i; el = items[i];
+    }
+    show(el);
+    timer = setTimeout(() => { show(null); timer = setTimeout(next, pick === 'random' ? 1500 : 2600); }, 2600);
+  }
+  function start() { clearTimeout(timer); show(null); timer = setTimeout(next, 600); }
+
+  if (reduce) {
+    show(items.find(i => i.dataset.id === 'book'));
+  } else {
+    start();
+  }
+
+  document.getElementById('pause').addEventListener('click', (e) => {
+    paused = !paused;
+    e.currentTarget.setAttribute('aria-pressed', String(paused));
+    e.currentTarget.textContent = paused ? 'Resume highlights' : 'Pause highlights';
+    if (paused) { clearTimeout(timer); show(null); } else if (!reduce) start();
+  });
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', (e) => {
+    document.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', String(x === e.currentTarget)));
+    pick = e.currentTarget.dataset.pick;
+    if (!reduce) { paused = false; document.getElementById('pause').setAttribute('aria-pressed', 'false'); document.getElementById('pause').textContent = 'Pause highlights'; start(); }
+  }));
+</script>
+</body>
+</html>
