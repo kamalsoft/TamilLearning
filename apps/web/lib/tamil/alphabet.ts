@@ -8,6 +8,10 @@ export interface Letter {
   glyph: string;
   kind: LetterKind;
   romanization: string;
+  // Uyirmei only: the consonant base (with inherent vowel) and the vowel sign.
+  // The sign is "" for அ, where the consonant stands alone.
+  base?: string;
+  sign?: string;
 }
 
 const PULLI = "்";
@@ -70,6 +74,8 @@ export function buildAlphabet(): Letter[] {
         glyph: c.glyph + v.sign,
         kind: "uyirmei",
         romanization: c.roman + v.roman,
+        base: c.glyph,
+        sign: v.sign,
       });
     }
   }

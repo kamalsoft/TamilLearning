@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { ALPHABET, KIND_LABELS, type Letter, type LetterKind } from "@/lib/tamil/alphabet";
 import { speakTamil } from "@/lib/audio/speech";
+import { TracePad } from "@/components/TracePad";
 
 const TABS: LetterKind[] = ["uyir", "mei", "uyirmei", "aytham"];
 
@@ -61,9 +62,22 @@ export default function AlphabetChart() {
         <section className="card hero" aria-live="polite">
           <p className="glyph-hero" aria-hidden="true">{selected.glyph}</p>
           <h2>{KIND_LABELS[selected.kind].english}</h2>
+          {selected.kind === "uyirmei" && selected.base !== undefined && selected.sign !== undefined && (
+            <div className="breakdown" aria-label="Letter parts">
+              <span className="part tamil" aria-label={`consonant ${selected.base}`}>{selected.base}</span>
+              <span className="op" aria-hidden="true">+</span>
+              <span className="part tamil" aria-label={selected.sign ? "vowel sign" : "no vowel sign"}>{selected.sign || "—"}</span>
+              <span className="op" aria-hidden="true">=</span>
+              <span className="part tamil" aria-label={`letter ${selected.glyph}`}>{selected.glyph}</span>
+            </div>
+          )}
           <div className="row" style={{ justifyContent: "center" }}>
             <button type="button" className="btn primary" onClick={() => speakTamil(selected.glyph)}>Hear letter</button>
           </div>
+          <p className="muted" style={{ fontSize: "0.85rem", margin: 0 }}>
+            Sign names (kaal, kombu, vilangu) are not shown until a Tamil reviewer confirms them.
+          </p>
+          <TracePad glyph={selected.glyph} />
           <p className="muted" style={{ fontSize: "0.85rem" }}>
             Sound uses your device&apos;s text-to-speech voice, not reviewed native audio.
           </p>

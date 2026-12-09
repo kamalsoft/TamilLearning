@@ -33,3 +33,14 @@ describe("247-letter chart", () => {
     expect(ALPHABET.find((l) => l.id === "uyirmei:k:ā")?.glyph).toBe("கா");
   });
 });
+
+describe("uyirmei breakdown", () => {
+  it("every uyirmei glyph is its base consonant plus its vowel sign", () => {
+    for (const l of ALPHABET.filter((x) => x.kind === "uyirmei")) {
+      expect(l.base! + l.sign!).toBe(l.glyph);
+    }
+  });
+  it("அ-series letters have no vowel sign", () => {
+    expect(ALPHABET.find((l) => l.id === "uyirmei:k:a")?.sign).toBe("");
+  });
+});

@@ -237,3 +237,22 @@ html[data-mode="little"] .chip { min-height: 64px; font-size: 1.15rem; }
 .glyph-cell .g { font-size: 1.7rem; line-height: 1.2; font-family: var(--font-tamil), "Noto Sans Tamil", system-ui, sans-serif; }
 .glyph-cell .r { font-size: 0.75rem; color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Script Lab: trace pad and uyirmei breakdown */
+.trace-stage { position: relative; width: min(320px, 100%); aspect-ratio: 1; margin: 0 auto; }
+.trace-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border-radius: 16px; border: 2px dashed var(--border); background: transparent;
+  touch-action: none; cursor: crosshair; color: var(--accent-soft);
+}
+.trace-ref {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 12rem; line-height: 1; opacity: 0.18; color: var(--text); pointer-events: none;
+}
+.breakdown { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.breakdown .part {
+  min-width: 84px; min-height: 84px; padding: 8px; border-radius: 16px;
+  border: 1px solid var(--border); background: var(--surface);
+  display: flex; align-items: center; justify-content: center; font-size: 2.4rem;
+}
+.breakdown .op { font-size: 1.6rem; color: var(--muted); }
