@@ -111,6 +111,13 @@ export default function Settings() {
       <section className="card stack">
         <h2>Combined chart</h2>
         <p className="muted" style={{ margin: 0 }}>How the sweep runs on the combined chart. Press Play sweep on the chart to start it.</p>
+        <p style={{ margin: 0 }}><strong>Animation</strong></p>
+        <div className="grid two" role="radiogroup" aria-label="Chart animation">
+          {([["auto", "Automatic"], ["manual", "Manual"]] as const).map(([v, l]) => (
+            <button key={v} type="button" role="radio" aria-checked={profile.chartMode === v} className="chip" onClick={() => update({ chartMode: v })}>{l}</button>
+          ))}
+        </div>
+        <p className="muted" style={{ margin: 0 }}>Automatic plays the sweep once when the chart opens. Manual only animates a letter when you tap it.</p>
         <p style={{ margin: 0 }}><strong>Pattern</strong></p>
         <div className="grid three" role="radiogroup" aria-label="Sweep pattern">
           {([["vertical", "Vertical"], ["horizontal", "Horizontal"], ["diagonal", "Diagonal →"]] as const).map(([v, l]) => (

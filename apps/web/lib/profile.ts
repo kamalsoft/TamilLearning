@@ -30,6 +30,7 @@ export interface Profile {
   chartPattern: "vertical" | "horizontal" | "diagonal"; // sweep on the combined chart
   chartSpeed: 200 | 400 | 600; // milliseconds per step
   chartSpeak: boolean; // speak each letter as the sweep passes
+  chartMode: "auto" | "manual"; // auto: the sweep plays when the chart opens; manual: letters animate on tap
 }
 
 export const DEFAULT_PROFILE: Profile = {
@@ -48,6 +49,7 @@ export const DEFAULT_PROFILE: Profile = {
   chartPattern: "vertical",
   chartSpeed: 400,
   chartSpeak: false,
+  chartMode: "manual",
 };
 
 const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
@@ -95,6 +97,7 @@ export function parseProfile(raw: unknown): Profile {
     chartPattern: pick(o.chartPattern, ["vertical", "horizontal", "diagonal"] as const, DEFAULT_PROFILE.chartPattern),
     chartSpeed: o.chartSpeed === 200 || o.chartSpeed === 400 || o.chartSpeed === 600 ? o.chartSpeed : DEFAULT_PROFILE.chartSpeed,
     chartSpeak: o.chartSpeak === true,
+    chartMode: pick(o.chartMode, ["auto", "manual"] as const, DEFAULT_PROFILE.chartMode),
     xp: typeof o.xp === "number" && Number.isFinite(o.xp) && o.xp >= 0 ? Math.floor(o.xp) : 0,
   };
 }

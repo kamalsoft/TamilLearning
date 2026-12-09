@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ALPHABET, CONSONANTS, CONSONANT_GROUPS, KIND_LABELS, VOWELS, type ConsonantGroup } from "@/lib/tamil/alphabet";
 import { splitSyllables } from "@/lib/tamil/syllables";
 import { DEMO_WORDS } from "@/lib/vocab/seed";
@@ -106,6 +106,20 @@ export default function CombinedChart() {
     if (!focusLetter) return [];
     return DEMO_WORDS.filter((w) => splitSyllables(w.tamil).includes(focusLetter.glyph)).slice(0, 4);
   }, [focusLetter]);
+
+  // Automatic mode: start the sweep once when the chart opens (not when reduced motion is on).
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (autoStarted.current || profile.chartMode !== "auto") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => {
+      autoStarted.current = true;
+      setSelected(null);
+      setStepIdx(0);
+      setRunning(true);
+    }, 600);
+    return () => clearTimeout(t);
+  }, [profile.chartMode]);
 
   const groupIdx = CONSONANT_GROUPS.indexOf(group);
   const stepGroup = (d: number) => setGroup(CONSONANT_GROUPS[(groupIdx + d + CONSONANT_GROUPS.length) % CONSONANT_GROUPS.length]);
