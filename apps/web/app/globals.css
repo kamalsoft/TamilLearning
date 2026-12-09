@@ -480,10 +480,10 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 .site-nav a[aria-current="page"] { color: var(--accent-text); background: var(--surface-2); }
 
 .landing-hero { position: relative; overflow: hidden; color: #fff9ec; min-height: 70vh; display: flex; align-items: center; }
-.landing-hero-scene { position: absolute; inset: 0; background-size: cover; background-position: center bottom; }
+.landing-hero-scene { position: absolute; inset: 0; background-size: cover; background-position: center 42%; }
 .landing-hero::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(8, 15, 46, 0.92) 0%, rgba(8, 15, 46, 0.7) 55%, rgba(8, 15, 46, 0.35) 100%);
+  background: linear-gradient(90deg, rgba(8, 15, 46, 0.8) 0%, rgba(8, 15, 46, 0.45) 45%, rgba(8, 15, 46, 0.08) 100%);
 }
 .landing-hero-copy { position: relative; z-index: 1; max-width: 640px; padding: 48px 20px; display: grid; gap: 16px; }
 .landing-hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.15; margin: 0; color: #fff9ec; }
