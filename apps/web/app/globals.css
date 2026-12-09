@@ -714,3 +714,34 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .combined-detail h2 { margin: 0; font-size: 1.1rem; }
 .combined-glyph-big { margin: 0; font-size: 4rem; line-height: 1.2; color: var(--glyph); }
 .combined-words { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+
+/* ---- Full chart page: uses the window width; wide screens show all 18 columns with no scroll ---- */
+.chart-page { width: min(1408px, calc(100vw - 32px)); position: relative; left: 50%; translate: -50% 0; display: grid; gap: 14px; }
+.chart-wrap { border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--card); overflow-x: auto; }
+.chart-fit { width: 100%; table-layout: fixed; }
+.chart-fit th.row-head { width: 56px; }
+.chart-fit td { padding: 0; }
+.chart-fit td .cell-btn { min-width: 0; min-height: 0; height: clamp(22px, calc((100svh - 400px) / 12), 56px); padding: 0; font-size: clamp(1.05rem, 2.1vw, 1.5rem); transition: opacity 0.25s ease, filter 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; }
+.chart-fit td .cell-btn[aria-pressed="true"] { outline: none; background: transparent; }
+.chart-fit th.is-head { color: var(--accent-text); }
+.chart-fit th.row-head.is-head { color: var(--accent-text); }
+/* Row and column of the focus letter */
+.chart-fit td .cell-btn.is-line { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+/* Focus blur: everything outside the row and column fades */
+.chart-fit td .cell-btn.is-dim { opacity: 0.35; filter: blur(1px); }
+/* Glow: the lit letters */
+.chart-fit td .cell-btn.is-lit { background: color-mix(in srgb, var(--accent) 30%, transparent); box-shadow: 0 0 14px rgba(245, 184, 46, 0.7); transform: scale(1.08); }
+/* Emboss: the focus letter looks raised */
+.chart-fit td .cell-btn.is-focus { background: var(--surface); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.35), inset -1px -1px 0 rgba(0, 0, 0, 0.35), 0 0 18px rgba(245, 184, 46, 0.9); transform: scale(1.14); }
+.chart-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chart-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+.chart-speed .select { min-height: 40px; }
+@media (max-width: 899px) {
+  .chart-fit td .cell-btn { font-size: 1.35rem; height: 40px; }
+  .chart-fit th.row-head { width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-fit td .cell-btn { transition: none; }
+  .chart-fit td .cell-btn.is-lit, .chart-fit td .cell-btn.is-focus { transform: none; }
+  .chart-fit td .cell-btn.is-dim { filter: none; }
+}
