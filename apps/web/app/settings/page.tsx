@@ -8,9 +8,9 @@ import { dayKey } from "@/lib/streak";
 import type { AgeMode, Profile, Proficiency, ThemeChoice } from "@/lib/profile";
 
 const THEMES: [ThemeChoice, string][] = [
-  ["explorer", "Explorer · kids & beginners"],
-  ["scholar", "Scholar · students"],
-  ["architect", "Architect · experts"],
+  ["explorer", "Explorer"],
+  ["scholar", "Scholar"],
+  ["architect", "Architect"],
   ["system", "System"],
   ["royal-night", "Royal Night"],
   ["palm-leaf", "Palm Leaf"],
@@ -62,11 +62,22 @@ export default function Settings() {
 
       <section className="card stack">
         <h2>Theme</h2>
-        <div className="grid two" role="radiogroup" aria-label="Theme">
-          {THEMES.map(([v, l]) => (
-            <button key={v} type="button" role="radio" aria-checked={profile.theme === v} className="chip" onClick={() => update({ theme: v })}>{l}</button>
+        <div className="persona-grid" role="radiogroup" aria-label="Learning style">
+          {[["explorer", "Explorer", "Kids & beginners. Bright, playful and tactile."], ["scholar", "Scholar", "Students. Clean and focused."], ["architect", "Architect", "Experts. Dark, dense, distraction-free."]].map(([v, l, d]) => (
+            <button key={v} type="button" role="radio" aria-checked={profile.theme === v} className="persona-card" onClick={() => update({ theme: v as ThemeChoice })}>
+              <strong>{l}</strong>
+              <span>{d}</span>
+            </button>
           ))}
         </div>
+        <details>
+          <summary className="chip" style={{ width: "fit-content" }}>Classic palettes and System</summary>
+          <div className="grid two" role="radiogroup" aria-label="Classic palettes" style={{ marginTop: 10 }}>
+            {THEMES.filter(([v]) => !["explorer", "scholar", "architect"].includes(v)).map(([v, l]) => (
+              <button key={v} type="button" role="radio" aria-checked={profile.theme === v} className="chip" onClick={() => update({ theme: v })}>{l}</button>
+            ))}
+          </div>
+        </details>
         <div className="row" role="radiogroup" aria-label="Text size">
           {([["normal", "Normal"], ["large", "Large"], ["xlarge", "Extra large"]] as const).map(([v, l]) => (
             <button key={v} type="button" role="radio" aria-checked={profile.fontSize === v} className="chip" onClick={() => update({ fontSize: v })}>{l}</button>

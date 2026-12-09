@@ -60,6 +60,7 @@ export default function Onboarding() {
 
       <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
         <legend><strong>Who is learning?</strong></legend>
+        <div className="age-grid">
         {AGE.map(([v, label, hint]) => (
           <label key={v} className="radio-option">
             <input type="radio" name="age" value={v} checked={profile.ageMode === v} onChange={() => update({ ageMode: v })} />
@@ -67,6 +68,7 @@ export default function Onboarding() {
             <span><strong>{label}</strong><br /><span className="muted">{hint}</span></span>
           </label>
         ))}
+        </div>
       </fieldset>
 
       <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>

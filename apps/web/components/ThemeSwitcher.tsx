@@ -10,8 +10,20 @@ const PERSONAS: { value: ThemeChoice; label: string; hint: string }[] = [
   { value: "architect", label: "Architect", hint: "Experts & professionals" },
 ];
 
-export function ThemeSwitcher() {
+// Full switcher (chips) on pages with room; compact (a select) in the top bar.
+export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
   const { profile, update } = useProfile();
+  if (compact) {
+    return (
+      <label className="theme-select">
+        <span className="sr-only">Learning style</span>
+        <select className="select" value={profile.theme} onChange={(e) => update({ theme: e.target.value as ThemeChoice })}>
+          {PERSONAS.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
+          {!PERSONAS.some((p) => p.value === profile.theme) && <option value={profile.theme}>Classic palette</option>}
+        </select>
+      </label>
+    );
+  }
   return (
     <div role="radiogroup" aria-label="Learning style" className="row">
       {PERSONAS.map((p) => (
