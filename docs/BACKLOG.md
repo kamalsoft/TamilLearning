@@ -1,6 +1,6 @@
 # TAMIZH — Backlog
 
-Ordered by dependency and value. Each item is finished (built, tested, checked in the browser where it has UI) before the next starts. Requirement IDs refer to `docs/REQUIREMENTS.md`.
+Ordered by dependency and value. Each item is built and tested before the next starts. Browser checks are listed under "Verification gaps" below. Requirement IDs refer to `docs/REQUIREMENTS.md`.
 
 ## Ready — in order
 
@@ -17,6 +17,14 @@ Ordered by dependency and value. Each item is finished (built, tested, checked i
 | B-09 | Word-tile sentence builder engine | FR-5.1 | Done (no patterns) |
 | B-10 | Minimal-pair listening engine | FR-4.1 | Done (no pairs) |
 | B-11 | Offline app shell (service worker) | FR-9.1 | Done |
+
+## Verification gaps (not yet checked in a browser)
+
+- B-05: light and high-contrast themes at extra-large text (screenshot did not render).
+- B-06: trace pad drawing and breakdown on a selected uyirmei letter.
+- B-07: microphone recording and playback.
+- B-08 to B-10: reader, sentence builder and pairs screens (empty states only; their logic is unit-tested).
+- B-11: offline behaviour (service worker serves cached pages with the network off).
 
 ## Blocked — not scheduled until the owner unblocks them
 
