@@ -700,3 +700,17 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 /* Full-height frame: the footer sits at the bottom of the window on short pages */
 body { display: flex; flex-direction: column; min-height: 100vh; }
 #main { flex: 1 0 auto; }
+
+/* ---- Combined letters page (/combined) ---- */
+.back-link { color: var(--accent-text); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.back-link:hover { text-decoration: underline; }
+.combined-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.combined-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.combined-tile { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 92px; padding: 10px 6px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; }
+.combined-tile[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); }
+.combined-glyph { font-size: 2.2rem; line-height: 1.1; color: var(--glyph); }
+.combined-sub { font-size: 0.8rem; color: var(--muted); }
+.combined-detail { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.combined-detail h2 { margin: 0; font-size: 1.1rem; }
+.combined-glyph-big { margin: 0; font-size: 4rem; line-height: 1.2; color: var(--glyph); }
+.combined-words { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }

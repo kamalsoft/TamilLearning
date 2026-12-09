@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ALPHABET, CONSONANTS, CONSONANT_GROUPS, KIND_LABELS, VOWEL_SIGNS, VOWELS, type ConsonantGroup, type Letter } from "@/lib/tamil/alphabet";
 import { splitSyllables } from "@/lib/tamil/syllables";
@@ -9,7 +10,6 @@ import { TracePad } from "@/components/TracePad";
 import { PageHeader, Section } from "@/components/PageTemplate";
 
 const BY_ID = new Map(ALPHABET.map((l) => [l.id, l]));
-const uyirmei = (consonantRoman: string, vowelRoman: string) => BY_ID.get(`uyirmei:${consonantRoman}:${vowelRoman}`)!;
 const mei = (consonantRoman: string) => BY_ID.get(`mei:${consonantRoman}`)!;
 const uyir = (vowelRoman: string) => BY_ID.get(`uyir:${vowelRoman}`)!;
 
@@ -41,18 +41,6 @@ export default function AlphabetChart() {
     const matches = (syl: string) => (selected.kind === "mei" ? syl.endsWith(selected.glyph) : syl === selected.glyph);
     return DEMO_WORDS.filter((w) => splitSyllables(w.tamil).some(matches)).slice(0, 4);
   }, [selected]);
-
-  const cell = (l: Letter, label?: string) => (
-    <button
-      type="button"
-      className="cell-btn"
-      aria-pressed={selected?.id === l.id}
-      aria-label={label ?? l.glyph}
-      onClick={() => pick(l)}
-    >
-      <span aria-hidden="true">{l.glyph}</span>
-    </button>
-  );
 
   return (
     <div className="stack">
@@ -147,35 +135,8 @@ export default function AlphabetChart() {
         ))}
       </Section>
 
-      <Section id="combined" title="Combined · உயிர்மெய்" lead="Each consonant with each vowel: 18 × 12 = 216 letters. Scroll sideways; tap a letter.">
-        <div className="table-wrap">
-          <table className="chart-table">
-            <caption className="sr-only">Combined letters: vowel signs down, consonants across</caption>
-            <thead>
-              <tr>
-                <th className="row-head" scope="col">Vowel</th>
-                {CONSONANT_GROUPS.map((g) => (
-                  <th key={g} scope="colgroup" colSpan={6}>{g}</th>
-                ))}
-              </tr>
-              <tr>
-                <th className="row-head" scope="col" aria-label="Vowel">·</th>
-                {CONSONANTS.map((c) => <th key={c.roman} scope="col">{c.glyph}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {VOWELS.map((v) => (
-                <tr key={v.roman}>
-                  <th className="row-head" scope="row">{v.glyph}</th>
-                  {CONSONANTS.map((c) => {
-                    const l = uyirmei(c.roman, v.roman);
-                    return <td key={l.id}>{cell(l)}</td>;
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <Section id="combined" title="Combined · உயிர்மெய்" lead="216 letters: each consonant with each vowel sign. They now have their own page.">
+        <Link className="btn primary" href="/combined">Open the combined letters</Link>
       </Section>
 
       <Section id="aytham" title="Aytham · ஃ" lead="A special letter. It is counted in the 247 but has no row in the combined table.">
