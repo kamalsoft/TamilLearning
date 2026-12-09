@@ -5,6 +5,13 @@ import { asset } from "./site";
 export const ART = {
   heroSunrise: asset("/art/hero-sunrise.webp"),
   heroModern: asset("/art/hero-modern.webp"),
+  heroBase: asset("/art/hero-base.webp"),
+  layers: {
+    book: asset("/art/layer-book.webp"),
+    pond: asset("/art/layer-pond.webp"),
+    studying: asset("/art/layer-studying.webp"),
+    tree: asset("/art/layer-tree.webp"),
+  },
   brandLogo: asset("/art/brand-logo.webp"),
   mascot: { child: asset("/art/mascot-child.webp"), teen: asset("/art/mascot-teen.webp"), adult: asset("/art/mascot-adult.webp") },
   badge: { medal: asset("/art/badge-medal.webp"), trophy: asset("/art/badge-trophy.webp"), star: asset("/art/badge-star.webp"), lamp: asset("/art/badge-lamp.webp") },
