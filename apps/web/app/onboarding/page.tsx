@@ -46,7 +46,7 @@ export default function Onboarding() {
   return (
     <main className="main stack">
       <div className="banner" style={{ backgroundImage: `url(${ART.heroSunrise})` }} aria-hidden="true" />
-      <PageHeader eyebrow="Start" title="Set up your learning" lead="You can change any of this later in Settings. Your progress is kept." />
+      <PageHeader title="Set up your learning" lead="You can change any of this later in Settings. Your progress is kept." />
 
       <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
         <legend><strong>Interface language</strong></legend>
