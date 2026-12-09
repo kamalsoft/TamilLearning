@@ -64,4 +64,4 @@ export function Skeleton({ width, height = 20 }: { width: number | string; heigh
 }
 
 export const MotionSection = motion.section;
-export const MotionLink = motion(Link);
+export const MotionLink = motion.create(Link);
