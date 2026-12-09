@@ -495,40 +495,20 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 .landing-note { margin: 0; font-size: 0.85rem; color: #d7dcef; }
 .landing-ghost { background: transparent; color: #fff9ec; border-color: #fff9ec; }
 
-.stats-strip {
-  list-style: none; margin: 0; padding: 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
-  background: var(--surface); border-bottom: var(--border-w) solid var(--border);
-}
-.stats-strip li { text-align: center; color: var(--muted); font-size: 0.9rem; }
-.stats-strip strong { display: block; font-family: var(--font-display); font-size: 1.6rem; color: var(--text); }
-@media (min-width: 800px) { .stats-strip { grid-template-columns: repeat(4, 1fr); padding: 24px 40px; } }
 
 .landing-section { padding: 40px 16px; max-width: 1100px; margin: 0 auto; display: grid; gap: 20px; }
 .landing-section h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); }
-.landing-band { background: var(--surface-2); }
-.landing-band .landing-section { padding-left: 16px; padding-right: 16px; }
 
-.path-grid, .style-grid, .feature-grid, .steps { display: grid; gap: 14px; grid-template-columns: 1fr; list-style: none; margin: 0; padding: 0; }
+.path-grid, .style-grid { display: grid; }
 .path-card { text-decoration: none; color: var(--text); display: grid; gap: 8px; align-content: start; }
-.path-card h3, .step h3, .style-card h3, .feature { margin: 0; }
-.path-more { color: var(--accent-text); font-weight: 700; }
-.step { display: grid; gap: 6px; }
-.step-n {
-  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--accent); color: var(--on-accent); font-weight: 700; box-shadow: var(--btn-shadow);
-}
+.path-card h3, .step h3, .style-card h3, .path-more { color: var(--accent-text); font-weight: 700; }
 .style-card { display: grid; gap: 8px; justify-items: start; }
-.feature { font-size: 1rem; }
 @media (min-width: 640px) {
-  .path-grid, .steps, .style-grid { grid-template-columns: repeat(2, 1fr); }
-  .feature-grid { grid-template-columns: repeat(2, 1fr); }
-}
+  .path-grid, .style-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 @media (min-width: 960px) {
-  .path-grid, .style-grid { grid-template-columns: repeat(4, 1fr); }
-  .style-grid { grid-template-columns: repeat(3, 1fr); }
-  .steps { grid-template-columns: repeat(3, 1fr); }
-  .feature-grid { grid-template-columns: repeat(3, 1fr); }
-}
+  .path-grid, .style-grid { grid-template-columns: repeat(3, 1fr); }
+  }
 
 .landing-cta {
   background: var(--surface); border-top: var(--border-w) solid var(--border); border-bottom: var(--border-w) solid var(--border);
@@ -600,6 +580,13 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 /* Landing hero on wide screens: the box has the image's 16:9 ratio, so the whole picture shows */
 @media (min-width: 800px) {
   /* A strip: the image fits the screen width; its height is limited, so the middle band shows */
-  .landing-hero { min-height: 300px; height: 44vh; max-height: 460px; aspect-ratio: auto; }
+  .landing-hero { min-height: 340px; height: 56vh; max-height: 600px; aspect-ratio: auto; }
   .landing-hero-scene { background-size: 100% auto; background-position: center; }
 }
+
+/* Landing: path cards with a rich gold accent */
+.path-card { border-top: 3px solid var(--accent); }
+.path-card-icon { font-size: 2rem; line-height: 1; }
+
+.path-card h3 { color: var(--text); }
+.style-card h3 { color: var(--text); }
