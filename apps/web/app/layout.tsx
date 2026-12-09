@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Tamil } from "next/font/google";
+import { Noto_Sans_Tamil, Fredoka, Nunito, Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { ProfileProvider } from "@/components/ProfileProvider";
@@ -12,6 +12,13 @@ const tamil = Noto_Sans_Tamil({
   display: "swap",
 });
 
+// Persona fonts (docs/ui_overhaul_spec.md §1). Only the variable names are used; globals.css picks them per theme.
+const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka", display: "swap" });
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", display: "swap" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+
 export const metadata: Metadata = {
   title: "தமிழ் | TAMIZH — Learn Tamil",
   description: "Learn Tamil script, vocabulary and more. Prototype with demo content.",
@@ -22,7 +29,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={tamil.variable} data-theme="royal-night" data-mode="adults">
+    <html lang="en" className={`${tamil.variable} ${fredoka.variable} ${nunito.variable} ${jakarta.variable} ${inter.variable} ${jetbrains.variable}`} data-theme="royal-night" data-mode="adults">
       <body>
         <ProfileProvider>
           <AppShell>{children}</AppShell>

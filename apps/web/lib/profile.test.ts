@@ -13,6 +13,10 @@ describe("profile", () => {
     expect(parseProfileJson("{not json")).toEqual(DEFAULT_PROFILE);
     expect(parseProfileJson(null)).toEqual(DEFAULT_PROFILE);
   });
+  it("accepts the persona themes and rejects unknown ones", () => {
+    expect(parseProfile({ theme: "scholar" }).theme).toBe("scholar");
+    expect(parseProfile({ theme: "neon" }).theme).toBe("royal-night");
+  });
   it("resolves system theme from preference", () => {
     expect(resolveTheme("system", true)).toBe("royal-night");
     expect(resolveTheme("system", false)).toBe("palm-leaf");

@@ -7,6 +7,9 @@ import { dayKey } from "@/lib/streak";
 import type { AgeMode, Profile, Proficiency, ThemeChoice } from "@/lib/profile";
 
 const THEMES: [ThemeChoice, string][] = [
+  ["explorer", "Explorer · kids & beginners"],
+  ["scholar", "Scholar · students"],
+  ["architect", "Architect · experts"],
   ["system", "System"],
   ["royal-night", "Royal Night"],
   ["palm-leaf", "Palm Leaf"],
