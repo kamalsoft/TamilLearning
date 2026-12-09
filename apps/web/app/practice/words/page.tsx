@@ -8,6 +8,7 @@ import { buildWordQuestion } from "@/lib/practice/word-quiz";
 import type { Question } from "@/lib/practice/quiz";
 import { DEMO_WORDS, type WordEntry } from "@/lib/vocab/seed";
 import { speakTamil } from "@/lib/audio/speech";
+import { addActiveDay, dayKey } from "@/lib/streak";
 
 const SESSION_SIZE = 8;
 const key = (w: WordEntry) => `word:${w.id}`;
@@ -36,7 +37,11 @@ export default function WordPractice() {
     if (!session || session.answer) return;
     const q = session.questions[session.index];
     const correct = wordId === q.target.id;
-    update({ review: grade(profile.review, key(q.target), correct, session.startedAt) });
+    const today = dayKey(new Date());
+    update({
+      review: grade(profile.review, key(q.target), correct, session.startedAt),
+      activeDays: addActiveDay(profile.activeDays, today),
+    });
     speakTamil(q.target.tamil);
     setSession({ ...session, answer: wordId, correct: session.correct + (correct ? 1 : 0) });
   };

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useProfile } from "@/components/ProfileProvider";
 import { summarize, type Tally } from "@/lib/progress";
+import { currentStreak, dayKey as dayKeyOf } from "@/lib/streak";
 
 const SKILLS: { name: string; tracked: "letters" | "words" | null }[] = [
   { name: "Script", tracked: "letters" },
@@ -36,10 +37,18 @@ export default function Progress() {
     setNow(Date.now());
   }, []);
   const s = summarize(profile.review, now ?? 0);
+  const today = now !== null ? dayKeyOf(new Date(now)) : null;
+  const streak = today ? currentStreak(profile.activeDays, today) : 0;
 
   return (
     <div className="stack">
       <h1>Progress</h1>
+      <div className="card">
+        <h2>Streak</h2>
+        <p style={{ margin: 0 }}>{streak} {streak === 1 ? "day" : "days"} in a row</p>
+        <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>A day counts when you answer at least one practice question.</p>
+      </div>
+
       <p className="muted">Only Script and Vocabulary are tracked so far. The other skills will appear as their practice modes are built.</p>
 
       <section className="stack" aria-label="Skills">

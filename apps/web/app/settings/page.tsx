@@ -1,7 +1,10 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { useProfile } from "@/components/ProfileProvider";
-import type { AgeMode, Proficiency, ThemeChoice } from "@/lib/profile";
+import { exportBackup, importBackup } from "@/lib/backup";
+import { dayKey } from "@/lib/streak";
+import type { AgeMode, Profile, Proficiency, ThemeChoice } from "@/lib/profile";
 
 const THEMES: [ThemeChoice, string][] = [
   ["system", "System"],
@@ -12,7 +15,33 @@ const THEMES: [ThemeChoice, string][] = [
 ];
 
 export default function Settings() {
-  const { profile, update, reset } = useProfile();
+  const { profile, update, reset, replace } = useProfile();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [pending, setPending] = useState<Profile | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const download = () => {
+    const now = new Date();
+    const blob = new Blob([exportBackup(profile, now)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `tamizh-progress-${dayKey(now)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const onFile = async (file: File | undefined) => {
+    if (!file) return;
+    const result = importBackup(await file.text());
+    if (result.ok) {
+      setPending(result.profile);
+      setMessage(null);
+    } else {
+      setPending(null);
+      setMessage(result.error);
+    }
+  };
 
   return (
     <div className="stack">
@@ -50,6 +79,27 @@ export default function Settings() {
             <option value="expert">Expert / Scholar</option>
           </select>
         </label>
+      </section>
+
+      <section className="card stack">
+        <h2>Backup</h2>
+        <p className="muted">Save your progress to a file, or restore it from one. Restoring replaces what is saved in this browser.</p>
+        <div className="row">
+          <button type="button" className="btn primary" onClick={download}>Export progress</button>
+          <button type="button" className="btn" onClick={() => fileRef.current?.click()}>Import progress</button>
+          <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" aria-label="Choose a TAMIZH backup file"
+            onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} />
+        </div>
+        {message && <p className="notice" role="alert">{message}</p>}
+        {pending && (
+          <div className="stack">
+            <p>Restore this backup? Your current progress in this browser will be replaced.</p>
+            <div className="row">
+              <button type="button" className="btn primary" onClick={() => { replace(pending); setPending(null); setMessage("Progress restored."); }}>Restore</button>
+              <button type="button" className="btn" onClick={() => setPending(null)}>Cancel</button>
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="card stack">

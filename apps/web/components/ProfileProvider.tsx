@@ -7,6 +7,7 @@ interface Ctx {
   profile: Profile;
   update: (patch: Partial<Profile>) => void;
   reset: () => void;
+  replace: (next: Profile) => void;
 }
 
 const ProfileContext = createContext<Ctx | null>(null);
@@ -52,7 +53,12 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     setProfile(DEFAULT_PROFILE);
   }, []);
 
-  return <ProfileContext.Provider value={{ profile, update, reset }}>{children}</ProfileContext.Provider>;
+  const replace = useCallback((next: Profile) => {
+    persist(next);
+    setProfile(next);
+  }, []);
+
+  return <ProfileContext.Provider value={{ profile, update, reset, replace }}>{children}</ProfileContext.Provider>;
 }
 
 export function useProfile(): Ctx {

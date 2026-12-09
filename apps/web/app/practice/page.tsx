@@ -8,6 +8,7 @@ import { grade, pickSession } from "@/lib/practice/leitner";
 import { buildQuestion, type Question } from "@/lib/practice/quiz";
 import type { Letter } from "@/lib/tamil/alphabet";
 import { speakTamil } from "@/lib/audio/speech";
+import { addActiveDay, dayKey } from "@/lib/streak";
 
 const SESSION_SIZE = 10;
 const KINDS: LetterKind[] = ["uyir", "mei", "uyirmei", "aytham"];
@@ -41,7 +42,11 @@ export default function Practice() {
     if (!session || session.answer) return;
     const q = session.questions[session.index];
     const correct = letterId === q.target.id;
-    update({ review: grade(profile.review, q.target.id, correct, session.startedAt) });
+    const today = dayKey(new Date());
+    update({
+      review: grade(profile.review, q.target.id, correct, session.startedAt),
+      activeDays: addActiveDay(profile.activeDays, today),
+    });
     setSession({ ...session, answer: letterId, correct: session.correct + (correct ? 1 : 0) });
   };
 

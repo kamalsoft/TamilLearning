@@ -20,6 +20,7 @@ export interface Profile {
   onboarded: boolean;
   savedWords: string[];
   review: ReviewState;
+  activeDays: string[]; // local YYYY-MM-DD days with at least one answered item
 }
 
 export const DEFAULT_PROFILE: Profile = {
@@ -32,7 +33,14 @@ export const DEFAULT_PROFILE: Profile = {
   onboarded: false,
   savedWords: [],
   review: {},
+  activeDays: [],
 };
+
+const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
+function parseDays(v: unknown): string[] {
+  if (!Array.isArray(v)) return [];
+  return [...new Set(v.filter((d): d is string => typeof d === "string" && DAY_KEY.test(d)))].sort();
+}
 
 function parseReview(v: unknown): ReviewState {
   const out: ReviewState = {};
@@ -63,6 +71,7 @@ export function parseProfile(raw: unknown): Profile {
     onboarded: o.onboarded === true,
     savedWords: Array.isArray(o.savedWords) ? o.savedWords.filter((x): x is string => typeof x === "string") : [],
     review: parseReview(o.review),
+    activeDays: parseDays(o.activeDays),
   };
 }
 
