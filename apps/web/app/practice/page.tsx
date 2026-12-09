@@ -71,7 +71,7 @@ export default function Practice() {
   if (done) {
     return (
       <div className="stack hero">
-        <h1>Practice complete</h1>
+        <h1><span aria-hidden="true">🎉 </span>Practice complete</h1>
         <p>You got {done.correct} of {done.total} right.</p>
         <p className="muted">Letters you miss come back sooner. Letters you know come back less often.</p>
         <div className="row" style={{ justifyContent: "center" }}>
@@ -119,8 +119,8 @@ export default function Practice() {
           <>
             <p style={{ margin: 0 }}>
               {isRight
-                ? <strong>Correct. This is {q.target.glyph}.</strong>
-                : <strong>Not quite. This is {q.target.glyph}, not {chosen?.glyph}.</strong>}
+                ? <strong><span aria-hidden="true">✅ </span>Correct. This is {q.target.glyph}.</strong>
+                : <strong><span aria-hidden="true">❌ </span>Not quite. This is {q.target.glyph}, not {chosen?.glyph}.</strong>}
             </p>
             <p className="muted" style={{ fontSize: "0.85rem", margin: 0 }}>Sound is from your device voice, not reviewed native audio.</p>
             <div className="row" style={{ justifyContent: "center" }}>
@@ -153,8 +153,8 @@ export default function Practice() {
               aria-label={`${o.glyph}${state}`}
             >
               {o.glyph}
-              {mark === "correct" && <span aria-hidden="true"> ✓</span>}
-              {mark === "wrong" && <span aria-hidden="true"> ✗</span>}
+              {mark === "correct" && <span aria-hidden="true"> ✅</span>}
+              {mark === "wrong" && <span aria-hidden="true"> ❌</span>}
             </button>
           );
         })}

@@ -30,7 +30,7 @@ export const DEFAULT_PROFILE: Profile = {
   ageMode: "adults",
   proficiency: "new",
   goal: "explore",
-  theme: "system",
+  theme: "royal-night", // signature theme; "system" stays available in Settings
   fontSize: "normal",
   onboarded: false,
   savedWords: [],

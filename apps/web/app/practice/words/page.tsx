@@ -69,7 +69,7 @@ export default function WordPractice() {
   if (done) {
     return (
       <div className="stack hero">
-        <h1>Word practice complete</h1>
+        <h1><span aria-hidden="true">🎉 </span>Word practice complete</h1>
         <p>You got {done.correct} of {done.total} right.</p>
         <div className="row" style={{ justifyContent: "center" }}>
           <button type="button" className="btn primary" onClick={start}>Practice again</button>
@@ -119,8 +119,8 @@ export default function WordPractice() {
           <>
             <p style={{ margin: 0 }}>
               {isRight
-                ? <strong>Correct. {q.target.tamil} means “{q.target.meaning}”.</strong>
-                : <strong>Not quite. {q.target.tamil} means “{q.target.meaning}”, not “{chosen && optionText(chosen)}”.</strong>}
+                ? <strong><span aria-hidden="true">✅ </span>Correct. {q.target.tamil} means “{q.target.meaning}”.</strong>
+                : <strong><span aria-hidden="true">❌ </span>Not quite. {q.target.tamil} means “{q.target.meaning}”, not “{chosen && optionText(chosen)}”.</strong>}
             </p>
             <p className="muted" style={{ fontSize: "0.85rem", margin: 0 }}>Demo meaning, not verified by a reviewer.</p>
             <div className="row" style={{ justifyContent: "center" }}>
@@ -156,8 +156,8 @@ export default function WordPractice() {
               onClick={() => choose(o.id)}
             >
               {optionText(o)}
-              {mark === "correct" && <span aria-hidden="true"> ✓</span>}
-              {mark === "wrong" && <span aria-hidden="true"> ✗</span>}
+              {mark === "correct" && <span aria-hidden="true"> ✅</span>}
+              {mark === "wrong" && <span aria-hidden="true"> ❌</span>}
             </button>
           );
         })}

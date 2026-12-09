@@ -5,7 +5,7 @@ describe("profile", () => {
   it("falls back to defaults for bad values", () => {
     const p = parseProfile({ ageMode: "robot", theme: 5, largeText: "yes", savedWords: [1, "maram"] });
     expect(p.ageMode).toBe(DEFAULT_PROFILE.ageMode);
-    expect(p.theme).toBe("system");
+    expect(p.theme).toBe("royal-night");
     expect(p.fontSize).toBe("normal");
     expect(p.savedWords).toEqual(["maram"]);
   });
