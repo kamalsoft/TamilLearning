@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import wordsFile from "@/content/words.json";
 import lessonGreetings from "@/content/lessons/greetings-1.json";
-import { validateLesson, validateWords } from "./validate";
+import { validateLesson, validatePassages, validateWords } from "./validate";
 
 const valid = wordsFile as unknown;
 const clone = () => JSON.parse(JSON.stringify(valid));
@@ -49,5 +49,17 @@ describe("validateLesson catches mistakes", () => {
   it("rejects unknown word references", () => {
     const errs = validateLesson({ ...lessonGreetings, wordIds: ["nope"] }, ids);
     expect(errs.some((e) => e.includes('unknown word "nope"'))).toBe(true);
+  });
+});
+
+import passagesFile from "@/content/passages.json";
+
+describe("passages", () => {
+  it("passages.json is valid (currently empty until reviewed text exists)", () => {
+    expect(validatePassages(passagesFile)).toEqual([]);
+  });
+  it("rejects Latin text in a passage", () => {
+    const f = { schemaVersion: 1, passages: [{ id: "x", title: "t", level: "beginner", topic: "Greetings", tamil: "hello", translation: "hi", source: "s", license: "l", demo: true, reviewStatus: "unreviewed" }] };
+    expect(validatePassages(f).some((e: string) => e.includes("Tamil script"))).toBe(true);
   });
 });

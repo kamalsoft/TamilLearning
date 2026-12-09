@@ -38,6 +38,24 @@ export interface LessonRecord {
   reviewStatus: ReviewStatus;
 }
 
+export interface PassageRecord {
+  id: string;
+  title: string;
+  level: Level;
+  topic: Topic;
+  tamil: string; // NFC
+  translation: string; // English
+  source: string;
+  license: string;
+  demo: boolean;
+  reviewStatus: ReviewStatus;
+}
+
+export interface PassagesFile {
+  schemaVersion: number;
+  passages: PassageRecord[];
+}
+
 export interface WordsFile {
   schemaVersion: number;
   words: WordRecord[];

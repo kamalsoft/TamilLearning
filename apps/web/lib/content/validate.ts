@@ -8,6 +8,7 @@ const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !
 const isStr = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const TAMIL_ONLY = /^[஀-௿ ]+$/;
+const TAMIL_SENTENCE = /^[஀-௿ \s.,;:!?()\-।]+$/;
 
 // Returns a list of human-readable errors. An empty list means valid.
 function checkCommon(o: Obj, where: string, errs: string[]) {
@@ -53,6 +54,28 @@ export function validateLesson(file: unknown, wordIds: Set<string>): string[] {
   if (!isStr(file.title)) errs.push(`${where}: title is required`);
   if (!Array.isArray(file.wordIds) || file.wordIds.length === 0) errs.push(`${where}: wordIds must be a non-empty list`);
   else file.wordIds.forEach((id) => { if (!wordIds.has(String(id))) errs.push(`${where}: unknown word "${String(id)}"`); });
+  return errs;
+}
+
+export function validatePassages(file: unknown): string[] {
+  const errs: string[] = [];
+  if (!isObj(file) || file.schemaVersion !== SCHEMA_VERSION || !Array.isArray(file.passages)) {
+    return [`passages file: expected { schemaVersion: ${SCHEMA_VERSION}, passages: [...] }`];
+  }
+  const seen = new Set<string>();
+  file.passages.forEach((raw, i) => {
+    if (!isObj(raw)) return void errs.push(`passages[${i}]: must be an object`);
+    const where = `passage ${String(raw.id)}`;
+    checkCommon(raw, where, errs);
+    if (!isStr(raw.title)) errs.push(`${where}: title is required`);
+    if (!isStr(raw.tamil) || !TAMIL_SENTENCE.test(raw.tamil)) errs.push(`${where}: tamil must be Tamil script with spaces and punctuation`);
+    else if (raw.tamil !== raw.tamil.normalize("NFC")) errs.push(`${where}: tamil must be NFC`);
+    if (!isStr(raw.translation)) errs.push(`${where}: translation is required`);
+    if (isStr(raw.id)) {
+      if (seen.has(raw.id)) errs.push(`${where}: duplicate id`);
+      seen.add(raw.id);
+    }
+  });
   return errs;
 }
 
