@@ -585,3 +585,11 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 }
 .chart-table td .cell-btn[aria-pressed="true"] { outline: 2px solid var(--accent); background: var(--surface-2); }
 .group-label { margin: 0; font-weight: 700; color: var(--muted); font-size: 0.95rem; }
+
+/* Landing hero on phones: the whole 16:9 image as a banner, the text on a dark panel below it */
+@media (max-width: 799px) {
+  .landing-hero { display: block; min-height: 0; background: #080f2e; }
+  .landing-hero-scene { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 9; height: auto; }
+  .landing-hero::after { content: none; }
+  .landing-hero-copy { padding: 24px 16px 40px; }
+}
