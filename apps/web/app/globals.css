@@ -597,7 +597,7 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 .home-hero { position: relative; overflow: hidden; width: 100%; height: clamp(200px, 36vw, 520px); margin-bottom: 40px; border-radius: 20px; animation: hero-enter 1.2s ease both; }
 @media (min-width: 800px) {
   /* Rounded panel in the page margin; the ratio matches the picture, so highlight positions hold */
-  .home-hero { height: auto; aspect-ratio: 1690 / 608; max-width: 1280px; width: calc(100% - 48px); margin: 24px auto 40px; border-radius: 28px; }
+  .home-hero { height: auto; aspect-ratio: 1690 / 608; width: calc(100% - 32px); margin: 20px auto 40px; border-radius: 28px; }
 }
 .home-hero-img { position: absolute; inset: -6%; background-size: cover; background-position: center; transform-origin: 62% 72%; animation: hero-zoom 24s ease-in-out infinite, hero-drift 8s ease-in-out 1; will-change: transform, filter; }
 .hot { position: absolute; transform: translate(-50%, -50%); aspect-ratio: 1; border-radius: 50%; opacity: 0; pointer-events: none; }
@@ -634,3 +634,26 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 .footer-links a { color: var(--text); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .footer-links a:hover { text-decoration: underline; }
 .site-footer .footer-legal { max-width: none; margin: 12px 0 0; text-align: center; font-size: 0.85rem; }
+
+/* More soft motion: light motes over the hero, a breathing call to action, nav underline */
+.mote {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #fff6c8 0%, rgba(255, 230, 150, 0) 70%);
+  animation: mote-rise linear infinite;
+}
+@keyframes mote-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate3d(14px, -140px, 0); opacity: 0; }
+}
+.home-actions .btn.primary { animation: cta-breathe 4s ease-in-out infinite; }
+@keyframes cta-breathe {
+  0%, 100% { box-shadow: var(--glow), var(--btn-shadow); }
+  50% { box-shadow: 0 0 34px rgba(245, 184, 46, 0.55), var(--btn-shadow); }
+}
+.site-nav a { position: relative; }
+.site-nav a::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease;
+}
+.site-nav a:hover::after, .site-nav a[aria-current="page"]::after { transform: scaleX(1); }
