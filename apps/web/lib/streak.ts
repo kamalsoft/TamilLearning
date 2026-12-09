@@ -8,7 +8,8 @@ export function dayKey(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 
-const shiftDay = (key: string, delta: number): string => {
+// Adds whole days to a YYYY-MM-DD key (local calendar arithmetic).
+export const addDays = (key: string, delta: number): string => {
   const [y, m, d] = key.split("-").map(Number);
   return dayKey(new Date(y, m - 1, d + delta));
 };
@@ -19,11 +20,11 @@ export function addActiveDay(days: string[], key: string): string[] {
 
 export function currentStreak(days: string[], today: string): number {
   const set = new Set(days);
-  let cursor = set.has(today) ? today : shiftDay(today, -1);
+  let cursor = set.has(today) ? today : addDays(today, -1);
   let count = 0;
   while (set.has(cursor)) {
     count++;
-    cursor = shiftDay(cursor, -1);
+    cursor = addDays(cursor, -1);
   }
   return count;
 }

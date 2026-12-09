@@ -11,6 +11,7 @@ import { DEMO_WORDS, type WordEntry } from "@/lib/vocab/seed";
 import { speakTamil } from "@/lib/audio/speech";
 import { ART } from "@/lib/art";
 import { addActiveDay, currentStreak, dayKey } from "@/lib/streak";
+import { XP_CORRECT, XP_WRONG } from "@/lib/rank";
 
 const SESSION_SIZE = 8;
 const key = (w: WordEntry) => `word:${w.id}`;
@@ -51,6 +52,7 @@ export default function WordPractice() {
     update({
       review: grade(profile.review, key(q.target), correct, session.startedAt),
       activeDays: addActiveDay(profile.activeDays, dayKey(new Date())),
+      xp: profile.xp + (correct ? XP_CORRECT : XP_WRONG),
     });
     speakTamil(q.target.tamil);
     setSession({ ...session, answer: wordId, correct: session.correct + (correct ? 1 : 0) });

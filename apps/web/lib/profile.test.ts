@@ -40,6 +40,14 @@ describe("letter review state", () => {
   });
 });
 
+describe("xp", () => {
+  it("keeps a non-negative whole number and defaults to 0", () => {
+    expect(parseProfile({ xp: 42.9 }).xp).toBe(42);
+    expect(parseProfile({ xp: -5 }).xp).toBe(0);
+    expect(parseProfile({ xp: "lots" }).xp).toBe(0);
+  });
+});
+
 describe("font size", () => {
   it("keeps the three steps and migrates the old boolean", () => {
     expect(parseProfile({ fontSize: "xlarge" }).fontSize).toBe("xlarge");

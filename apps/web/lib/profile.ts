@@ -25,6 +25,7 @@ export interface Profile {
   savedWords: string[];
   review: ReviewState;
   activeDays: string[]; // local YYYY-MM-DD days with at least one answered item
+  xp: number; // experience points earned from answers (see lib/rank.ts)
 }
 
 export const DEFAULT_PROFILE: Profile = {
@@ -38,6 +39,7 @@ export const DEFAULT_PROFILE: Profile = {
   savedWords: [],
   review: {},
   activeDays: [],
+  xp: 0,
 };
 
 const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
@@ -81,6 +83,7 @@ export function parseProfile(raw: unknown): Profile {
     savedWords: Array.isArray(o.savedWords) ? o.savedWords.filter((x): x is string => typeof x === "string") : [],
     review: parseReview(o.review),
     activeDays: parseDays(o.activeDays),
+    xp: typeof o.xp === "number" && Number.isFinite(o.xp) && o.xp >= 0 ? Math.floor(o.xp) : 0,
   };
 }
 

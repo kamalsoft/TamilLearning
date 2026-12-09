@@ -11,6 +11,7 @@ import type { Letter } from "@/lib/tamil/alphabet";
 import { speakTamil } from "@/lib/audio/speech";
 import { ART } from "@/lib/art";
 import { addActiveDay, currentStreak, dayKey } from "@/lib/streak";
+import { XP_CORRECT, XP_WRONG } from "@/lib/rank";
 
 const SESSION_SIZE = 10;
 const KINDS: LetterKind[] = ["uyir", "mei", "uyirmei", "aytham"];
@@ -54,6 +55,7 @@ export default function Practice() {
     update({
       review: grade(profile.review, q.target.id, correct, session.startedAt),
       activeDays: addActiveDay(profile.activeDays, today),
+      xp: profile.xp + (correct ? XP_CORRECT : XP_WRONG),
     });
     setSession({ ...session, answer: letterId, correct: session.correct + (correct ? 1 : 0) });
   };
