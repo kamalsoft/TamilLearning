@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "greetings-1",
+  "title": "Greetings",
+  "level": "beginner",
+  "topic": "Greetings",
+  "wordIds": ["vanakkam", "nandri"],
+  "source": "demo seed",
+  "license": "internal-demo",
+  "demo": true,
+  "reviewStatus": "unreviewed"
+}

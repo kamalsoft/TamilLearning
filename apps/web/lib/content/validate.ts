@@ -1,0 +1,59 @@
+import {
+  LEVELS, PARTS_OF_SPEECH, REVIEW_STATUSES, SCHEMA_VERSION, TOPICS,
+  type LessonFile, type WordsFile,
+} from "./schema";
+
+type Obj = Record<string, unknown>;
+const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
+const isStr = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const TAMIL_ONLY = /^[஀-௿ ]+$/;
+
+// Returns a list of human-readable errors. An empty list means valid.
+function checkCommon(o: Obj, where: string, errs: string[]) {
+  if (!isStr(o.id) || !ID.test(o.id)) errs.push(`${where}: id must be lowercase-kebab (got ${JSON.stringify(o.id)})`);
+  if (!LEVELS.includes(o.level as never)) errs.push(`${where}: level must be one of ${LEVELS.join(", ")}`);
+  if (!TOPICS.includes(o.category as never) && !TOPICS.includes(o.topic as never)) errs.push(`${where}: unknown topic`);
+  if (!isStr(o.source)) errs.push(`${where}: source is required`);
+  if (!isStr(o.license)) errs.push(`${where}: license is required`);
+  if (typeof o.demo !== "boolean") errs.push(`${where}: demo must be true or false`);
+  if (!REVIEW_STATUSES.includes(o.reviewStatus as never)) errs.push(`${where}: reviewStatus must be unreviewed or reviewed`);
+  if (o.demo === true && o.reviewStatus === "reviewed") errs.push(`${where}: demo content cannot be marked reviewed`);
+}
+
+export function validateWords(file: unknown): string[] {
+  const errs: string[] = [];
+  if (!isObj(file) || file.schemaVersion !== SCHEMA_VERSION || !Array.isArray(file.words)) {
+    return [`words file: expected { schemaVersion: ${SCHEMA_VERSION}, words: [...] }`];
+  }
+  const seen = new Set<string>();
+  file.words.forEach((raw, i) => {
+    const w = raw as Obj;
+    const where = `words[${i}] ${isObj(w) ? String(w.id) : ""}`.trim();
+    if (!isObj(w)) return void errs.push(`words[${i}]: must be an object`);
+    checkCommon(w, where, errs);
+    if (!isStr(w.tamil) || !TAMIL_ONLY.test(w.tamil)) errs.push(`${where}: tamil must be Tamil script only`);
+    else if (w.tamil !== w.tamil.normalize("NFC")) errs.push(`${where}: tamil must be NFC`);
+    if (!isStr(w.meaning)) errs.push(`${where}: meaning is required`);
+    if (typeof w.translit !== "string") errs.push(`${where}: translit must be a string (may be empty)`);
+    if (!PARTS_OF_SPEECH.includes(w.partOfSpeech as never)) errs.push(`${where}: partOfSpeech invalid`);
+    if (isStr(w.id)) {
+      if (seen.has(w.id)) errs.push(`${where}: duplicate id`);
+      seen.add(w.id);
+    }
+  });
+  return errs;
+}
+
+export function validateLesson(file: unknown, wordIds: Set<string>): string[] {
+  const errs: string[] = [];
+  if (!isObj(file) || file.schemaVersion !== SCHEMA_VERSION) return [`lesson: expected schemaVersion ${SCHEMA_VERSION}`];
+  const where = `lesson ${String(file.id)}`;
+  checkCommon(file, where, errs);
+  if (!isStr(file.title)) errs.push(`${where}: title is required`);
+  if (!Array.isArray(file.wordIds) || file.wordIds.length === 0) errs.push(`${where}: wordIds must be a non-empty list`);
+  else file.wordIds.forEach((id) => { if (!wordIds.has(String(id))) errs.push(`${where}: unknown word "${String(id)}"`); });
+  return errs;
+}
+
+export type { WordsFile, LessonFile };

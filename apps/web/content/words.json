@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    { "id": "tamarai", "tamil": "தாமரை", "translit": "tāmarai", "meaning": "lotus", "category": "Nature", "level": "beginner", "partOfSpeech": "noun", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "maram", "tamil": "மரம்", "translit": "maram", "meaning": "tree", "category": "Nature", "level": "beginner", "partOfSpeech": "noun", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "veedu", "tamil": "வீடு", "translit": "vīḍu", "meaning": "house", "category": "Daily Life", "level": "beginner", "partOfSpeech": "noun", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "palli", "tamil": "பள்ளி", "translit": "paḷḷi", "meaning": "school", "category": "School", "level": "beginner", "partOfSpeech": "noun", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "nanban", "tamil": "நண்பன்", "translit": "naṇpaṉ", "meaning": "friend", "category": "Daily Life", "level": "beginner", "partOfSpeech": "noun", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "thanneer", "tamil": "தண்ணீர்", "translit": "taṇṇīr", "meaning": "water", "category": "Food", "level": "beginner", "partOfSpeech": "noun", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "amma", "tamil": "அம்மா", "translit": "ammā", "meaning": "mother", "category": "Family", "level": "beginner", "partOfSpeech": "noun", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "appa", "tamil": "அப்பா", "translit": "appā", "meaning": "father", "category": "Family", "level": "beginner", "partOfSpeech": "noun", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "vanakkam", "tamil": "வணக்கம்", "translit": "vaṇakkam", "meaning": "hello (greeting)", "category": "Greetings", "level": "beginner", "partOfSpeech": "expression", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "nandri", "tamil": "நன்றி", "translit": "naṉṟi", "meaning": "thank you", "category": "Greetings", "level": "beginner", "partOfSpeech": "expression", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "puthakam", "tamil": "புத்தகம்", "translit": "puttagam", "meaning": "book", "category": "School", "level": "beginner", "partOfSpeech": "noun", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "ondru", "tamil": "ஒன்று", "translit": "onṟu", "meaning": "one", "category": "Numbers", "level": "beginner", "partOfSpeech": "numeral", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "irandu", "tamil": "இரண்டு", "translit": "iraṇṭu", "meaning": "two", "category": "Numbers", "level": "beginner", "partOfSpeech": "numeral", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" },
+    { "id": "pazham", "tamil": "பழம்", "translit": "paḻam", "meaning": "fruit", "category": "Food", "level": "beginner", "partOfSpeech": "noun", "source": "demo seed", "license": "internal-demo", "demo": true, "reviewStatus": "unreviewed" }
+  ]
+}

@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import wordsFile from "@/content/words.json";
+import lessonGreetings from "@/content/lessons/greetings-1.json";
+import { validateLesson, validateWords } from "./validate";
+
+const valid = wordsFile as unknown;
+const clone = () => JSON.parse(JSON.stringify(valid));
+const ids = new Set((wordsFile as { words: { id: string }[] }).words.map((w) => w.id));
+
+describe("content files", () => {
+  it("words.json is valid", () => {
+    expect(validateWords(valid)).toEqual([]);
+  });
+  it("lesson files reference real words", () => {
+    expect(validateLesson(lessonGreetings, ids)).toEqual([]);
+  });
+});
+
+describe("validateWords catches mistakes", () => {
+  it("rejects duplicate ids", () => {
+    const f = clone();
+    f.words[1].id = f.words[0].id;
+    expect(validateWords(f).some((e) => e.includes("duplicate id"))).toBe(true);
+  });
+  it("rejects non-Tamil headwords", () => {
+    const f = clone();
+    f.words[0].tamil = "tamarai";
+    expect(validateWords(f).some((e) => e.includes("Tamil script only"))).toBe(true);
+  });
+  it("rejects demo content marked reviewed", () => {
+    const f = clone();
+    f.words[0].reviewStatus = "reviewed";
+    expect(validateWords(f).some((e) => e.includes("demo content cannot be marked reviewed"))).toBe(true);
+  });
+  it("rejects missing source and bad level", () => {
+    const f = clone();
+    f.words[0].source = "";
+    f.words[0].level = "expert";
+    const errs = validateWords(f);
+    expect(errs.some((e) => e.includes("source is required"))).toBe(true);
+    expect(errs.some((e) => e.includes("level must be"))).toBe(true);
+  });
+  it("rejects wrong schema version", () => {
+    expect(validateWords({ schemaVersion: 99, words: [] })[0]).toContain("expected");
+  });
+});
+
+describe("validateLesson catches mistakes", () => {
+  it("rejects unknown word references", () => {
+    const errs = validateLesson({ ...lessonGreetings, wordIds: ["nope"] }, ids);
+    expect(errs.some((e) => e.includes('unknown word "nope"'))).toBe(true);
+  });
+});
