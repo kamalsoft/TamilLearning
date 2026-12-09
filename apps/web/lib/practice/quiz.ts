@@ -1,8 +1,8 @@
 import type { Letter } from "../tamil/alphabet";
 
-export interface Question {
-  target: Letter;
-  options: Letter[]; // includes target, shuffled
+export interface Question<T = Letter> {
+  target: T;
+  options: T[]; // includes target, shuffled
 }
 
 // Fisher–Yates with an injectable RNG so tests are deterministic.
@@ -15,9 +15,20 @@ export function shuffle<T>(items: T[], rng: () => number): T[] {
   return a;
 }
 
-// Question: "which glyph is this sound?" Distractors come from `pool`, with a different romanization.
-export function buildQuestion(target: Letter, pool: Letter[], rng: () => number, count = 3): Question {
-  const distractors = pool.filter((l) => l.id !== target.id && l.romanization !== target.romanization);
+// Target plus `count` distractors whose label differs from the target's, shuffled.
+export function buildChoice<T extends { id: string }>(
+  target: T,
+  pool: T[],
+  label: (t: T) => string,
+  rng: () => number,
+  count = 3,
+): Question<T> {
+  const distractors = pool.filter((c) => c.id !== target.id && label(c) !== label(target));
   const picked = shuffle(distractors, rng).slice(0, count);
   return { target, options: shuffle([target, ...picked], rng) };
+}
+
+// Question: "which glyph is this sound?"
+export function buildQuestion(target: Letter, pool: Letter[], rng: () => number, count = 3): Question<Letter> {
+  return buildChoice(target, pool, (l) => l.romanization, rng, count);
 }

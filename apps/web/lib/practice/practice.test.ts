@@ -47,3 +47,14 @@ describe("quiz questions", () => {
     expect(q.options).toHaveLength(4);
   });
 });
+
+describe("word quiz", () => {
+  it("offers the target meaning plus three distinct other meanings", async () => {
+    const { DEMO_WORDS } = await import("../vocab/seed");
+    const { buildWordQuestion } = await import("./word-quiz");
+    const q = buildWordQuestion(DEMO_WORDS[0], DEMO_WORDS, seq(0.3, 0.6, 0.9, 0.1, 0.4));
+    expect(q.options).toHaveLength(4);
+    expect(new Set(q.options.map((o) => o.meaning)).size).toBe(4);
+    expect(q.options.some((o) => o.id === DEMO_WORDS[0].id)).toBe(true);
+  });
+});

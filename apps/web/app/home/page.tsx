@@ -39,6 +39,7 @@ export default function Home() {
         <div className="row">
           <Link className="btn primary" href="/alphabet">Open the alphabet chart</Link>
           <Link className="btn" href="/practice">Practice letters</Link>
+          <Link className="btn" href="/practice/words">Practice words</Link>
         </div>
       </div>
 

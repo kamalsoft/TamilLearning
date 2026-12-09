@@ -30,7 +30,7 @@ export default function Practice() {
     const pool = ALPHABET.filter((l) => l.kind === kind);
     // Single-letter kinds need distractors from the whole chart.
     const distractors = pool.length >= 4 ? pool : ALPHABET;
-    const ids = pickSession(pool.map((l) => l.id), profile.letterReview, Date.now(), SESSION_SIZE);
+    const ids = pickSession(pool.map((l) => l.id), profile.review, Date.now(), SESSION_SIZE);
     const questions = ids.map((id) => buildQuestion(pool.find((l) => l.id === id)!, distractors, Math.random));
     setDone(null);
     setSession({ kind, questions, index: 0, answer: null, correct: 0, startedAt: Date.now() });
@@ -40,7 +40,7 @@ export default function Practice() {
     if (!session || session.answer) return;
     const q = session.questions[session.index];
     const correct = letterId === q.target.id;
-    update({ letterReview: grade(profile.letterReview, q.target.id, correct, session.startedAt) });
+    update({ review: grade(profile.review, q.target.id, correct, session.startedAt) });
     speakTamil(q.target.glyph);
     setSession({ ...session, answer: letterId, correct: session.correct + (correct ? 1 : 0) });
   };

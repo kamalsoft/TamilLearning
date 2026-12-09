@@ -22,7 +22,7 @@ describe("profile", () => {
 
 describe("letter review state", () => {
   it("keeps valid cards and drops malformed ones", () => {
-    const p = parseProfile({ letterReview: { ka: { box: 2, due: 5 }, bad: { box: 9, due: 1 }, worse: "x" } });
-    expect(p.letterReview).toEqual({ ka: { box: 2, due: 5 } });
+    const p = parseProfile({ review: { ka: { box: 2, due: 5 }, bad: { box: 9, due: 1 }, worse: "x" } });
+    expect(p.review).toEqual({ ka: { box: 2, due: 5 } });
   });
 });

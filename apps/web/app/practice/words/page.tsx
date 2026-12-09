@@ -1,0 +1,130 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { useProfile } from "@/components/ProfileProvider";
+import { grade, pickSession } from "@/lib/practice/leitner";
+import { buildWordQuestion } from "@/lib/practice/word-quiz";
+import type { Question } from "@/lib/practice/quiz";
+import { DEMO_WORDS, type WordEntry } from "@/lib/vocab/seed";
+import { speakTamil } from "@/lib/speech";
+
+const SESSION_SIZE = 8;
+const key = (w: WordEntry) => `word:${w.id}`;
+
+interface Session {
+  questions: Question<WordEntry>[];
+  index: number;
+  answer: string | null; // chosen word id
+  correct: number;
+  startedAt: number;
+}
+
+export default function WordPractice() {
+  const { profile, update } = useProfile();
+  const [session, setSession] = useState<Session | null>(null);
+  const [done, setDone] = useState<{ correct: number; total: number } | null>(null);
+
+  const start = () => {
+    const ids = pickSession(DEMO_WORDS.map(key), profile.review, Date.now(), SESSION_SIZE);
+    const questions = ids.map((id) => buildWordQuestion(DEMO_WORDS.find((w) => key(w) === id)!, DEMO_WORDS, Math.random));
+    setDone(null);
+    setSession({ questions, index: 0, answer: null, correct: 0, startedAt: Date.now() });
+  };
+
+  const choose = (wordId: string) => {
+    if (!session || session.answer) return;
+    const q = session.questions[session.index];
+    const correct = wordId === q.target.id;
+    update({ review: grade(profile.review, key(q.target), correct, session.startedAt) });
+    speakTamil(q.target.tamil);
+    setSession({ ...session, answer: wordId, correct: session.correct + (correct ? 1 : 0) });
+  };
+
+  const next = () => {
+    if (!session) return;
+    if (session.index + 1 >= session.questions.length) {
+      setDone({ correct: session.correct, total: session.questions.length });
+      setSession(null);
+      return;
+    }
+    setSession({ ...session, index: session.index + 1, answer: null });
+  };
+
+  if (done) {
+    return (
+      <div className="stack hero">
+        <h1>Word practice complete</h1>
+        <p>You got {done.correct} of {done.total} right.</p>
+        <div className="row" style={{ justifyContent: "center" }}>
+          <button type="button" className="btn primary" onClick={start}>Practice again</button>
+          <Link className="btn" href="/words">Vocabulary Atlas</Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (!session) {
+    return (
+      <div className="stack">
+        <h1>Word practice</h1>
+        <p className="muted">Read a word, then pick its meaning. {SESSION_SIZE} questions, no timer.</p>
+        <p className="notice"><span className="badge demo">Demo · unreviewed</span> Words and meanings come from the demo seed.</p>
+        <div className="row">
+          <button type="button" className="btn primary" onClick={start}>Start practice</button>
+        </div>
+      </div>
+    );
+  }
+
+  const q = session.questions[session.index];
+  const answered = session.answer !== null;
+  const chosen = q.options.find((o) => o.id === session.answer);
+
+  return (
+    <div className="stack">
+      <p className="muted" style={{ margin: 0 }}>Question {session.index + 1} of {session.questions.length}</p>
+      <div className="card hero">
+        <p className="tamil" style={{ fontSize: "2.4rem", fontWeight: 700, margin: 0 }} lang="ta">{q.target.tamil}</p>
+        <p>What does this word mean?</p>
+        <button type="button" className="btn" onClick={() => speakTamil(q.target.tamil)}>Hear again</button>
+      </div>
+
+      <div className="grid two" role="group" aria-label="Answer choices">
+        {q.options.map((o) => {
+          const isAnswer = o.id === q.target.id;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              className="btn"
+              style={{ minHeight: 64 }}
+              disabled={answered && !isAnswer && o.id !== session.answer}
+              onClick={() => choose(o.id)}
+            >
+              {o.meaning}
+              {answered && isAnswer && <span aria-hidden="true"> ✓</span>}
+              {answered && o.id === session.answer && !isAnswer && <span aria-hidden="true"> ✗</span>}
+            </button>
+          );
+        })}
+      </div>
+
+      {answered && (
+        <section className="card" aria-live="polite">
+          <p style={{ margin: 0 }}>
+            {chosen?.id === q.target.id
+              ? <strong>Correct. {q.target.tamil} means “{q.target.meaning}”.</strong>
+              : <strong>Not quite. {q.target.tamil} means “{q.target.meaning}”, not “{chosen?.meaning}”.</strong>}
+          </p>
+          <p className="muted" style={{ fontSize: "0.85rem" }}>Demo meaning, not verified by a reviewer.</p>
+          <div className="row" style={{ justifyContent: "flex-end" }}>
+            <button type="button" className="btn primary" onClick={next}>
+              {session.index + 1 >= session.questions.length ? "See results" : "Next"}
+            </button>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useProfile } from "@/components/ProfileProvider";
-import type { AgeMode, Goal, Proficiency } from "@/lib/profile";
+import { UI_LANGUAGES, type AgeMode, type Goal, type Proficiency, type UiLanguage } from "@/lib/profile";
 
 const AGE: [AgeMode, string, string][] = [
   ["little", "Little Learners", "3–6 · large buttons, audio-first"],
@@ -37,6 +37,17 @@ export default function Onboarding() {
     <main className="main stack">
       <h1>Set up your learning</h1>
       <p className="muted">You can change any of this later in Settings. Your progress is kept.</p>
+
+      <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
+        <legend><strong>Interface language</strong></legend>
+        {UI_LANGUAGES.map((l) => (
+          <label key={l.code} className="radio-option">
+            <input type="radio" name="lang" value={l.code} checked={profile.language === l.code} onChange={() => update({ language: l.code as UiLanguage })} />
+            <span>{l.label}</span>
+          </label>
+        ))}
+        <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>More interface languages will be added once translated.</p>
+      </fieldset>
 
       <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
         <legend><strong>Learner mode (age band)</strong></legend>

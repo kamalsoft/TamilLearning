@@ -7,7 +7,8 @@ import type { ReactNode } from "react";
 const NAV = [
   { href: "/home", label: "Home" },
   { href: "/alphabet", label: "Alphabet" },
-  { href: "/words", label: "Vocabulary" },
+  { href: "/words", label: "Words" },
+  { href: "/progress", label: "Progress" },
   { href: "/settings", label: "Settings" },
 ];
 
