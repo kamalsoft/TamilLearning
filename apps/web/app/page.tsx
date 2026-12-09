@@ -5,7 +5,9 @@ import { ART } from "@/lib/art";
 export default function Landing() {
   return (
     <div className="home">
-      <div className="home-hero" style={{ backgroundImage: `url(${ART.heroSunrise})` }} aria-hidden="true" />
+      <div className="home-hero" aria-hidden="true">
+        <div className="home-hero-img" style={{ backgroundImage: `url(${ART.heroSunrise})` }} />
+      </div>
       <div className="home-center">
         <h1 className="home-title">Learn to read and write Tamil</h1>
         <p className="muted home-lead">Letters, words and speaking practice. No account needed.</p>
