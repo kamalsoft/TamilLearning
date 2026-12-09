@@ -2,8 +2,8 @@
 // Bump VERSION when the app shell changes shape so old caches are dropped.
 const VERSION = "tamizh-v1";
 const SHELL = [
-  "/", "/onboarding", "/home", "/alphabet", "/practice", "/practice/words",
-  "/words", "/progress", "/settings", "/speak", "/read", "/build", "/pairs",
+  "./", "./onboarding/", "./home/", "./alphabet/", "./practice/", "./practice/words/",
+  "./words/", "./progress/", "./settings/", "./speak/", "./read/", "./build/", "./pairs/", "./journey/",
 ];
 
 self.addEventListener("install", (event) => {
