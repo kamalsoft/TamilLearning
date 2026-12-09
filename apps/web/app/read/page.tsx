@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { EmptyState } from "@/components/EmptyState";
 import { useState } from "react";
 import passagesFile from "@/content/passages.json";
 import type { PassageRecord } from "@/lib/content/schema";
@@ -18,15 +18,13 @@ export default function Reader() {
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [looked, setLooked] = useState<string | null>(null);
 
-  if (passages.length === 0) {
+    if (passages.length === 0) {
     return (
-      <div className="stack">
-        <h1>Reading</h1>
-        <p className="card">
-          No reading passages yet. Passages are added only after a Tamil reviewer has checked the text.
-          See <Link href="/words">Vocabulary</Link> for the demo words.
-        </p>
-      </div>
+      <EmptyState
+        title="Reading"
+        body="Short stories and dialogues will appear here. Until then, practise the words you already know."
+        links={[{ href: "/words", label: "Vocabulary" }, { href: "/practice/words", label: "Practice words" }]}
+      />
     );
   }
 

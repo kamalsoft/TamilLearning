@@ -109,55 +109,59 @@ export default function WordPractice() {
   const chosen = q.options.find((o) => o.id === session.answer);
   const optionText = (w: WordEntry) => (session.mode === "meaning-to-tamil" ? w.tamil : w.meaning);
   const optionClass = session.mode === "meaning-to-tamil" ? "tamil" : "";
+  const isRight = chosen?.id === q.target.id;
 
   return (
     <div className="stack">
       <p className="muted" style={{ margin: 0 }}>Question {session.index + 1} of {session.questions.length}</p>
-      <div className="card hero">
-        {session.mode === "tamil-to-meaning" && (
-          <p className="tamil" style={{ fontSize: "2.4rem", fontWeight: 700, margin: 0 }} lang="ta">{q.target.tamil}</p>
+      <div className="card hero" aria-live="polite">
+        {answered ? (
+          <>
+            <p style={{ margin: 0 }}>
+              {isRight
+                ? <strong>Correct. {q.target.tamil} means “{q.target.meaning}”.</strong>
+                : <strong>Not quite. {q.target.tamil} means “{q.target.meaning}”, not “{chosen && optionText(chosen)}”.</strong>}
+            </p>
+            <p className="muted" style={{ fontSize: "0.85rem", margin: 0 }}>Demo meaning, not verified by a reviewer.</p>
+            <div className="row" style={{ justifyContent: "center" }}>
+              <button type="button" className="btn primary" onClick={next}>
+                {session.index + 1 >= session.questions.length ? "See results" : "Next"}
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            {session.mode === "tamil-to-meaning" && (
+              <p className="tamil" style={{ fontSize: "2.4rem", fontWeight: 700, margin: 0 }} lang="ta">{q.target.tamil}</p>
+            )}
+            {session.mode === "meaning-to-tamil" && <p style={{ fontSize: "1.3rem", margin: 0 }}>“{q.target.meaning}”</p>}
+            {session.mode === "listening-to-meaning" && <p style={{ margin: 0 }}>Listen, then pick the meaning.</p>}
+            <p style={{ margin: 0 }}>{session.mode === "meaning-to-tamil" ? "Which Tamil word means this?" : "What does this word mean?"}</p>
+            <button type="button" className="btn" onClick={() => speakTamil(q.target.tamil)}>Hear word</button>
+          </>
         )}
-        {session.mode === "meaning-to-tamil" && <p style={{ fontSize: "1.3rem", margin: 0 }}>“{q.target.meaning}”</p>}
-        {session.mode === "listening-to-meaning" && <p style={{ margin: 0 }}>Listen, then pick the meaning.</p>}
-        <p>{session.mode === "meaning-to-tamil" ? "Which Tamil word means this?" : "What does this word mean?"}</p>
-        <button type="button" className="btn" onClick={() => speakTamil(q.target.tamil)}>Hear word</button>
       </div>
 
       <div className="grid two" role="group" aria-label="Answer choices">
         {q.options.map((o) => {
           const isAnswer = o.id === q.target.id;
+          const mark = !answered ? "" : isAnswer ? "correct" : o.id === session.answer ? "wrong" : "";
           return (
             <button
               key={o.id}
               type="button"
-              className={`btn ${optionClass}`}
+              className={`btn choice ${optionClass}${mark ? " " + mark : ""}`}
               style={{ minHeight: 64 }}
               disabled={answered && !isAnswer && o.id !== session.answer}
               onClick={() => choose(o.id)}
             >
               {optionText(o)}
-              {answered && isAnswer && <span aria-hidden="true"> ✓</span>}
-              {answered && o.id === session.answer && !isAnswer && <span aria-hidden="true"> ✗</span>}
+              {mark === "correct" && <span aria-hidden="true"> ✓</span>}
+              {mark === "wrong" && <span aria-hidden="true"> ✗</span>}
             </button>
           );
         })}
       </div>
-
-      {answered && (
-        <section className="card" aria-live="polite">
-          <p style={{ margin: 0 }}>
-            {chosen?.id === q.target.id
-              ? <strong>Correct. {q.target.tamil} means “{q.target.meaning}”.</strong>
-              : <strong>Not quite. {q.target.tamil} means “{q.target.meaning}”, not “{chosen && optionText(chosen)}”.</strong>}
-          </p>
-          <p className="muted" style={{ fontSize: "0.85rem" }}>Demo meaning, not verified by a reviewer.</p>
-          <div className="row" style={{ justifyContent: "flex-end" }}>
-            <button type="button" className="btn primary" onClick={next}>
-              {session.index + 1 >= session.questions.length ? "See results" : "Next"}
-            </button>
-          </div>
-        </section>
-      )}
     </div>
   );
 }

@@ -30,7 +30,7 @@ export default function Vocabulary() {
           <span className="sr-only">Search words</span>
           <input className="input" type="search" placeholder="Search Tamil or meaning" value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
-        <label style={{ flex: "1 1 100%" }}>
+        <label className="select-wide">
           <span className="sr-only">Search in</span>
           <select className="select" value={mode} onChange={(e) => setMode(e.target.value as SearchMode)}>
             {MODES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -46,7 +46,7 @@ export default function Vocabulary() {
 
       <p className="muted" style={{ margin: 0 }}>{results.length} result{results.length === 1 ? "" : "s"}</p>
 
-      <ul className="stack" style={{ listStyle: "none", padding: 0 }}>
+      <ul className="grid two" style={{ listStyle: "none", padding: 0 }}>
         {results.map((x) => (
           <li key={x.id} className="card">
             <div className="tamil-word tamil" lang="ta">{x.tamil}</div>

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { EmptyState } from "@/components/EmptyState";
 import { useState } from "react";
 import pairsFile from "@/content/minimal-pairs.json";
 import { buildPairQuestion, isCorrectChoice, type MinimalPair, type PairQuestion } from "@/lib/practice/minimal-pair";
@@ -12,15 +12,13 @@ export default function Pairs() {
   const [q, setQ] = useState<PairQuestion | null>(null);
   const [answer, setAnswer] = useState<"a" | "b" | null>(null);
 
-  if (pairs.length === 0) {
+    if (pairs.length === 0) {
     return (
-      <div className="stack">
-        <h1>Listening pairs</h1>
-        <p className="card">
-          No minimal-pair exercises yet. Pairs (for example retroflex and dental sounds) are added only after a
-          Tamil reviewer has supplied and checked them. See <Link href="/speak">Speaking studio</Link>.
-        </p>
-      </div>
+      <EmptyState
+        title="Listening pairs"
+        body="Tell apart similar Tamil sounds by ear. This is coming soon."
+        links={[{ href: "/speak", label: "Speaking studio" }, { href: "/alphabet", label: "Alphabet" }]}
+      />
     );
   }
 

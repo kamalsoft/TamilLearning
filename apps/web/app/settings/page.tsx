@@ -49,7 +49,7 @@ export default function Settings() {
 
       <section className="card stack">
         <h2>Theme</h2>
-        <div className="row" role="radiogroup" aria-label="Theme">
+        <div className="grid two" role="radiogroup" aria-label="Theme">
           {THEMES.map(([v, l]) => (
             <button key={v} type="button" role="radio" aria-checked={profile.theme === v} className="chip" onClick={() => update({ theme: v })}>{l}</button>
           ))}
@@ -107,7 +107,7 @@ export default function Settings() {
       <section className="card stack">
         <h2>Your data</h2>
         <p className="muted">Settings and saved words are stored only in this browser. They are not synced or backed up yet.</p>
-        <button type="button" className="btn" onClick={() => { if (confirm("Clear all local TAMIZH data in this browser?")) reset(); }}>
+        <button type="button" className="btn danger" onClick={() => { if (confirm("Clear all local TAMIZH data in this browser?")) reset(); }}>
           Clear local data
         </button>
       </section>

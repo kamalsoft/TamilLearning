@@ -114,48 +114,51 @@ export default function Practice() {
   return (
     <div className="stack">
       <p className="muted" style={{ margin: 0 }}>Question {session.index + 1} of {session.questions.length}</p>
-      <div className="card hero">
-        <p>Which letter makes this sound?</p>
-        <button type="button" className="btn primary" onClick={() => speakTamil(q.target.glyph)}>Hear the sound</button>
+      <div className="card hero" aria-live="polite">
+        {answered ? (
+          <>
+            <p style={{ margin: 0 }}>
+              {isRight
+                ? <strong>Correct. This is {q.target.glyph}.</strong>
+                : <strong>Not quite. This is {q.target.glyph}, not {chosen?.glyph}.</strong>}
+            </p>
+            <p className="muted" style={{ fontSize: "0.85rem", margin: 0 }}>Sound is from your device voice, not reviewed native audio.</p>
+            <div className="row" style={{ justifyContent: "center" }}>
+              <button type="button" className="btn primary" onClick={next}>
+                {session.index + 1 >= session.questions.length ? "See results" : "Next"}
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <p style={{ margin: 0 }}>Which letter makes this sound?</p>
+            <button type="button" className="btn primary" onClick={() => speakTamil(q.target.glyph)}>Hear the sound</button>
+          </>
+        )}
       </div>
 
       <div className="grid three" role="group" aria-label="Answer choices">
         {q.options.map((o) => {
           const isAnswer = o.id === q.target.id;
-          const state = !answered ? "" : isAnswer ? " (correct)" : o.id === session.answer ? " (your choice)" : "";
+          const mark = !answered ? "" : isAnswer ? "correct" : o.id === session.answer ? "wrong" : "";
+          const state = mark === "correct" ? " (correct)" : mark === "wrong" ? " (your choice)" : "";
           return (
             <button
               key={o.id}
               type="button"
-              className="btn glyph"
+              className={`btn glyph choice${mark ? " " + mark : ""}`}
               style={{ minHeight: 88, fontSize: "2.4rem" }}
               disabled={answered && !isAnswer && o.id !== session.answer}
               onClick={() => choose(o.id)}
               aria-label={`${o.glyph}${state}`}
             >
               {o.glyph}
-              {answered && isAnswer && <span aria-hidden="true"> ✓</span>}
-              {answered && o.id === session.answer && !isAnswer && <span aria-hidden="true"> ✗</span>}
+              {mark === "correct" && <span aria-hidden="true"> ✓</span>}
+              {mark === "wrong" && <span aria-hidden="true"> ✗</span>}
             </button>
           );
         })}
       </div>
-
-      {answered && (
-        <section className="card" aria-live="polite">
-          <p style={{ margin: 0 }}>
-            {isRight
-              ? <strong>Correct. This is {q.target.glyph}.</strong>
-              : <strong>Not quite. This is {q.target.glyph}, not {chosen?.glyph}.</strong>}
-          </p>
-          <p className="muted" style={{ fontSize: "0.85rem" }}>Sound is from your device voice, not reviewed native audio.</p>
-          <div className="row" style={{ justifyContent: "flex-end" }}>
-            <button type="button" className="btn primary" onClick={next}>
-              {session.index + 1 >= session.questions.length ? "See results" : "Next"}
-            </button>
-          </div>
-        </section>
-      )}
     </div>
   );
 }

@@ -34,13 +34,13 @@ Fixed in this pass: active alphabet tab, desktop wordmark contrast, faded "comin
 Open decision:
 - **UI-D1 Default theme.** Default is "System", which shows Palm Leaf to most visitors. The spec's signature theme is Royal Night. Owner to decide.
 
-Not yet reviewed on screen (to re-check and fix next):
-- **UI-R1 Dark themes** (Royal Night, High Contrast) on every screen.
-- **UI-R2 `/speak`** recording studio layout at 360px and 1440px.
-- **UI-R3 `/settings`** at 360px and 1440px, including the backup section.
-- **UI-R4 `/read`** reader, `/build` sentence builder and `/pairs` empty states.
-- **UI-R5 Desktop onboarding and vocabulary** at 1440px.
-- **UI-R6 Letter practice question screen** (the choice buttons, feedback and "Next").
+Reviewed on screen in the second pass and fixed (2026-12-09):
+- **UI-R1 Dark themes:** Royal Night checked on home, speaking, settings, reader, sentence builder and pairs. Fixed: links used the browser's default purple; links now use the theme's glyph colour. Dark vocabulary and the dark quiz were not captured.
+- **UI-R2 `/speak`:** phone and desktop checked. Word chips wrap cleanly; no change made.
+- **UI-R3 `/settings`:** destructive "Clear local data" is now styled as destructive; theme choices sit in a two-column grid.
+- **UI-R4 Empty states (`/read`, `/build`, `/pairs`):** removed reviewer-process wording; each now says what is coming and links to something the learner can do now.
+- **UI-R5 Desktop onboarding and vocabulary:** onboarding was fine at 1440px. Vocabulary is now two columns on desktop, with the category select beside the search.
+- **UI-R6 Letter quiz:** feedback and Next moved into the question card so they are visible without scrolling (checked at 360px); correct and wrong choices have distinct outlines. The word drills use the same pattern (checked at 360px).
 
 ## Blocked — not scheduled until the owner unblocks them
 

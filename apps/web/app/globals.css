@@ -218,6 +218,12 @@ html[data-mode="little"] .chip { min-height: 64px; font-size: 1.15rem; }
 .radio-option > span { flex: 1; min-width: 0; }
 
 .muted { color: var(--muted); }
+a { color: var(--glyph); text-underline-offset: 3px; }
+.choice.correct { box-shadow: inset 0 0 0 3px var(--success); }
+.choice.wrong { box-shadow: inset 0 0 0 3px var(--warn); }
+.btn.danger { color: var(--warn); border-color: var(--warn); }
+.select-wide { flex: 1 1 100%; }
+@media (min-width: 600px) { .select-wide { flex: 0 0 200px; } }
 .sticky-cta { position: sticky; bottom: 0; background: var(--bg); padding: 12px 0; }
 .todo { background: var(--surface); }
 .todo strong { color: var(--text); }

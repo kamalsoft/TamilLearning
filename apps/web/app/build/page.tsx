@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { EmptyState } from "@/components/EmptyState";
 import sentencesFile from "@/content/sentences.json";
 import { TileBuilder } from "@/components/TileBuilder";
 import { useState } from "react";
@@ -10,15 +10,13 @@ const sentences = (sentencesFile as { sentences: SentenceRecord[] }).sentences;
 
 export default function Build() {
   const [index, setIndex] = useState(0);
-  if (sentences.length === 0) {
+    if (sentences.length === 0) {
     return (
-      <div className="stack">
-        <h1>Sentence builder</h1>
-        <p className="card">
-          No sentence exercises yet. Sentence patterns (pronouns, postpositions, tense, negation, polite forms)
-          are added only after a Tamil reviewer has checked them. See <Link href="/practice">letter practice</Link>.
-        </p>
-      </div>
+      <EmptyState
+        title="Sentence builder"
+        body="Build simple Tamil sentences tile by tile. This is coming soon."
+        links={[{ href: "/practice/words", label: "Practice words" }, { href: "/words", label: "Vocabulary" }]}
+      />
     );
   }
   const s = sentences[index % sentences.length];
