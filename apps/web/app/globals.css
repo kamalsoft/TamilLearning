@@ -599,7 +599,7 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
   /* Rounded panel in the page margin; the ratio matches the picture, so highlight positions hold */
   .home-hero { height: auto; aspect-ratio: 1493 / 640; width: calc(100% - 32px); margin: 20px auto 40px; border-radius: 28px; }
 }
-.home-hero-img { position: absolute; inset: -6%; background-size: cover; background-position: center; transform-origin: 62% 72%; animation: hero-zoom 24s ease-in-out infinite, hero-drift 8s ease-in-out 1; will-change: transform, filter; }
+.home-hero-img { position: absolute; inset: -6%; background-size: cover; background-position: center; transform-origin: 62% 72%; animation: hero-drift 8s ease-in-out 1; will-change: transform, filter; }
 /* Layers: hidden at rest, so the plate shows the school. Each item appears on its own shape when highlighted. */
 .layer { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: var(--rest, 0); }
 .layer-base { opacity: 1; }
@@ -622,7 +622,6 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 .home-center > * { animation: hero-rise 0.7s ease both; }
 .home-center > :nth-child(2) { animation-delay: 0.12s; }
 .home-center > :nth-child(3) { animation-delay: 0.24s; }
-@keyframes hero-zoom { 0% { transform: scale(1); } 25% { transform: scale(1.06); } 50% { transform: scale(1); } 75% { transform: scale(0.94); } 100% { transform: scale(1); } }
 @keyframes hero-drift { 0% { filter: hue-rotate(0deg) saturate(1) brightness(1); } 50% { filter: hue-rotate(-4deg) saturate(1.08) brightness(1.04); } 100% { filter: hue-rotate(0deg) saturate(1) brightness(1); } }
 @keyframes hero-enter { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
 @keyframes hero-sheen { from { transform: translate3d(-6%, 0, 0); } to { transform: translate3d(6%, -3%, 0); } }
