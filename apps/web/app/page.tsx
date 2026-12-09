@@ -37,17 +37,6 @@ const FEATURES = [
 export default function Landing() {
   return (
     <div className="landing">
-      <header className="site-header">
-        <Link href="/" className="site-brand tamil" aria-label="தமிழ் TAMIZH home">தமிழ் <small>TAMIZH</small></Link>
-        <nav aria-label="Main" className="site-nav">
-          <Link href="/alphabet/">Letters</Link>
-          <Link href="/words/">Words</Link>
-          <Link href="/speak/">Speak</Link>
-          <Link href="/progress/">Progress</Link>
-        </nav>
-        <Link className="btn primary site-cta" href="/onboarding/">Start learning</Link>
-      </header>
-
       <section className="landing-hero" aria-labelledby="hero-title">
         <div className="landing-hero-scene" style={{ backgroundImage: `url(${ART.heroDusk})` }} aria-hidden="true" />
         <div className="landing-hero-copy">
@@ -135,27 +124,6 @@ export default function Landing() {
         <Link className="btn primary" href="/onboarding/">Start learning</Link>
       </section>
 
-      <footer className="site-footer">
-        <div className="footer-grid">
-          <div>
-            <p className="site-brand tamil">தமிழ் <small>TAMIZH</small></p>
-            <p className="muted">Learn Tamil script, vocabulary and speaking.</p>
-          </div>
-          <div>
-            <h3>Learn</h3>
-            <ul><li><Link href="/alphabet/">Letters</Link></li><li><Link href="/words/">Words</Link></li><li><Link href="/speak/">Speak</Link></li></ul>
-          </div>
-          <div>
-            <h3>Practice</h3>
-            <ul><li><Link href="/practice/">Letter practice</Link></li><li><Link href="/practice/words/">Word practice</Link></li><li><Link href="/pairs/">Listening pairs</Link></li></ul>
-          </div>
-          <div>
-            <h3>Your data</h3>
-            <ul><li><Link href="/progress/">Progress</Link></li><li><Link href="/settings/">Settings and backup</Link></li></ul>
-          </div>
-        </div>
-        <p className="muted footer-legal">Demo content, not reviewed by a Tamil language reviewer. Progress stays in this browser.</p>
-      </footer>
     </div>
   );
 }
