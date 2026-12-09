@@ -11,152 +11,127 @@
   .wrap { max-width: 1440px; margin: 0 auto; padding: 24px 16px 40px; }
   h1 { font-size: 1.3rem; margin: 0 0 4px; }
   .lead { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
-  /* Plate ratio 1691 x 608, so item placements hold */
-  .hero { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1691 / 608; border-radius: 28px; background: #0c1a40; animation: enter 1.2s ease both; }
+
+  /* The actual site picture is the base; its ratio is 1690 x 608. */
+  .hero { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1690 / 608; border-radius: 28px; background: #0c1a40 url(../generated/hero-modern.png) center / 100% 100% no-repeat; animation: enter 1.2s ease both; }
   .stage { position: absolute; inset: 0; animation: drift 8s ease-in-out 1; }
-  .layer { position: absolute; background-size: 100% 100%; background-repeat: no-repeat; opacity: 0; }
-  .layer.base { inset: 0; opacity: 1; background-size: 100% 100%; }
-  .layer.is-on { animation-duration: 2.6s; animation-timing-function: ease-in-out; animation-fill-mode: both; }
-  .layer.glow.is-on { animation-name: glow; }
-  .layer.shimmer.is-on { animation-name: shimmer; }
-  .layer.emboss.is-on { animation-name: emboss; }
-  .layer.shadow.is-on { animation-name: shadow; }
-  @keyframes glow { 0%, 100% { opacity: 0; filter: none; } 40% { opacity: 1; filter: brightness(1.12) drop-shadow(0 0 12px rgba(255, 220, 130, 0.9)); } }
+  .spot { position: absolute; background: url(../generated/hero-modern.png) center / 100% 100% no-repeat; opacity: 0;
+    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
+  .spot.is-on { animation-duration: 2.6s; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+  .spot.glow.is-on { animation-name: glow; }
+  .spot.shimmer.is-on { animation-name: shimmer; }
+  .spot.emboss.is-on { animation-name: emboss; }
+  .spot.shadow.is-on { animation-name: shadow; }
+  @keyframes glow { 0%, 100% { opacity: 0; filter: none; } 40% { opacity: 1; filter: brightness(1.14) saturate(1.08) drop-shadow(0 0 10px rgba(255, 220, 130, 0.85)); } }
   @keyframes shimmer { 0%, 100% { opacity: 0; filter: none; } 40% { opacity: 1; filter: brightness(1.1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); } }
-  @keyframes emboss { 0%, 100% { opacity: 0; filter: none; } 40% { opacity: 1; filter: drop-shadow(-2px -2px 2px rgba(255, 255, 255, 0.6)) drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.4)); } }
+  @keyframes emboss { 0%, 100% { opacity: 0; filter: none; } 40% { opacity: 1; filter: brightness(1.04) drop-shadow(-2px -2px 2px rgba(255, 255, 255, 0.6)) drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.4)); } }
   @keyframes shadow { 0%, 100% { opacity: 0; filter: none; } 40% { opacity: 1; filter: brightness(0.92) drop-shadow(3px 4px 6px rgba(8, 15, 46, 0.55)); } }
-  /* Calibration: every item shown with an outline, cycle and drift paused */
+  /* Calibration: outline each highlight region, pause the cycle and drift */
+  .ring { position: absolute; border: 2px dashed #ff4d6d; border-radius: 50%; opacity: 0; pointer-events: none; }
   .calibrate .stage { animation: none; }
-  .calibrate .layer:not(.base) { opacity: 0.85 !important; animation: none !important; outline: 2px dashed #ff4d6d; }
+  .calibrate .ring { opacity: 1; }
+  .calibrate .spot { opacity: 0 !important; animation: none !important; }
   @keyframes drift { 0% { filter: hue-rotate(0deg) saturate(1) brightness(1); } 50% { filter: hue-rotate(-4deg) saturate(1.08) brightness(1.04); } 100% { filter: hue-rotate(0deg) saturate(1) brightness(1); } }
   .mote { position: absolute; width: 6px; height: 6px; border-radius: 50%; opacity: 0; pointer-events: none;
     background: radial-gradient(circle, #fff6c8 0%, rgba(255, 230, 150, 0) 70%); animation: rise linear infinite; }
   @keyframes rise { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translate3d(14px, -140px, 0); opacity: 0; } }
   @keyframes enter { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
   .motes { position: absolute; inset: 0; pointer-events: none; }
-  .compare { display: grid; gap: 16px; grid-template-columns: 1fr; margin: 0 0 24px; }
-  @media (min-width: 900px) { .compare { grid-template-columns: 1fr 1fr; } }
-  figure { margin: 0; }
-  figure img { display: block; width: 100%; height: auto; aspect-ratio: 1690 / 608; object-fit: cover; border-radius: 20px; background: #0c1a40; }
-  figcaption { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
-  figcaption strong { color: var(--text); }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; align-items: center; }
   button { font: inherit; font-weight: 600; min-height: 40px; padding: 8px 14px; border-radius: 12px; border: 1px solid #2c4378; background: var(--panel); color: var(--text); cursor: pointer; }
   button[aria-pressed="true"] { background: var(--accent); color: #080f2e; border-color: var(--accent); }
   .note { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
   @media (prefers-reduced-motion: reduce) {
-    .stage, .hero, .mote, .layer.is-on { animation: none !important; }
-    .layer.glow.is-on { opacity: 1; filter: brightness(1.08) drop-shadow(0 0 10px rgba(255, 220, 130, 0.8)); }
+    .stage, .hero, .mote, .spot.is-on { animation: none !important; }
+    .spot.glow.is-on { opacity: 1; filter: brightness(1.08) drop-shadow(0 0 10px rgba(255, 220, 130, 0.8)); }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Hero lab (demo, not on the site)</h1>
-  <p class="lead">Left: the picture on the site now. Right: the new plate with items placed on their objects. Items are hidden at rest; use Show all to check positions.</p>
+  <p class="lead">The actual site picture, with highlights that brighten one object at a time. At rest it is the picture unchanged. Use Show regions to check where each highlight sits.</p>
 
-  <div class="compare">
-    <figure>
-      <img src="../generated/hero-modern.png" alt="Current site hero picture">
-      <figcaption><strong>Actual (on the site now)</strong>: one picture.</figcaption>
-    </figure>
-    <figure>
-      <div class="hero" data-layered>
-      <div class="stage">
-        <div class="layer base" style="background-image:url(../generated/hero-layer.png)"></div>
-        <div class="layer glow" data-id="book" title="book stand, in the school courtyard" style="left:37.771%;top:54.136%;width:43.4%;height:51.743%;background-image:url(../generated/book.png)"></div>
-        <div class="layer emboss" data-id="studying" title="four students on the bench and steps" style="left:16.394%;top:11.219%;width:84.489%;height:100.73%;background-image:url(../generated/studying.png)"></div>
-        <div class="layer shimmer" data-id="pond" title="lotus flowers and lily pads in the water" style="left:-4.037%;top:-2.134%;width:88.838%;height:105.915%;background-image:url(../generated/pond.png)"></div>
-        <div class="layer shadow" data-id="tree" title="large tree, right edge" style="left:41.261%;top:-4.593%;width:67.454%;height:80.421%;background-image:url(../generated/tree.png)"></div>
-      </div>
-      <div class="motes"></div>
-      </div>
-      <figcaption><strong>Layered (demo)</strong>: at rest, then highlights in turn.</figcaption>
-    </figure>
+  <div class="hero" id="hero" data-controls>
+    <div class="stage">
+      <div class="spot glow" data-id="book" style="left:63.8%;top:80.6%;width:10.6%;height:18%"></div>
+      <div class="spot shimmer" data-id="pond" style="left:29.5%;top:75.7%;width:34.4%;height:23%"></div>
+      <div class="spot emboss" data-id="studying" style="left:62.2%;top:55.1%;width:9.4%;height:16.4%"></div>
+      <div class="spot emboss" data-id="studying" style="left:80.5%;top:62.5%;width:19%;height:19.8%"></div>
+      <div class="spot emboss" data-id="studying" style="left:70.8%;top:59.8%;width:14%;height:30%"></div>
+      <div class="spot shadow" data-id="tree" style="left:70.4%;top:-1.6%;width:30.8%;height:75.6%"></div>
+      <div class="ring" style="left:63.8%;top:80.6%;width:10.6%;height:18%"></div>
+      <div class="ring" style="left:29.5%;top:75.7%;width:34.4%;height:23%"></div>
+      <div class="ring" style="left:62.2%;top:55.1%;width:9.4%;height:16.4%"></div>
+      <div class="ring" style="left:80.5%;top:62.5%;width:19%;height:19.8%"></div>
+      <div class="ring" style="left:70.8%;top:59.8%;width:14%;height:30%"></div>
+      <div class="ring" style="left:70.4%;top:-1.6%;width:30.8%;height:75.6%"></div>
+    </div>
+    <div class="motes" id="motes"></div>
   </div>
 
-  <div class="center">
-    <div class="hero" id="hero" data-layered data-controls>
-      <div class="stage">
-        <div class="layer base" style="background-image:url(../generated/hero-layer.png)"></div>
-        <div class="layer glow" data-id="book" title="book stand, in the school courtyard" style="left:37.771%;top:54.136%;width:43.4%;height:51.743%;background-image:url(../generated/book.png)"></div>
-        <div class="layer emboss" data-id="studying" title="four students on the bench and steps" style="left:16.394%;top:11.219%;width:84.489%;height:100.73%;background-image:url(../generated/studying.png)"></div>
-        <div class="layer shimmer" data-id="pond" title="lotus flowers and lily pads in the water" style="left:-4.037%;top:-2.134%;width:88.838%;height:105.915%;background-image:url(../generated/pond.png)"></div>
-        <div class="layer shadow" data-id="tree" title="large tree, right edge" style="left:41.261%;top:-4.593%;width:67.454%;height:80.421%;background-image:url(../generated/tree.png)"></div>
-      </div>
-      <div class="motes"></div>
-    </div>
-    <div class="controls" role="group" aria-label="Highlight test">
-      <button type="button" id="pause" aria-pressed="false">Pause highlights</button>
-      <button type="button" id="calib" aria-pressed="false">Show all (check positions)</button>
-      <button type="button" data-pick="random" aria-pressed="true">Random</button>
-      <button type="button" data-pick="book">Book</button>
-      <button type="button" data-pick="pond">Pond</button>
-      <button type="button" data-pick="studying">Students</button>
-      <button type="button" data-pick="tree">Tree</button>
-    </div>
-    <p class="note">Items are placed by their visible area on the plate. Show all outlines each item in red so you can check its position. Reduced motion stops the cycle.</p>
+  <div class="controls" role="group" aria-label="Highlight test">
+    <button type="button" id="pause" aria-pressed="false">Pause highlights</button>
+    <button type="button" id="calib" aria-pressed="false">Show regions</button>
+    <button type="button" data-pick="random" aria-pressed="true">Random</button>
+    <button type="button" data-pick="book">Book</button>
+    <button type="button" data-pick="pond">Pond</button>
+    <button type="button" data-pick="studying">Students</button>
+    <button type="button" data-pick="tree">Tree</button>
   </div>
+  <p class="note">Each highlight is the picture's own pixels, brightened inside a soft region, so it cannot drift off its object. Reduced motion stops the cycle.</p>
 </div>
 
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const motes = [[12,80,11,0],[27,92,13,3],[41,88,10,6],[56,95,14,1.5],[63,84,12,4.5],[78,90,9,7],[90,86,13,2.5],[34,76,11,8]];
-  document.querySelectorAll('.motes').forEach(box => {
-    for (const [x, y, d, delay] of motes) {
-      const m = document.createElement('span');
-      m.className = 'mote';
-      m.style.cssText = `left:${x}%;top:${y}%;animation-duration:${d}s;animation-delay:${delay}s`;
-      box.appendChild(m);
-    }
-  });
-
-  function runHero(root) {
-    const items = [...root.querySelectorAll('.layer:not(.base)')];
-    let paused = false, pick = 'random', current = null, last = -1, timer = null;
-    const show = (el) => { if (current) current.classList.remove('is-on'); current = el; if (el) el.classList.add('is-on'); };
-    const next = () => {
-      if (paused) return;
-      let el;
-      if (pick !== 'random') el = items.find(i => i.dataset.id === pick);
-      else { let i; do { i = Math.floor(Math.random() * items.length); } while (i === last && items.length > 1); last = i; el = items[i]; }
-      show(el);
-      timer = setTimeout(() => { show(null); timer = setTimeout(next, pick === 'random' ? 1500 : 2600); }, 2600);
-    };
-    const start = () => { clearTimeout(timer); show(null); timer = setTimeout(next, 600); };
-    if (reduce) show(items.find(i => i.dataset.id === 'book')); else start();
-    return {
-      pause(flag) { paused = flag; if (paused) { clearTimeout(timer); show(null); } else if (!reduce) start(); },
-      pick(p) { pick = p; paused = false; if (!reduce) start(); },
-    };
+  const motesBox = document.getElementById('motes');
+  for (const [x, y, d, delay] of motes) {
+    const m = document.createElement('span');
+    m.className = 'mote';
+    m.style.cssText = `left:${x}%;top:${y}%;animation-duration:${d}s;animation-delay:${delay}s`;
+    motesBox.appendChild(m);
   }
 
-  const heroes = [...document.querySelectorAll('[data-layered]')];
-  heroes.forEach(h => { h._run = runHero(h); });
-  const centred = document.querySelector('[data-controls]');
-  const run = centred._run;
+  const hero = document.getElementById('hero');
+  const items = [...hero.querySelectorAll('.spot')];
+  let paused = false, pick = 'random', current = null, last = -1, timer = null;
+  const show = (el) => { if (current) current.classList.remove('is-on'); current = el; if (el) el.classList.add('is-on'); };
+  const next = () => {
+    if (paused) return;
+    let el;
+    if (pick !== 'random') el = items.filter(i => i.dataset.id === pick)[0];
+    else { let i; do { i = Math.floor(Math.random() * items.length); } while (i === last && items.length > 1); last = i; el = items[i]; }
+    show(el);
+    timer = setTimeout(() => { show(null); timer = setTimeout(next, pick === 'random' ? 1500 : 2600); }, 2600);
+  };
+  const start = () => { clearTimeout(timer); show(null); timer = setTimeout(next, 600); };
+  if (reduce) show(items.filter(i => i.dataset.id === 'book')[0]); else start();
+
   const pauseBtn = document.getElementById('pause');
   const calibBtn = document.getElementById('calib');
+  const setPause = (flag) => { paused = flag; if (paused) { clearTimeout(timer); show(null); } else if (!reduce) start(); };
 
   pauseBtn.addEventListener('click', () => {
     const now = pauseBtn.getAttribute('aria-pressed') !== 'true';
     pauseBtn.setAttribute('aria-pressed', String(now));
     pauseBtn.textContent = now ? 'Resume highlights' : 'Pause highlights';
-    run.pause(now);
+    setPause(now);
   });
   calibBtn.addEventListener('click', () => {
     const on = calibBtn.getAttribute('aria-pressed') !== 'true';
     calibBtn.setAttribute('aria-pressed', String(on));
-    calibBtn.textContent = on ? 'Back to highlights' : 'Show all (check positions)';
-    centred.classList.toggle('calibrate', on);
-    run.pause(on);
+    calibBtn.textContent = on ? 'Back to highlights' : 'Show regions';
+    hero.classList.toggle('calibrate', on);
+    setPause(on);
   });
   document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', (e) => {
     document.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', String(x === e.currentTarget)));
     pauseBtn.setAttribute('aria-pressed', 'false'); pauseBtn.textContent = 'Pause highlights';
-    calibBtn.setAttribute('aria-pressed', 'false'); calibBtn.textContent = 'Show all (check positions)';
-    centred.classList.remove('calibrate');
-    run.pick(e.currentTarget.dataset.pick);
+    calibBtn.setAttribute('aria-pressed', 'false'); calibBtn.textContent = 'Show regions';
+    hero.classList.remove('calibrate');
+    pick = e.currentTarget.dataset.pick; paused = false;
+    if (!reduce) start();
   }));
 </script>
 </body>
