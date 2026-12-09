@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { clearRecordings, countRecordings } from "@/lib/audio/recordings";
 import { useProfile } from "@/components/ProfileProvider";
 import { exportBackup, importBackup } from "@/lib/backup";
 import { dayKey } from "@/lib/streak";
@@ -20,6 +21,15 @@ const THEMES: [ThemeChoice, string][] = [
 export default function Settings() {
   const { profile, update, reset, replace } = useProfile();
   const fileRef = useRef<HTMLInputElement>(null);
+  const [recordings, setRecordings] = useState<number | null>(null);
+  useEffect(() => {
+    countRecordings().then(setRecordings).catch(() => setRecordings(0));
+  }, []);
+  const clearAll = async () => {
+    if (!confirm("Delete all your recordings in this browser?")) return;
+    await clearRecordings();
+    setRecordings(0);
+  };
   const [pending, setPending] = useState<Profile | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -84,6 +94,25 @@ export default function Settings() {
             <option value="expert">Expert / Scholar</option>
           </select>
         </label>
+      </section>
+
+      <section className="card stack">
+        <h2>Listen to</h2>
+        <p className="muted" style={{ margin: 0 }}>
+          Choose the voice every listen button plays. My recordings uses your own recording of a word or letter, and
+          the device voice where you have not recorded it yet.
+        </p>
+        <div className="grid two" role="radiogroup" aria-label="Listen to">
+          {([["default", "Device voice"], ["recorded", "My recordings"]] as const).map(([v, l]) => (
+            <button key={v} type="button" role="radio" aria-checked={profile.audioSource === v} className="chip" onClick={() => update({ audioSource: v })}>{l}</button>
+          ))}
+        </div>
+        <p className="muted" style={{ margin: 0 }}>
+          {recordings === null ? "Checking saved recordings…" : `${recordings} ${recordings === 1 ? "recording" : "recordings"} saved in this browser.`}
+        </p>
+        {recordings !== null && recordings > 0 && (
+          <button type="button" className="btn danger" onClick={clearAll} style={{ width: "fit-content" }}>Delete all my recordings</button>
+        )}
       </section>
 
       <section className="card stack">

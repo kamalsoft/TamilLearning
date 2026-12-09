@@ -40,6 +40,14 @@ describe("letter review state", () => {
   });
 });
 
+describe("audio source", () => {
+  it("defaults to the device voice and accepts recorded", () => {
+    expect(parseProfile({}).audioSource).toBe("default");
+    expect(parseProfile({ audioSource: "recorded" }).audioSource).toBe("recorded");
+    expect(parseProfile({ audioSource: "robot" }).audioSource).toBe("default");
+  });
+});
+
 describe("xp", () => {
   it("keeps a non-negative whole number and defaults to 0", () => {
     expect(parseProfile({ xp: 42.9 }).xp).toBe(42);

@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { DEFAULT_PROFILE, parseProfileJson, resolveTheme, STORAGE_KEY, type Profile } from "@/lib/profile";
+import { setAudioSource } from "@/lib/audio/speech";
 
 interface Ctx {
   profile: Profile;
@@ -22,6 +23,10 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration-safe: read storage after mount
     setProfile(parseProfileJson(raw));
   }, []);
+
+  useEffect(() => {
+    setAudioSource(profile.audioSource);
+  }, [profile.audioSource]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
