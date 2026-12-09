@@ -135,8 +135,8 @@ export default function AlphabetChart() {
         ))}
       </Section>
 
-      <Section id="combined" title="Combined · உயிர்மெய்" lead="216 letters: each consonant with each vowel sign. They now have their own page.">
-        <Link className="btn primary" href="/combined">Open the combined letters</Link>
+      <Section id="combined" title="Combined · உயிர்மெய்" lead="216 letters: each consonant with each vowel sign. The full chart is on its own page.">
+        <Link className="btn primary" href="/combined">Open the full chart</Link>
       </Section>
 
       <Section id="aytham" title="Aytham · ஃ" lead="A special letter. It is counted in the 247 but has no row in the combined table.">

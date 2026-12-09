@@ -13,6 +13,7 @@ const NAV = [
   { href: "/alphabet", label: "Letters", icon: "🔤" },
   { href: "/words", label: "Words", icon: "📚" },
   { href: "/speak", label: "Speak", icon: "🗣️" },
+  { href: "/combined", label: "Chart", icon: "🔡" },
   { href: "/progress", label: "Progress", icon: "📈" },
   { href: "/settings", label: "Settings", icon: "⚙️" },
   { href: "/about", label: "About", icon: "ℹ️" },
