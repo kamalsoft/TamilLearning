@@ -47,6 +47,13 @@
   button[aria-pressed="true"] { background: var(--accent); color: #080f2e; border-color: var(--accent); }
   .note { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
 
+  .compare { display: grid; gap: 16px; grid-template-columns: 1fr; margin: 0 0 24px; }
+  @media (min-width: 900px) { .compare { grid-template-columns: 1fr 1fr; } }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; aspect-ratio: 1493 / 640; object-fit: cover; border-radius: 20px; background: #0c1a40; }
+  figcaption { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
+  figcaption strong { color: var(--text); }
+  .center { margin: 0 auto; }
   @media (prefers-reduced-motion: reduce) {
     .stage, .hero, .mote, .layer.is-on { animation: none !important; }
     .layer.glow.is-on { opacity: 1; filter: brightness(1.08) drop-shadow(0 0 10px rgba(255, 220, 130, 0.8)); }
@@ -56,80 +63,101 @@
 <body>
 <div class="wrap">
   <h1>Hero lab (demo, not on the site)</h1>
-  <p class="lead">The school, pond and students are visible; the book and the tree appear on their turn. Use the buttons to test each item.</p>
+  <p class="lead">Left: the picture on the site now. Right: the layered version (pond and students always visible; book and tree on their turn). Below: the full layered demo with controls.</p>
 
-  <div class="hero" id="hero">
-    <div class="stage" id="stage">
-      <div class="layer base" style="background-image:url(../generated/hero-layer.png)"></div>
-      <div class="layer shimmer" data-id="pond" style="--rest:1;background-image:url(../generated/pond.png)"></div>
-      <div class="layer emboss" data-id="studying" style="--rest:1;background-image:url(../generated/studying.png)"></div>
-      <div class="layer glow" data-id="book" style="background-image:url(../generated/book.png)"></div>
-      <div class="layer shadow" data-id="tree" style="background-image:url(../generated/tree.png)"></div>
+  <div class="compare">
+    <figure>
+      <img src="../generated/hero-modern.png" alt="Current site hero picture">
+      <figcaption><strong>Actual (on the site now)</strong>: one picture.</figcaption>
+    </figure>
+    <figure>
+      <div class="hero" data-layered>
+      <div class="stage">
+        <div class="layer base" style="background-image:url(../generated/hero-layer.png)"></div>
+        <div class="layer shimmer" data-id="pond" style="--rest:1;background-image:url(../generated/pond.png)"></div>
+        <div class="layer emboss" data-id="studying" style="--rest:1;background-image:url(../generated/studying.png)"></div>
+        <div class="layer glow" data-id="book" style="background-image:url(../generated/book.png)"></div>
+        <div class="layer shadow" data-id="tree" style="background-image:url(../generated/tree.png)"></div>
+      </div>
+      <div class="motes"></div>
+      </div>
+      <figcaption><strong>Layered (demo)</strong>: at rest, then highlights in turn.</figcaption>
+    </figure>
+  </div>
+
+  <div class="center">
+    <div class="hero" id="hero" data-layered data-controls>
+      <div class="stage">
+        <div class="layer base" style="background-image:url(../generated/hero-layer.png)"></div>
+        <div class="layer shimmer" data-id="pond" style="--rest:1;background-image:url(../generated/pond.png)"></div>
+        <div class="layer emboss" data-id="studying" style="--rest:1;background-image:url(../generated/studying.png)"></div>
+        <div class="layer glow" data-id="book" style="background-image:url(../generated/book.png)"></div>
+        <div class="layer shadow" data-id="tree" style="background-image:url(../generated/tree.png)"></div>
+      </div>
+      <div class="motes"></div>
     </div>
-    <div id="motes"></div>
+    <div class="controls" role="group" aria-label="Highlight test">
+      <button type="button" id="pause" aria-pressed="false">Pause highlights</button>
+      <button type="button" data-pick="random" aria-pressed="true">Random</button>
+      <button type="button" data-pick="book">Book</button>
+      <button type="button" data-pick="pond">Pond</button>
+      <button type="button" data-pick="studying">Students</button>
+      <button type="button" data-pick="tree">Tree</button>
+    </div>
+    <p class="note">Demo for review. Controls apply to the centred demo only. Reduced motion stops the cycle and keeps a soft glow on the book.</p>
   </div>
-
-  <div class="controls" role="group" aria-label="Highlight test">
-    <button type="button" id="pause" aria-pressed="false">Pause highlights</button>
-    <button type="button" data-pick="random" aria-pressed="true">Random</button>
-    <button type="button" data-pick="book">Book</button>
-    <button type="button" data-pick="pond">Pond</button>
-    <button type="button" data-pick="studying">Students</button>
-    <button type="button" data-pick="tree">Tree</button>
-  </div>
-  <p class="note">Demo for review. Once approved, the same layers and timings move to the landing page. Reduced motion stops the cycle and keeps a soft glow on the book.</p>
 </div>
 
 <script>
-  // Motes (fixed positions)
-  const motes = [[12,80,11,0],[27,92,13,3],[41,88,10,6],[56,95,14,1.5],[63,84,12,4.5],[78,90,9,7],[90,86,13,2.5],[34,76,11,8]];
-  const box = document.getElementById('motes');
-  for (const [x, y, d, delay] of motes) {
-    const m = document.createElement('span');
-    m.className = 'mote';
-    m.style.cssText = `left:${x}%;top:${y}%;animation-duration:${d}s;animation-delay:${delay}s`;
-    box.appendChild(m);
-  }
-
-  // Highlights: one item at a time; random by default, or a chosen item.
-  const items = [...document.querySelectorAll('.layer[data-id]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let paused = false, pick = 'random', current = null, last = -1, timer = null;
-
-  function show(el) {
-    if (current) current.classList.remove('is-on');
-    current = el;
-    if (el) el.classList.add('is-on');
-  }
-  function next() {
-    if (paused) return;
-    let el;
-    if (pick !== 'random') el = items.find(i => i.dataset.id === pick);
-    else {
-      let i; do { i = Math.floor(Math.random() * items.length); } while (i === last && items.length > 1);
-      last = i; el = items[i];
+  // Motes (fixed positions), added to every layered hero
+  const motes = [[12,80,11,0],[27,92,13,3],[41,88,10,6],[56,95,14,1.5],[63,84,12,4.5],[78,90,9,7],[90,86,13,2.5],[34,76,11,8]];
+  document.querySelectorAll('.motes').forEach(box => {
+    for (const [x, y, d, delay] of motes) {
+      const m = document.createElement('span');
+      m.className = 'mote';
+      m.style.cssText = `left:${x}%;top:${y}%;animation-duration:${d}s;animation-delay:${delay}s`;
+      box.appendChild(m);
     }
-    show(el);
-    timer = setTimeout(() => { show(null); timer = setTimeout(next, pick === 'random' ? 1500 : 2600); }, 2600);
-  }
-  function start() { clearTimeout(timer); show(null); timer = setTimeout(next, 600); }
+  });
 
-  if (reduce) {
-    show(items.find(i => i.dataset.id === 'book'));
-  } else {
-    start();
+  // Each layered hero runs its own highlight cycle.
+  function runHero(root, opts) {
+    const items = [...root.querySelectorAll('.layer[data-id]')];
+    let paused = false, pick = 'random', current = null, last = -1, timer = null;
+    const show = (el) => { if (current) current.classList.remove('is-on'); current = el; if (el) el.classList.add('is-on'); };
+    const next = () => {
+      if (paused) return;
+      let el;
+      if (pick !== 'random') el = items.find(i => i.dataset.id === pick);
+      else { let i; do { i = Math.floor(Math.random() * items.length); } while (i === last && items.length > 1); last = i; el = items[i]; }
+      show(el);
+      timer = setTimeout(() => { show(null); timer = setTimeout(next, pick === 'random' ? 1500 : 2600); }, 2600);
+    };
+    const start = () => { clearTimeout(timer); show(null); timer = setTimeout(next, 600); };
+    if (reduce) show(items.find(i => i.dataset.id === 'book')); else start();
+    return {
+      pause(flag) { paused = flag; if (paused) { clearTimeout(timer); show(null); } else if (!reduce) start(); },
+      pick(p) { pick = p; paused = false; if (!reduce) start(); },
+    };
   }
+
+  const heroes = [...document.querySelectorAll('[data-layered]')];
+  heroes.forEach(h => { h._run = runHero(h); });
+  const centred = document.querySelector('[data-controls]');
+  const run = centred._run;
 
   document.getElementById('pause').addEventListener('click', (e) => {
-    paused = !paused;
-    e.currentTarget.setAttribute('aria-pressed', String(paused));
-    e.currentTarget.textContent = paused ? 'Resume highlights' : 'Pause highlights';
-    if (paused) { clearTimeout(timer); show(null); } else if (!reduce) start();
+    const nowPaused = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(nowPaused));
+    e.currentTarget.textContent = nowPaused ? 'Resume highlights' : 'Pause highlights';
+    run.pause(nowPaused);
   });
   document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', (e) => {
     document.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', String(x === e.currentTarget)));
-    pick = e.currentTarget.dataset.pick;
-    if (!reduce) { paused = false; document.getElementById('pause').setAttribute('aria-pressed', 'false'); document.getElementById('pause').textContent = 'Pause highlights'; start(); }
+    const pb = document.getElementById('pause');
+    pb.setAttribute('aria-pressed', 'false'); pb.textContent = 'Pause highlights';
+    run.pick(e.currentTarget.dataset.pick);
   }));
 </script>
 </body>
