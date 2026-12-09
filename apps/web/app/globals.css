@@ -91,9 +91,12 @@ body {
   overflow-x: hidden;
 }
 
-html[data-large="true"] body { font-size: 19px; }
-html[data-large="true"] .tamil,
-html[data-large="true"] .glyph { line-height: 1.7; }
+html[data-font="large"] body { font-size: 19px; }
+html[data-font="xlarge"] body { font-size: 22px; }
+html[data-font="large"] .tamil,
+html[data-font="large"] .glyph,
+html[data-font="xlarge"] .tamil,
+html[data-font="xlarge"] .glyph { line-height: 1.7; }
 
 .tamil, .glyph {
   font-family: var(--font-tamil), "Noto Sans Tamil", "Nirmala UI", "Latha", system-ui, sans-serif;

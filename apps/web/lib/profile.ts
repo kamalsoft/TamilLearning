@@ -3,6 +3,8 @@ import { START_EF } from "./srs/sm2";
 // Pure profile model. Persistence is a per-viewer convenience only (localStorage), not synced state.
 export type AgeMode = "little" | "kids" | "teens" | "adults" | "family";
 export type Proficiency = "new" | "beginner" | "intermediate" | "advanced" | "expert";
+export const FONT_SIZES = ["normal", "large", "xlarge"] as const;
+export type FontSize = (typeof FONT_SIZES)[number];
 export type ThemeChoice = "system" | "royal-night" | "palm-leaf" | "temple-sunrise" | "high-contrast";
 export type Goal = "read" | "speak" | "write" | "heritage" | "travel" | "school" | "literature" | "explore";
 
@@ -16,7 +18,7 @@ export interface Profile {
   proficiency: Proficiency;
   goal: Goal;
   theme: ThemeChoice;
-  largeText: boolean;
+  fontSize: FontSize;
   onboarded: boolean;
   savedWords: string[];
   review: ReviewState;
@@ -29,7 +31,7 @@ export const DEFAULT_PROFILE: Profile = {
   proficiency: "new",
   goal: "explore",
   theme: "system",
-  largeText: false,
+  fontSize: "normal",
   onboarded: false,
   savedWords: [],
   review: {},
@@ -71,7 +73,8 @@ export function parseProfile(raw: unknown): Profile {
     proficiency: pick(o.proficiency, ["new", "beginner", "intermediate", "advanced", "expert"] as const, DEFAULT_PROFILE.proficiency),
     goal: pick(o.goal, ["read", "speak", "write", "heritage", "travel", "school", "literature", "explore"] as const, DEFAULT_PROFILE.goal),
     theme: pick(o.theme, ["system", "royal-night", "palm-leaf", "temple-sunrise", "high-contrast"] as const, DEFAULT_PROFILE.theme),
-    largeText: o.largeText === true,
+    // Older saves had a boolean "largeText"; true maps to the "large" step.
+    fontSize: pick(o.fontSize, FONT_SIZES, o.largeText === true ? "large" : DEFAULT_PROFILE.fontSize),
     onboarded: o.onboarded === true,
     savedWords: Array.isArray(o.savedWords) ? o.savedWords.filter((x): x is string => typeof x === "string") : [],
     review: parseReview(o.review),

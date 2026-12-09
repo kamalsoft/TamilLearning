@@ -6,7 +6,7 @@ describe("profile", () => {
     const p = parseProfile({ ageMode: "robot", theme: 5, largeText: "yes", savedWords: [1, "maram"] });
     expect(p.ageMode).toBe(DEFAULT_PROFILE.ageMode);
     expect(p.theme).toBe("system");
-    expect(p.largeText).toBe(false);
+    expect(p.fontSize).toBe("normal");
     expect(p.savedWords).toEqual(["maram"]);
   });
   it("survives corrupt JSON", () => {
@@ -33,5 +33,13 @@ describe("letter review state", () => {
     expect(Object.keys(p.review).sort()).toEqual(["ka", "old"]);
     expect(p.review.ka).toEqual({ ef: 2.1, interval: 6, reps: 2, due: 5 });
     expect(p.review.old.reps).toBe(2);
+  });
+});
+
+describe("font size", () => {
+  it("keeps the three steps and migrates the old boolean", () => {
+    expect(parseProfile({ fontSize: "xlarge" }).fontSize).toBe("xlarge");
+    expect(parseProfile({ fontSize: "huge" }).fontSize).toBe("normal");
+    expect(parseProfile({ largeText: true }).fontSize).toBe("large");
   });
 });

@@ -54,9 +54,11 @@ export default function Settings() {
             <button key={v} type="button" role="radio" aria-checked={profile.theme === v} className="chip" onClick={() => update({ theme: v })}>{l}</button>
           ))}
         </div>
-        <label className="chip" style={{ width: "fit-content" }}>
-          <input type="checkbox" checked={profile.largeText} onChange={(e) => update({ largeText: e.target.checked })} /> Larger text
-        </label>
+        <div className="row" role="radiogroup" aria-label="Text size">
+          {([["normal", "Normal"], ["large", "Large"], ["xlarge", "Extra large"]] as const).map(([v, l]) => (
+            <button key={v} type="button" role="radio" aria-checked={profile.fontSize === v} className="chip" onClick={() => update({ fontSize: v })}>{l}</button>
+          ))}
+        </div>
       </section>
 
       <section className="card stack">

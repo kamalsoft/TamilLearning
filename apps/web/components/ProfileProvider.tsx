@@ -29,12 +29,12 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       const html = document.documentElement;
       html.dataset.theme = resolveTheme(profile.theme, mq.matches);
       html.dataset.mode = profile.ageMode;
-      html.dataset.large = String(profile.largeText);
+      html.dataset.font = profile.fontSize;
     };
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
-  }, [profile.theme, profile.ageMode, profile.largeText]);
+  }, [profile.theme, profile.ageMode, profile.fontSize]);
 
   const persist = (p: Profile) => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch { /* not persisted; in-memory only */ }
