@@ -4,15 +4,14 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { ART } from "@/lib/art";
 import { useProfile } from "@/components/ProfileProvider";
-import { UI_LANGUAGES, type AgeMode, type Goal, type Proficiency, type UiLanguage } from "@/lib/profile";
-import { PageHeader } from "@/components/PageTemplate";
+import { UI_LANGUAGES, type AgeMode, type Goal, type Proficiency } from "@/lib/profile";
 
 const AGE: [AgeMode, string, string][] = [
-  ["little", "Little Learners", "3–6 · large buttons, audio-first"],
-  ["kids", "Kids", "7–12 · guided lessons and mini-games"],
-  ["teens", "Teens", "13–17 · goals, practical vocabulary"],
-  ["adults", "Adults", "18+ · goal-led, flexible practice"],
-  ["family", "Family", "Mixed · parent/guardian-managed"],
+  ["little", "Little Learners", "3–6"],
+  ["kids", "Kids", "7–12"],
+  ["teens", "Teens", "13–17"],
+  ["adults", "Adults", "18+"],
+  ["family", "Family", "Mixed"],
 ];
 const MASCOT: Record<AgeMode, string> = {
   little: ART.mascot.child,
@@ -37,6 +36,7 @@ export default function Onboarding() {
   const router = useRouter();
   const { profile, update } = useProfile();
   const isChild = profile.ageMode === "little" || profile.ageMode === "kids";
+  const language = UI_LANGUAGES.find((l) => l.code === profile.language) ?? UI_LANGUAGES[0];
 
   const finish = () => {
     update({ onboarded: true });
@@ -44,63 +44,53 @@ export default function Onboarding() {
   };
 
   return (
-    <main className="main stack">
-      <div className="banner" style={{ backgroundImage: `url(${ART.heroSunrise})` }} aria-hidden="true" />
-      <PageHeader title="Set up your learning" lead="You can change any of this later in Settings. Your progress is kept." />
+    <main className="setup">
+      <header className="setup-head">
+        <h1>Set up your learning</h1>
+        <p className="muted">You can change any of this later in Settings.</p>
+      </header>
 
-      <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
-        <legend><strong>Interface language</strong></legend>
-        {UI_LANGUAGES.map((l) => (
-          <label key={l.code} className="radio-option">
-            <input type="radio" name="lang" value={l.code} checked={profile.language === l.code} onChange={() => update({ language: l.code as UiLanguage })} />
-            <span>{l.label}</span>
-          </label>
-        ))}
-        <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>More interface languages will be added once translated.</p>
-      </fieldset>
+      <div className="setup-grid">
+        <section className="setup-block setup-wide" aria-labelledby="setup-who">
+          <h2 id="setup-who">Who is learning?</h2>
+          <div className="setup-age">
+            {AGE.map(([v, label, ages]) => (
+              <button key={v} type="button" className="setup-choice" aria-pressed={profile.ageMode === v} onClick={() => update({ ageMode: v })}>
+                <Image src={MASCOT[v]} alt="" width={40} height={40} className="art" />
+                <span><strong>{label}</strong><span className="muted"> {ages}</span></span>
+              </button>
+            ))}
+          </div>
+        </section>
 
-      <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
-        <legend><strong>Who is learning?</strong></legend>
-        <div className="age-grid">
-        {AGE.map(([v, label, hint]) => (
-          <label key={v} className="radio-option">
-            <input type="radio" name="age" value={v} checked={profile.ageMode === v} onChange={() => update({ ageMode: v })} />
-            <Image src={MASCOT[v]} alt="" width={48} height={48} className="art" />
-            <span><strong>{label}</strong><br /><span className="muted">{hint}</span></span>
-          </label>
-        ))}
-        </div>
-      </fieldset>
+        <section className="setup-block" aria-labelledby="setup-level">
+          <h2 id="setup-level">Your Tamil level</h2>
+          <div className="setup-chips">
+            {PROF.map(([v, label]) => (
+              <button key={v} type="button" className="chip" aria-pressed={profile.proficiency === v} onClick={() => update({ proficiency: v })}>{label}</button>
+            ))}
+          </div>
+        </section>
 
-      <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
-        <legend><strong>Your Tamil level</strong></legend>
-        {PROF.map(([v, label]) => (
-          <label key={v} className="radio-option">
-            <input type="radio" name="prof" value={v} checked={profile.proficiency === v} onChange={() => update({ proficiency: v })} />
-            <span>{label}</span>
-          </label>
-        ))}
-      </fieldset>
+        <section className="setup-block" aria-labelledby="setup-goal">
+          <h2 id="setup-goal">Learning goal</h2>
+          <div className="setup-chips">
+            {GOALS.map(([v, label]) => (
+              <button key={v} type="button" className="chip" aria-pressed={profile.goal === v} onClick={() => update({ goal: v })}>{label}</button>
+            ))}
+          </div>
+        </section>
+      </div>
 
-      <fieldset className="card" style={{ border: "1px solid var(--border)" }}>
-        <legend><strong>Learning goal</strong></legend>
-        <div className="row">
-          {GOALS.map(([v, label]) => (
-            <button key={v} type="button" className="chip" aria-pressed={profile.goal === v} onClick={() => update({ goal: v })}>
-              {label}
-            </button>
-          ))}
-        </div>
-      </fieldset>
+      <p className="muted setup-lang">Interface language: {language.label}. More languages will be added once translated.</p>
 
       {isChild && (
         <p className="notice">
-          Child profiles are private by default. A parent or guardian should set this up.
-          The guardian consent flow is not built yet.
+          Child profiles are private by default. A parent or guardian should set this up. The guardian consent flow is not built yet.
         </p>
       )}
 
-      <div className="sticky-cta row" style={{ justifyContent: "flex-end" }}>
+      <div className="setup-foot">
         <button type="button" className="btn primary" onClick={finish}>Finish setup</button>
       </div>
     </main>
