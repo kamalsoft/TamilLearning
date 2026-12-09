@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useProfile } from "@/components/ProfileProvider";
 import { grade, pickSession } from "@/lib/srs/sm2";
 import { buildWordQuestion, DRILL_MODES, type DrillMode } from "@/lib/practice/word-quiz";
 import type { Question } from "@/lib/practice/quiz";
 import { DEMO_WORDS, type WordEntry } from "@/lib/vocab/seed";
 import { speakTamil } from "@/lib/audio/speech";
-import { addActiveDay, dayKey } from "@/lib/streak";
+import { addActiveDay, currentStreak, dayKey } from "@/lib/streak";
 
 const SESSION_SIZE = 8;
 const key = (w: WordEntry) => `word:${w.id}`;
@@ -27,6 +27,12 @@ export default function WordPractice() {
   const [session, setSession] = useState<Session | null>(null);
   const [done, setDone] = useState<{ correct: number; total: number } | null>(null);
   const [mode, setMode] = useState<DrillMode>("tamil-to-meaning");
+  // Today's date is read after mount so server and client render the same markup.
+  const [today, setToday] = useState<string | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration-safe: read date after mount
+    setToday(dayKey(new Date()));
+  }, []);
 
   const start = () => {
     const ids = pickSession(DEMO_WORDS.map(key), profile.review, Date.now(), SESSION_SIZE);
@@ -78,6 +84,11 @@ export default function WordPractice() {
       <div className="stack">
         <h1>Word practice</h1>
         <p className="muted">Pick a drill type. {SESSION_SIZE} questions, no timer.</p>
+        {today && (
+          <p style={{ margin: 0 }}>
+            <strong>{currentStreak(profile.activeDays, today)}</strong> {currentStreak(profile.activeDays, today) === 1 ? "day" : "days"} in a row
+          </p>
+        )}
         <p className="notice"><span className="badge demo">Demo · unreviewed</span> Words and meanings come from the demo seed.</p>
         <div className="row" role="radiogroup" aria-label="Drill type">
           {DRILL_MODES.map((m) => (

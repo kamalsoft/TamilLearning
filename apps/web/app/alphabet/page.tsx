@@ -20,10 +20,13 @@ export default function AlphabetChart() {
   return (
     <div className="stack">
       <h1>Tamil alphabet</h1>
-      <p className="muted">
-        The conventional 247-letter teaching chart: 12 uyir + 18 mei + 1 aytham + 216 uyirmei.
-        It is a traditional learning framework, not a full account of modern spelling or loanwords.
-      </p>
+      <details>
+        <summary className="chip" style={{ width: "fit-content" }}>About this chart</summary>
+        <p className="muted">
+          The conventional 247-letter teaching chart: 12 uyir + 18 mei + 1 aytham + 216 uyirmei.
+          It is a traditional learning framework, not a full account of modern spelling or loanwords.
+        </p>
+      </details>
 
       <div className="row" role="tablist" aria-label="Letter groups">
         {TABS.map((t) => (

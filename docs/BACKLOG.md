@@ -27,6 +27,21 @@ Not verified:
 - B-08 to B-10: the interactive flows (reading a passage, building a sentence, answering a pair). Only the empty states were checked in a browser; their logic is unit-tested.
 - Real phones and iOS Safari, which were not tested.
 
+## UI review follow-ups (2026-12-09)
+
+Fixed in this pass: active alphabet tab, desktop wordmark contrast, faded "coming later" cards, one primary action on home, vocabulary card layout and badges, alphabet intro collapsed, sticky onboarding button, radio alignment, practice streak, empty progress hint, untracked skills collapsed, welcome glyph size and halo.
+
+Open decision:
+- **UI-D1 Default theme.** Default is "System", which shows Palm Leaf to most visitors. The spec's signature theme is Royal Night. Owner to decide.
+
+Not yet reviewed on screen (to re-check and fix next):
+- **UI-R1 Dark themes** (Royal Night, High Contrast) on every screen.
+- **UI-R2 `/speak`** recording studio layout at 360px and 1440px.
+- **UI-R3 `/settings`** at 360px and 1440px, including the backup section.
+- **UI-R4 `/read`** reader, `/build` sentence builder and `/pairs` empty states.
+- **UI-R5 Desktop onboarding and vocabulary** at 1440px.
+- **UI-R6 Letter practice question screen** (the choice buttons, feedback and "Next").
+
 ## Blocked — not scheduled until the owner unblocks them
 
 | Requirement | Blocker |

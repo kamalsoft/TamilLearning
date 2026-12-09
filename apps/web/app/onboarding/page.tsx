@@ -50,7 +50,7 @@ export default function Onboarding() {
       </fieldset>
 
       <fieldset className="card stack" style={{ border: "1px solid var(--border)" }}>
-        <legend><strong>Learner mode (age band)</strong></legend>
+        <legend><strong>Who is learning?</strong></legend>
         {AGE.map(([v, label, hint]) => (
           <label key={v} className="radio-option">
             <input type="radio" name="age" value={v} checked={profile.ageMode === v} onChange={() => update({ ageMode: v })} />
@@ -87,7 +87,7 @@ export default function Onboarding() {
         </p>
       )}
 
-      <div className="row" style={{ justifyContent: "flex-end" }}>
+      <div className="sticky-cta row" style={{ justifyContent: "flex-end" }}>
         <button type="button" className="btn primary" onClick={finish}>Finish setup</button>
       </div>
     </main>

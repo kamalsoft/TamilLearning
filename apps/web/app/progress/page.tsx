@@ -21,6 +21,7 @@ function Row({ label, t }: { label: string; t: Tally }) {
     <div className="card stack">
       <h2>{label}</h2>
       <p style={{ margin: 0 }}>{t.started} of {t.total} started · {t.strong} strong · {t.due} due now</p>
+      {t.started === 0 && <p style={{ margin: 0 }}>Nothing yet. Answer a practice question and it appears here.</p>}
       <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
         “Strong” means recalled correctly several times in a row. This is not a fluency score.
       </p>
@@ -49,18 +50,12 @@ export default function Progress() {
         <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>A day counts when you answer at least one practice question.</p>
       </div>
 
-      <p className="muted">Only Script and Vocabulary are tracked so far. The other skills will appear as their practice modes are built.</p>
-
-      <section className="stack" aria-label="Skills">
-        <h2 style={{ fontSize: "1.1rem" }}>Skills</h2>
-        <ul className="grid two" style={{ listStyle: "none", padding: 0 }}>
-          {SKILLS.map((k) => (
-            <li key={k.name} className="card" style={{ opacity: k.tracked ? 1 : 0.6 }}>
-              <strong>{k.name}</strong><br />
-              <span className="muted">{k.tracked ? "Tracked" : "Not yet tracked"}</span>
-            </li>
-          ))}
-        </ul>
+      <section className="card stack" aria-label="Skills">
+        <h2>Skills</h2>
+        <p style={{ margin: 0 }}><strong>Tracked:</strong> {SKILLS.filter((k) => k.tracked).map((k) => k.name).join(", ")}</p>
+        <p className="muted" style={{ margin: 0 }}>
+          <strong>Coming later:</strong> {SKILLS.filter((k) => !k.tracked).map((k) => k.name).join(", ")}
+        </p>
       </section>
 
       {now !== null ? (

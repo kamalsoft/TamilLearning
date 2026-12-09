@@ -38,9 +38,11 @@ export default function Home() {
         <p className="muted">Start with the chart of all 247 conventional letters.</p>
         <div className="row">
           <Link className="btn primary" href="/alphabet">Open the alphabet chart</Link>
-          <Link className="btn" href="/practice">Practice letters</Link>
-          <Link className="btn" href="/practice/words">Practice words</Link>
-          <Link className="btn" href="/speak">Speak</Link>
+        </div>
+        <div className="row" aria-label="Other activities">
+          <Link className="chip" href="/practice">Practice letters</Link>
+          <Link className="chip" href="/practice/words">Practice words</Link>
+          <Link className="chip" href="/speak">Speak</Link>
         </div>
       </div>
 
@@ -64,7 +66,7 @@ export default function Home() {
                 <strong>{p.name}</strong><br /><span className="muted">{p.desc}</span>
               </Link>
             ) : (
-              <div key={p.name} className="card" aria-disabled="true" style={{ opacity: 0.6 }}>
+              <div key={p.name} className="card todo" aria-disabled="true">
                 <strong>{p.name}</strong><br /><span className="muted">{p.desc}</span>
               </div>
             ),

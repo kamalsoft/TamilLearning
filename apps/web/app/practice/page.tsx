@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useProfile } from "@/components/ProfileProvider";
 import { ALPHABET, KIND_LABELS, type LetterKind } from "@/lib/tamil/alphabet";
 import { grade, pickSession } from "@/lib/srs/sm2";
 import { buildQuestion, type Question } from "@/lib/practice/quiz";
 import type { Letter } from "@/lib/tamil/alphabet";
 import { speakTamil } from "@/lib/audio/speech";
-import { addActiveDay, dayKey } from "@/lib/streak";
+import { addActiveDay, currentStreak, dayKey } from "@/lib/streak";
 
 const SESSION_SIZE = 10;
 const KINDS: LetterKind[] = ["uyir", "mei", "uyirmei", "aytham"];
@@ -26,6 +26,12 @@ export default function Practice() {
   const [kind, setKind] = useState<LetterKind>("uyir");
   const [session, setSession] = useState<Session | null>(null);
   const [done, setDone] = useState<{ correct: number; total: number } | null>(null);
+  // Today's date is read after mount so server and client render the same markup.
+  const [today, setToday] = useState<string | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration-safe: read date after mount
+    setToday(dayKey(new Date()));
+  }, []);
 
   const start = () => {
     const pool = ALPHABET.filter((l) => l.kind === kind);
@@ -81,6 +87,11 @@ export default function Practice() {
       <div className="stack">
         <h1>Letter practice</h1>
         <p className="muted">Listen to a letter&apos;s sound, then pick the letter. Sessions have {SESSION_SIZE} questions and no timer.</p>
+        {today && (
+          <p style={{ margin: 0 }}>
+            <strong>{currentStreak(profile.activeDays, today)}</strong> {currentStreak(profile.activeDays, today) === 1 ? "day" : "days"} in a row
+          </p>
+        )}
         <div className="row" role="radiogroup" aria-label="Letter group">
           {KINDS.map((k) => (
             <button key={k} type="button" role="radio" aria-checked={kind === k} className="chip" onClick={() => setKind(k)}>

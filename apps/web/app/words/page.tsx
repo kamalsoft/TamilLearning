@@ -30,15 +30,15 @@ export default function Vocabulary() {
           <span className="sr-only">Search words</span>
           <input className="input" type="search" placeholder="Search Tamil or meaning" value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
-        <label>
+        <label style={{ flex: "1 1 100%" }}>
           <span className="sr-only">Search in</span>
-          <select className="select" value={mode} onChange={(e) => setMode(e.target.value as SearchMode)} style={{ width: "auto" }}>
+          <select className="select" value={mode} onChange={(e) => setMode(e.target.value as SearchMode)}>
             {MODES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </label>
       </div>
 
-      <div className="row" role="group" aria-label="Category">
+      <div className="scroll-row" role="group" aria-label="Category">
         {["All", ...CATEGORIES].map((c) => (
           <button key={c} type="button" className="chip" aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>
         ))}
@@ -48,15 +48,13 @@ export default function Vocabulary() {
 
       <ul className="stack" style={{ listStyle: "none", padding: 0 }}>
         {results.map((x) => (
-          <li key={x.id} className="card word-tile">
-            <div style={{ flex: 1 }}>
-              <div className="tamil-word tamil" lang="ta">{x.tamil}</div>
-              <div>{x.meaning}</div>
-              <div className="row muted" style={{ fontSize: "0.85rem", marginTop: 4 }}>
-                <span>{x.category}</span><span>· {x.level}</span><span className="badge demo">Demo</span>
-              </div>
+          <li key={x.id} className="card">
+            <div className="tamil-word tamil" lang="ta">{x.tamil}</div>
+            <div>{x.meaning}</div>
+            <div className="row muted" style={{ fontSize: "0.85rem", marginTop: 4 }}>
+              <span>{x.category}</span><span>· {x.level}</span>
             </div>
-            <div className="row">
+            <div className="actions">
               <button type="button" className="btn" aria-label={`Hear ${x.tamil}`} onClick={() => speakTamil(x.tamil)}>Hear</button>
               <button type="button" className="btn" aria-pressed={saved.has(x.id)} onClick={() => toggleSave(x.id)}>
                 {saved.has(x.id) ? "Saved" : "Save"}
