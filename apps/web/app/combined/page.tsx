@@ -110,7 +110,8 @@ export default function CombinedChart() {
   const pick = (cell: Cell) => {
     if (running) stop();
     setSelected(cell);
-    speakTamil(letterAt(cell).glyph);
+    // Audio follows the Settings switch; the glow and focus animations always apply.
+    if (speak) speakTamil(letterAt(cell).glyph);
   };
 
   const examples = useMemo(() => {
