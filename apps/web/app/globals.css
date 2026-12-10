@@ -755,3 +755,17 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 /* ---- Tabs: a row of section tabs (alphabet) ---- */
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .tabs .chip[aria-selected="true"] { background: var(--accent); color: #080f2e; border-color: var(--accent); }
+
+/* ---- Words: list on the left, the chosen word beside it (pinned at the bottom on phones) ---- */
+.words-layout { display: grid; gap: 16px; align-items: start; min-width: 0; }
+@media (min-width: 900px) { .words-layout { grid-template-columns: minmax(0, 1fr) 320px; } }
+.words-list { display: grid; gap: 10px; min-width: 0; }
+.word-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.word-row { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.word-row[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); }
+.word-row-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.word-row-tamil { font-size: 1.15rem; }
+.word-detail { display: grid; gap: 10px; justify-items: start; align-content: start; }
+.word-detail-tamil { font-size: 1.6rem; }
+@media (min-width: 900px) { .word-detail { position: sticky; top: 96px; } }
+@media (max-width: 899px) { .word-detail { position: sticky; bottom: 0; z-index: 5; box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.25); } }
