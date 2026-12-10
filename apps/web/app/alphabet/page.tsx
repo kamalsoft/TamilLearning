@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ALPHABET, CONSONANTS, CONSONANT_GROUPS, KIND_LABELS, VOWEL_SIGNS, VOWELS, type ConsonantGroup, type Letter } from "@/lib/tamil/alphabet";
 import { splitSyllables } from "@/lib/tamil/syllables";
 import { DEMO_WORDS } from "@/lib/vocab/seed";
@@ -25,14 +25,18 @@ export default function AlphabetChart() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Letter | null>(null);
 
+  // The detail card sits above the chart, so bring it into view when a letter is tapped lower down.
+  const detailRef = useRef<HTMLElement | null>(null);
   const pick = (l: Letter) => {
     setSelected(l);
     speakTamil(l.glyph);
+    requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
   const searchHits = useMemo(() => {
     const q = query.trim();
-    return q ? ALPHABET.filter((l) => l.glyph.includes(q)) : [];
+    const roman = q.toLowerCase();
+    return q ? ALPHABET.filter((l) => l.glyph.includes(q) || l.romanization.toLowerCase().includes(roman)) : [];
   }, [query]);
 
   // Vocabulary words with the selected letter as a syllable (demo seed; unreviewed).
@@ -47,7 +51,7 @@ export default function AlphabetChart() {
       <PageHeader
         eyebrow="Script"
         title="Tamil alphabet"
-        lead="The conventional teaching chart: vowels, consonants, combined letters and aytham. It is a traditional framework, not a full account of modern spelling or loanwords."
+        lead="All 247 letters of the traditional chart. Tap a letter to hear it and see its parts. Search by letter or by sound, for example ka."
       >
         <ul className="count-bar" aria-label="Letter counts">
           <li><strong>12</strong>உயிர் vowels</li>
@@ -64,7 +68,7 @@ export default function AlphabetChart() {
 
       <label>
         <span className="sr-only">Find a letter</span>
-        <input className="input" type="search" placeholder="Find a letter, for example கா" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input className="input" type="search" placeholder="Search a letter or sound, for example கா or ka" value={query} onChange={(e) => setQuery(e.target.value)} />
       </label>
       {query.trim() && (
         <div className="glyph-grid" aria-label="Matching letters">
@@ -73,7 +77,7 @@ export default function AlphabetChart() {
       )}
 
       {selected && (
-        <section className="card hero" aria-live="polite" aria-label="Selected letter">
+        <section ref={detailRef} className="card hero" aria-live="polite" aria-label="Selected letter">
           <p className="glyph-hero" aria-hidden="true">{selected.glyph}</p>
           <h2>{selected.kind === "uyir" ? `${selected.length} vowel` : KIND_LABELS[selected.kind].english}</h2>
           {selected.kind === "uyirmei" && selected.base !== undefined && selected.sign !== undefined && (
@@ -137,6 +141,7 @@ export default function AlphabetChart() {
 
       <Section id="combined" title="Combined · உயிர்மெய்" lead="216 letters: each consonant with each vowel sign. The full chart is on its own page.">
         <Link className="btn primary" href="/combined">Open the full chart</Link>
+        <Link className="btn" href="/practice">Practise these letters</Link>
       </Section>
 
       <Section id="aytham" title="Aytham · ஃ" lead="A special letter. It is counted in the 247 but has no row in the combined table.">

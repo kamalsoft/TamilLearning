@@ -699,7 +699,7 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 .about-notes { margin: 0; padding-left: 1.2rem; display: grid; gap: 10px; line-height: 1.6; }
 /* Full-height frame: the footer sits at the bottom of the window on short pages */
 body { display: flex; flex-direction: column; min-height: 100vh; }
-#main { flex: 1 0 auto; }
+#main { flex: 1 0 auto; width: 100%; min-width: 0; }
 
 /* ---- Combined letters page (/combined) ---- */
 .back-link { color: var(--accent-text); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
