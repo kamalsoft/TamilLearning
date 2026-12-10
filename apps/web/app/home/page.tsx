@@ -55,10 +55,11 @@ export default function Home() {
         <div style={{ marginTop: 8 }}><ThemeSwitcher /></div>
       </section>
 
-      <Stagger className="bento">
-        <MotionSection variants={fadeUp} className="card bento-hero" aria-labelledby="hero-title">
+      <Stagger className="home-cols">
+        <div className="home-col">
+        <MotionSection variants={fadeUp} className="card" aria-labelledby="hero-title">
           <h2 id="hero-title">Pick up where you left off</h2>
-          <div className="row" style={{ alignItems: "center", justifyContent: "space-between" }}>
+          <div className="row" style={{ alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
             <div>
               <p style={{ margin: 0, fontWeight: 700 }}>
                 {now === null ? <Skeleton width={120} /> : <AnimatedNumber value={started} />} of {ALPHABET.length} letters started
@@ -78,7 +79,31 @@ export default function Home() {
           </div>
         </MotionSection>
 
-        <MotionSection variants={fadeUp} className="card bento-wide tile" aria-labelledby="momentum-title">
+          <MotionSection variants={fadeUp} className="card tile" aria-labelledby="path-title">
+            <h2 id="path-title">Your learning path</h2>
+            <Link className="chip" href="/journey" style={{ width: "fit-content" }}>Open journey map →</Link>
+            <ol className="path" aria-label="Learning path">
+              {PATH.map((p) => (
+                <li key={p.label} className="path-step">
+                  {p.href ? (
+                    <Link href={p.href} className="path-link">
+                      <span className="path-icon" aria-hidden="true">{p.icon}</span>
+                      <span>{p.label}</span>
+                    </Link>
+                  ) : (
+                    <span className="path-link todo" aria-disabled="true">
+                      <span className="path-icon" aria-hidden="true">{p.icon}</span>
+                      <span>{p.label}<br /><span className="muted" style={{ fontSize: "0.75rem" }}>Coming later</span></span>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </MotionSection>
+        </div>
+        <div className="home-col">
+
+        <MotionSection variants={fadeUp} className="card tile" aria-labelledby="momentum-title">
           <h2 id="momentum-title">Momentum</h2>
           <div className="row" style={{ alignItems: "flex-start", justifyContent: "space-between" }}>
             <div>
@@ -101,6 +126,7 @@ export default function Home() {
           </div>
         </MotionSection>
 
+        <div className="quick-row">
         <MotionLink variants={fadeUp} href="/practice" className="card quick" aria-label="Quick review, about 2 minutes">
           <span aria-hidden="true" style={{ fontSize: "1.8rem" }}>🎯</span>
           <strong>Quick review</strong>
@@ -116,6 +142,7 @@ export default function Home() {
           <strong>Speak</strong>
           <span className="muted">record and compare</span>
         </MotionLink>
+        </div>
 
         <MotionSection variants={fadeUp} className="card tile" aria-labelledby="word-title">
           <h2 id="word-title">Today&apos;s word <span className="badge demo">Demo</span></h2>
@@ -124,28 +151,8 @@ export default function Home() {
           <p style={{ margin: 0 }}>{word.meaning}</p>
           <button type="button" className="btn" aria-label={`Hear ${word.tamil}`} onClick={() => speakTamil(word.tamil)}>Hear</button>
         </MotionSection>
+        </div>
 
-        <MotionSection variants={fadeUp} className="card bento-wide tile" aria-labelledby="path-title">
-          <h2 id="path-title">Your learning path</h2>
-          <Link className="chip" href="/journey" style={{ width: "fit-content" }}>Open journey map →</Link>
-          <ol className="path" aria-label="Learning path">
-            {PATH.map((p) => (
-              <li key={p.label} className="path-step">
-                {p.href ? (
-                  <Link href={p.href} className="path-link">
-                    <span className="path-icon" aria-hidden="true">{p.icon}</span>
-                    <span>{p.label}</span>
-                  </Link>
-                ) : (
-                  <span className="path-link todo" aria-disabled="true">
-                    <span className="path-icon" aria-hidden="true">{p.icon}</span>
-                    <span>{p.label}<br /><span className="muted" style={{ fontSize: "0.75rem" }}>Coming later</span></span>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </MotionSection>
       </Stagger>
     </div>
   );
