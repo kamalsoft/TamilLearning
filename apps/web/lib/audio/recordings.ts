@@ -37,3 +37,7 @@ export const deleteRecording = (text: string) => run("readwrite", (s) => s.delet
 export const clearRecordings = () => run("readwrite", (s) => s.clear()).then(() => undefined);
 
 export const countRecordings = () => run("readonly", (s) => s.count());
+
+// The Tamil texts that have a saved recording, so the page can mark them as done.
+export const listRecordedKeys = () =>
+  run<IDBValidKey[]>("readonly", (s) => s.getAllKeys()).then((keys) => new Set(keys.map(String)));
