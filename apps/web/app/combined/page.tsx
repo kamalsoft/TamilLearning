@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ALPHABET, CONSONANTS, CONSONANT_GROUPS, KIND_LABELS, VOWELS, type ConsonantGroup } from "@/lib/tamil/alphabet";
+import { ALPHABET, CONSONANTS, CONSONANT_GROUPS, KIND_LABELS, VOWELS } from "@/lib/tamil/alphabet";
 import { splitSyllables } from "@/lib/tamil/syllables";
 import { DEMO_WORDS } from "@/lib/vocab/seed";
 import { speakTamil } from "@/lib/audio/speech";
@@ -10,7 +10,6 @@ import { useProfile } from "@/components/ProfileProvider";
 
 const BY_ID = new Map(ALPHABET.map((l) => [l.id, l]));
 const uyirmei = (consonantRoman: string, vowelRoman: string) => BY_ID.get(`uyirmei:${consonantRoman}:${vowelRoman}`)!;
-const GROUP_HINT: Record<ConsonantGroup, string> = { வல்லினம்: "hard", மெல்லினம்: "soft", இடையினம்: "in-between" };
 
 type Pattern = "vertical" | "horizontal" | "diagonal";
 type Cell = { r: number; c: number }; // r: vowel row, c: index into the consonants shown
@@ -51,7 +50,6 @@ function useWide() {
 
 export default function CombinedChart() {
   const wide = useWide();
-  const [group, setGroup] = useState<ConsonantGroup>("வல்லினம்");
   const { profile } = useProfile();
   const pattern: Pattern = profile.chartPattern;
   const speed = profile.chartSpeed;
@@ -60,7 +58,7 @@ export default function CombinedChart() {
   const [running, setRunning] = useState(false);
   const [stepIdx, setStepIdx] = useState(-1);
 
-  const shown = useMemo(() => CONSONANTS.map((c, idx) => ({ c, idx })).filter(({ c }) => wide || c.group === group), [wide, group]);
+  const shown = useMemo(() => CONSONANTS.map((c, idx) => ({ c, idx })), []);
   const steps = useMemo(() => buildSteps(pattern, VOWELS.length, shown.length), [pattern, shown.length]);
 
   const letterAt = (cell: Cell) => uyirmei(shown[cell.c].c.roman, VOWELS[cell.r].roman);
@@ -121,9 +119,6 @@ export default function CombinedChart() {
     return () => clearTimeout(t);
   }, [profile.chartMode]);
 
-  const groupIdx = CONSONANT_GROUPS.indexOf(group);
-  const stepGroup = (d: number) => setGroup(CONSONANT_GROUPS[(groupIdx + d + CONSONANT_GROUPS.length) % CONSONANT_GROUPS.length]);
-
   const cellClass = (r: number, c: number) => {
     const key = `${r}:${c}`;
     const inLine = focus !== null && (focus.r === r || focus.c === c);
@@ -138,28 +133,16 @@ export default function CombinedChart() {
       <PageHeader
         eyebrow="Script"
         title="Combined chart · உயிர்மெய்"
-        lead={wide ? "Each consonant with each vowel sign: 18 × 12 = 216 letters. Tap a letter, or play a sweep." : "Each consonant with each vowel sign. Choose a group, then tap a letter or play a sweep."}
+        lead={wide ? "Each consonant with each vowel sign: 18 × 12 = 216 letters. Tap a letter to see its row and column." : "Each consonant with each vowel sign: 18 × 12 = 216 letters. Swipe sideways to see every column, then tap a letter."}
       />
 
-      {!wide && (
-        <div className="chart-groups" role="group" aria-label="Consonant group">
-          <button type="button" className="chip" aria-label="Previous group" onClick={() => stepGroup(-1)}>‹</button>
-          {CONSONANT_GROUPS.map((g) => (
-            <button key={g} type="button" className="chip" aria-pressed={group === g} onClick={() => setGroup(g)}>
-              <span className="tamil">{g}</span> · {GROUP_HINT[g]}
-            </button>
-          ))}
-          <button type="button" className="chip" aria-label="Next group" onClick={() => stepGroup(1)}>›</button>
-        </div>
-      )}
-
       <div className="chart-wrap">
-        <table className="chart-table chart-fit">
+        <table className={`chart-table ${wide ? "chart-fit" : "chart-scroll"}`}>
           <caption className="sr-only">Combined letters: vowel signs down, consonants across</caption>
           <thead>
             <tr>
               <th className="row-head" scope="col">Vowel</th>
-              {(wide ? CONSONANT_GROUPS : [group]).map((g) => {
+              {CONSONANT_GROUPS.map((g) => {
                 const n = shown.filter(({ c }) => c.group === g).length;
                 return n > 0 ? <th key={g} scope="colgroup" colSpan={n}>{g}</th> : null;
               })}

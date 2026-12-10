@@ -745,3 +745,9 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
   .chart-fit td .cell-btn.is-lit, .chart-fit td .cell-btn.is-focus { transform: none; }
   .chart-fit td .cell-btn.is-dim { filter: none; }
 }
+
+/* ---- Phone: the full chart scrolls sideways, all 18 columns ---- */
+.chart-scroll { width: max-content; min-width: 100%; table-layout: auto; }
+.chart-scroll td { padding: 0; }
+.chart-scroll td .cell-btn { min-width: 44px; height: 44px; font-size: 1.35rem; }
+.chart-scroll th.row-head { width: 44px; min-width: 44px; }
