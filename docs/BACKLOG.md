@@ -65,3 +65,10 @@ Not scheduled. Needs an owner decision before work starts.
   - Options: (a) a voice-model service, which means sending the learner's recordings to a third party: needs explicit consent, a privacy note and a decision on the "nothing is uploaded" rule; (b) joining recorded letter clips in-browser, which works only for letters already recorded and sounds less natural.
   - Blocked by: the owner's choice of option, the consent wording, and the service provider.
   - Until then: manual recording of every letter, word and typed sentence (the Speaking studio).
+
+### SP-1 test result (2026-12-10)
+
+Tested VoiceBox 0.5.0 locally on a Mac with the Qwen 1.7B engine and a voice cloned from the owner's own recording.
+- Tamil is not in VoiceBox's language list. The test used the Hindi code (`hi`).
+- Result: the Tamil letters, words, a sentence and a paragraph came out wrong, and the audio was garbled. Several clips were exactly 6.0 s long, which suggests filler audio.
+- Decision: VoiceBox does not meet the Tamil requirement. Option B (cloud or local cloning engine) needs a Tamil-capable engine tested before it is considered again.
