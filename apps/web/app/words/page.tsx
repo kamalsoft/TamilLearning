@@ -11,7 +11,7 @@ import { PageHeader } from "@/components/PageTemplate";
 
 const MODES: [SearchMode, string][] = [["any", "Any"], ["tamil", "Tamil"], ["meaning", "Meaning"]];
 
-// Results on the left as a short list; the chosen word's details on the right (pinned at the bottom on phones).
+// Top: search, search-in, topic chips. Middle: the chosen word (beside the grid on wide screens, above it on phones). Below: word cards.
 export default function Vocabulary() {
   const { profile, update } = useProfile();
   const [query, setQuery] = useState("");
@@ -27,54 +27,28 @@ export default function Vocabulary() {
     update({ savedWords: saved.has(id) ? profile.savedWords.filter((x) => x !== id) : [...profile.savedWords, id] });
 
   return (
-    <div className="stack">
+    <div className="stack words-page">
       <PageHeader eyebrow="Explore" title="Vocabulary Atlas" lead="Search Tamil words by script or meaning. Filter by topic. Tap a word to see its meaning." />
       <p className="notice"><span className="badge demo">Demo · unreviewed</span> These entries are sample data for the prototype. Meanings are not verified.</p>
 
-      <div className="row">
-        <label style={{ flex: "1 1 240px" }}>
+      <section className="card words-toolbar" aria-label="Search and filter">
+        <label>
           <span className="sr-only">Search words</span>
           <input className="input" type="search" placeholder="Search Tamil or meaning" value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
-        <label className="select-wide">
-          <span className="sr-only">Search in</span>
-          <select className="select" value={mode} onChange={(e) => setMode(e.target.value as SearchMode)}>
-            {MODES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-          </select>
-        </label>
-      </div>
-
-      <div className="scroll-row" role="group" aria-label="Category">
-        {["All", ...CATEGORIES].map((c) => (
-          <button key={c} type="button" className="chip" aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>
-        ))}
-      </div>
+        <div className="words-modes" role="group" aria-label="Search in">
+          {MODES.map(([v, l]) => (
+            <button key={v} type="button" className="chip" aria-pressed={mode === v} onClick={() => setMode(v)}>{l}</button>
+          ))}
+        </div>
+        <div className="scroll-row" role="group" aria-label="Category">
+          {["All", ...CATEGORIES].map((c) => (
+            <button key={c} type="button" className="chip" aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>
+          ))}
+        </div>
+      </section>
 
       <div className="words-layout">
-        <div className="words-list">
-          <p className="muted" style={{ margin: 0 }}>{results.length} result{results.length === 1 ? "" : "s"}</p>
-          {results.length === 0 && <p className="muted">No words match. Try another search or category.</p>}
-          <ul className="word-rows">
-            {results.map((x) => (
-              <li key={x.id}>
-                <button
-                  type="button"
-                  className="word-row"
-                  aria-pressed={current?.id === x.id}
-                  onClick={() => setPicked(x.id)}
-                >
-                  {wordArt(x.id) && <Image src={wordArt(x.id)!} alt="" width={40} height={40} className="art" />}
-                  <span className="word-row-text">
-                    <span className="tamil word-row-tamil" lang="ta">{x.tamil}</span>
-                    <span className="muted">{x.meaning}</span>
-                  </span>
-                  {saved.has(x.id) && <span className="badge" aria-label="Saved">Saved</span>}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         {current && (
           <aside className="card word-detail" aria-live="polite" aria-label="Selected word">
             {wordArt(current.id) && <Image src={wordArt(current.id)!} alt="" width={64} height={64} className="art" />}
@@ -91,6 +65,23 @@ export default function Vocabulary() {
             </div>
           </aside>
         )}
+
+        <div className="word-grid-wrap">
+          <p className="muted" style={{ margin: "0 0 8px" }}>{results.length} result{results.length === 1 ? "" : "s"}</p>
+          {results.length === 0 && <p className="muted">No words match. Try another search or category.</p>}
+          <ul className="word-grid">
+            {results.map((x) => (
+              <li key={x.id}>
+                <button type="button" className="word-card" aria-pressed={current?.id === x.id} onClick={() => setPicked(x.id)}>
+                  {wordArt(x.id) && <Image src={wordArt(x.id)!} alt="" width={40} height={40} className="art" />}
+                  <span className="tamil word-card-tamil" lang="ta">{x.tamil}</span>
+                  <span className="muted word-card-meaning">{x.meaning}</span>
+                  {saved.has(x.id) && <span className="badge" aria-label="Saved">Saved</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );
