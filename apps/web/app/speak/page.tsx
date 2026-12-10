@@ -68,71 +68,77 @@ export default function Speak() {
         <ProgressBar value={done / TOTAL} label="Recorded items" />
       </section>
 
-      <section className="card hero" aria-live="polite" aria-label="Current prompt">
-        <p className="tamil speak-prompt" lang="ta">{item.text}</p>
-        <p style={{ margin: 0 }}>{item.label}</p>
-        <p className="speak-status">
-          {isDone(item.text) ? <span className="badge">Recorded</span> : <span className="muted">Not recorded yet</span>}
-        </p>
-        <div className="row" style={{ justifyContent: "center" }}>
-          <button type="button" className="btn" onClick={() => speakTamil(item.text)}>Listen</button>
+      <div className="speak-layout">
+        <div className="speak-studio">
+          <section className="card speak-prompt-card" aria-live="polite" aria-label="Current prompt">
+            <p className="tamil speak-prompt" lang="ta">{item.text}</p>
+            <div className="speak-prompt-meta">
+              <p style={{ margin: 0 }}>{item.label}</p>
+              <p className="speak-status">
+                {isDone(item.text) ? <span className="badge">Recorded</span> : <span className="muted">Not recorded yet</span>}
+              </p>
+              <button type="button" className="btn" onClick={() => speakTamil(item.text)}>Listen</button>
+            </div>
+          </section>
+
+          <section className="card stack" aria-labelledby="recorder-title">
+            <h2 id="recorder-title">Your recording</h2>
+            <RecordPad key={item.text} text={item.text} onSaved={markSaved} />
+          </section>
         </div>
-      </section>
 
-      <section className="card stack" aria-labelledby="recorder-title">
-        <h2 id="recorder-title">Your recording</h2>
-        <RecordPad key={item.text} text={item.text} onSaved={markSaved} />
-      </section>
-
-      <div className="tabs" role="tablist" aria-label="Speaking lists">
-        {TABS.map((t) => (
-          <button key={t.id} type="button" role="tab" id={`speak-tab-${t.id}`} aria-selected={tab === t.id} aria-controls={`speak-panel-${t.id}`} className="chip" onClick={() => setTab(t.id)}>
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      {tab === "letters" && (
-        <section role="tabpanel" id="speak-panel-letters" aria-labelledby="speak-tab-letters" className="stack">
-          <p className="muted" style={{ margin: 0 }}>Tap a letter to record it. A dot marks letters already recorded.</p>
-          <div className="speak-letters" role="group" aria-label="Letters to record">
-            {LETTER_ITEMS.map((i) => (
-              <button key={i.text} type="button" className="glyph-cell speak-cell" aria-pressed={item.text === i.text} aria-label={`${i.text}${isDone(i.text) ? ", recorded" : ""}`} onClick={() => setItem(i)}>
-                <span className="g" aria-hidden="true">{i.text}</span>
-                {isDone(i.text) && <span className="done-dot" aria-hidden="true" />}
+        <div className="speak-picker">
+          <div className="tabs" role="tablist" aria-label="Speaking lists">
+            {TABS.map((t) => (
+              <button key={t.id} type="button" role="tab" id={`speak-tab-${t.id}`} aria-selected={tab === t.id} aria-controls={`speak-panel-${t.id}`} className="chip" onClick={() => setTab(t.id)}>
+                {t.label}
               </button>
             ))}
           </div>
-        </section>
-      )}
 
-      {tab === "words" && (
-        <section role="tabpanel" id="speak-panel-words" aria-labelledby="speak-tab-words" className="stack">
-          <p className="muted" style={{ margin: 0 }}>Demo words. Meanings are not verified.</p>
-          <ul className="speak-list">
-            {WORD_ITEMS.map((i) => (
-              <li key={i.text}>
-                <button type="button" className="speak-row" aria-pressed={item.text === i.text} onClick={() => setItem(i)}>
-                  <span className="tamil" lang="ta">{i.text}</span>
-                  <span className="muted">{i.label}</span>
-                  {isDone(i.text) && <span className="badge">Recorded</span>}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+          {tab === "letters" && (
+            <section role="tabpanel" id="speak-panel-letters" aria-labelledby="speak-tab-letters" className="stack">
+              <p className="muted" style={{ margin: 0 }}>Tap a letter to record it. A dot marks letters already recorded.</p>
+              <div className="speak-letters" role="group" aria-label="Letters to record">
+                {LETTER_ITEMS.map((i) => (
+                  <button key={i.text} type="button" className="glyph-cell speak-cell" aria-pressed={item.text === i.text} aria-label={`${i.text}${isDone(i.text) ? ", recorded" : ""}`} onClick={() => setItem(i)}>
+                    <span className="g" aria-hidden="true">{i.text}</span>
+                    {isDone(i.text) && <span className="done-dot" aria-hidden="true" />}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
 
-      {tab === "text" && (
-        <section role="tabpanel" id="speak-panel-text" aria-labelledby="speak-tab-text" className="card stack">
-          <label htmlFor="own-text"><strong>Type a sentence or paragraph</strong></label>
-          <textarea id="own-text" className="input" rows={4} lang="ta" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type Tamil text here" />
-          <div className="row">
-            <button type="button" className="btn primary" onClick={useText} disabled={!draft.trim()}>Use this text</button>
-          </div>
-          <p className="muted" style={{ margin: 0 }}>Record a sentence or paragraph here. It plays back from your recording in the same way as a word.</p>
-        </section>
-      )}
+          {tab === "words" && (
+            <section role="tabpanel" id="speak-panel-words" aria-labelledby="speak-tab-words" className="stack">
+              <p className="muted" style={{ margin: 0 }}>Demo words. Meanings are not verified.</p>
+              <ul className="speak-list">
+                {WORD_ITEMS.map((i) => (
+                  <li key={i.text}>
+                    <button type="button" className="speak-row" aria-pressed={item.text === i.text} onClick={() => setItem(i)}>
+                      <span className="tamil" lang="ta">{i.text}</span>
+                      <span className="muted">{i.label}</span>
+                      {isDone(i.text) && <span className="badge">Recorded</span>}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {tab === "text" && (
+            <section role="tabpanel" id="speak-panel-text" aria-labelledby="speak-tab-text" className="card stack">
+              <label htmlFor="own-text"><strong>Type a sentence or paragraph</strong></label>
+              <textarea id="own-text" className="input" rows={4} lang="ta" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type Tamil text here" />
+              <div className="row">
+                <button type="button" className="btn primary" onClick={useText} disabled={!draft.trim()}>Use this text</button>
+              </div>
+              <p className="muted" style={{ margin: 0 }}>Record a sentence or paragraph here. It plays back from your recording in the same way as a word.</p>
+            </section>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
