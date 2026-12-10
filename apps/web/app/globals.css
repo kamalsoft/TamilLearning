@@ -751,3 +751,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .chart-scroll td { padding: 0; }
 .chart-scroll td .cell-btn { min-width: 44px; height: 44px; font-size: 1.35rem; }
 .chart-scroll th.row-head { width: 44px; min-width: 44px; }
+
+/* ---- Tabs: a row of section tabs (alphabet) ---- */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs .chip[aria-selected="true"] { background: var(--accent); color: #080f2e; border-color: var(--accent); }
