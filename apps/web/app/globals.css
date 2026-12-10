@@ -132,6 +132,32 @@
   color-scheme: light;
 }
 
+/* Sky Blue: the default for learners. Sky-blue surfaces, gray text, sunny yellow for highlights. Kid-friendly rounded fonts. */
+:root[data-theme="sky"] {
+  --bg: #eaf6ff;
+  --surface: #ffffff;
+  --surface-2: #d3ecfb;
+  --card: #ffffff;
+  --accent: #0277bd;
+  --accent-soft: #fff1a8;
+  --glyph: #01579b;
+  --on-accent: #ffffff;
+  --text: #3d4854;
+  --muted: #5d6876;
+  --border: #b3d7ec;
+  --success: #2e7d32;
+  --warn: #e65100;
+  --focus: #0277bd;
+  --shadow: 0 4px 16px rgba(2, 119, 189, 0.12);
+  --glow: 0 0 26px rgba(2, 136, 209, 0.3);
+  --accent-text: #01579b;
+  --success-text: #2e7d32;
+  --warn-text: #b23b00;
+  --font-display: var(--font-fredoka);
+  --font-body: var(--font-nunito);
+  color-scheme: light;
+}
+
 :root[data-theme="scholar"] {
   --bg: #f8fafc;
   --surface: #ffffff;
@@ -862,3 +888,38 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .speak-letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; }
 .speak-letters .speak-cell { min-height: 52px; padding: 4px; }
 .speak-letters .speak-cell .g { font-size: 1.35rem; }
+
+/* ---- Page layouts (Settings → Layout). html[data-layout] reshapes every page from shared classes. ---- */
+/* Focus: one column, larger type and cards, side panels stack under the content. */
+html[data-layout="focus"] .main { max-width: 760px; padding: 32px 20px 64px; }
+html[data-layout="focus"] .stack { gap: 24px; }
+html[data-layout="focus"] .card { padding: 24px; }
+html[data-layout="focus"] .lead { font-size: 1.1rem; }
+html[data-layout="focus"] .glyph-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
+html[data-layout="focus"] .word-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+html[data-layout="focus"] .alpha-layout,
+html[data-layout="focus"] .speak-layout,
+html[data-layout="focus"] .words-layout { grid-template-columns: minmax(0, 1fr); }
+html[data-layout="focus"] .alpha-detail,
+html[data-layout="focus"] .speak-studio,
+html[data-layout="focus"] .word-detail { position: static; grid-column: auto; grid-row: auto; }
+html[data-layout="focus"] .word-grid-wrap { grid-column: auto; grid-row: auto; }
+/* Compact: wider canvas, tighter gaps, smaller tiles so more fits on one screen. */
+html[data-layout="compact"] .main { max-width: 1280px; padding: 16px 12px 32px; }
+html[data-layout="compact"] .stack { gap: 10px; }
+html[data-layout="compact"] .card { padding: 12px; }
+html[data-layout="compact"] .page-head { gap: 2px; margin-bottom: 0; }
+html[data-layout="compact"] .glyph-grid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 6px; }
+html[data-layout="compact"] .glyph-cell { min-height: 56px; }
+html[data-layout="compact"] .word-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+html[data-layout="compact"] .word-card { min-height: 128px; padding: 10px 8px; }
+html[data-layout="compact"] .word-card-art { width: 64px; height: 64px; }
+html[data-layout="compact"] .word-card-tamil { font-size: 1.15rem; }
+
+/* ---- Settings hub: one large tile per section, showing the current choice ---- */
+.settings-hub { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.settings-tile { display: grid; gap: 6px; align-content: start; justify-items: start; text-align: left; min-height: 104px; padding: 16px; border-radius: var(--radius); border: var(--border-w) solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.settings-tile:hover { border-color: var(--accent); }
+.settings-tile strong { font-size: 1.1rem; }
+.settings-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.settings-head h1 { margin: 0; font-size: 1.4rem; }

@@ -30,7 +30,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${tamil.variable} ${fredoka.variable} ${nunito.variable} ${jakarta.variable} ${inter.variable} ${jetbrains.variable}`} data-theme="royal-night" data-mode="adults">
+    <html lang="en" className={`${tamil.variable} ${fredoka.variable} ${nunito.variable} ${jakarta.variable} ${inter.variable} ${jetbrains.variable}`} data-theme="sky" data-mode="adults" data-layout="classic">
       <body>
         <MotionRoot>
           <ProfileProvider>

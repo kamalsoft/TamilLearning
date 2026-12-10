@@ -5,9 +5,14 @@ describe("profile", () => {
   it("falls back to defaults for bad values", () => {
     const p = parseProfile({ ageMode: "robot", theme: 5, largeText: "yes", savedWords: [1, "maram"] });
     expect(p.ageMode).toBe(DEFAULT_PROFILE.ageMode);
-    expect(p.theme).toBe("royal-night");
+    expect(p.theme).toBe(DEFAULT_PROFILE.theme);
     expect(p.fontSize).toBe("normal");
     expect(p.savedWords).toEqual(["maram"]);
+  });
+  it("keeps a known layout and falls back to classic for unknown ones", () => {
+    expect(parseProfile({ layout: "focus" }).layout).toBe("focus");
+    expect(parseProfile({ layout: "grid-of-doom" }).layout).toBe("classic");
+    expect(parseProfile({}).layout).toBe("classic");
   });
   it("survives corrupt JSON", () => {
     expect(parseProfileJson("{not json")).toEqual(DEFAULT_PROFILE);
@@ -15,7 +20,7 @@ describe("profile", () => {
   });
   it("accepts the persona themes and rejects unknown ones", () => {
     expect(parseProfile({ theme: "scholar" }).theme).toBe("scholar");
-    expect(parseProfile({ theme: "neon" }).theme).toBe("royal-night");
+    expect(parseProfile({ theme: "neon" }).theme).toBe(DEFAULT_PROFILE.theme);
   });
   it("resolves system theme from preference", () => {
     expect(resolveTheme("system", true)).toBe("royal-night");

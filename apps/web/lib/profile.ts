@@ -5,10 +5,13 @@ export type AgeMode = "little" | "kids" | "teens" | "adults" | "family";
 export type Proficiency = "new" | "beginner" | "intermediate" | "advanced" | "expert";
 export const FONT_SIZES = ["normal", "large", "xlarge"] as const;
 export type FontSize = (typeof FONT_SIZES)[number];
-export type ThemeChoice = "system" | "royal-night" | "palm-leaf" | "temple-sunrise" | "high-contrast" | "explorer" | "scholar" | "architect";
+export type ThemeChoice = "sky" | "system" | "royal-night" | "palm-leaf" | "temple-sunrise" | "high-contrast" | "explorer" | "scholar" | "architect";
 // Persona themes (docs/ui_overhaul_spec.md). Classic palettes stay available.
 export const PERSONA_THEMES = ["explorer", "scholar", "architect"] as const;
 export type Goal = "read" | "speak" | "write" | "heritage" | "travel" | "school" | "literature" | "explore";
+// Page layouts, chosen in Settings. CSS in globals.css reads html[data-layout] and reshapes every page.
+export const LAYOUTS = ["classic", "focus", "compact"] as const;
+export type Layout = (typeof LAYOUTS)[number];
 
 export type UiLanguage = "en";
 // Only English has translations so far; other entries are added here when they exist.
@@ -20,6 +23,7 @@ export interface Profile {
   proficiency: Proficiency;
   goal: Goal;
   theme: ThemeChoice;
+  layout: Layout;
   fontSize: FontSize;
   onboarded: boolean;
   savedWords: string[];
@@ -38,7 +42,8 @@ export const DEFAULT_PROFILE: Profile = {
   ageMode: "adults",
   proficiency: "new",
   goal: "explore",
-  theme: "royal-night", // signature theme; "system" stays available in Settings
+  theme: "sky", // default for learners: sky blue with gray text; other themes stay in Settings
+  layout: "classic",
   fontSize: "normal",
   onboarded: false,
   savedWords: [],
@@ -86,7 +91,8 @@ export function parseProfile(raw: unknown): Profile {
     ageMode: pick(o.ageMode, ["little", "kids", "teens", "adults", "family"] as const, DEFAULT_PROFILE.ageMode),
     proficiency: pick(o.proficiency, ["new", "beginner", "intermediate", "advanced", "expert"] as const, DEFAULT_PROFILE.proficiency),
     goal: pick(o.goal, ["read", "speak", "write", "heritage", "travel", "school", "literature", "explore"] as const, DEFAULT_PROFILE.goal),
-    theme: pick(o.theme, ["system", "royal-night", "palm-leaf", "temple-sunrise", "high-contrast", "explorer", "scholar", "architect"] as const, DEFAULT_PROFILE.theme),
+    theme: pick(o.theme, ["sky", "system", "royal-night", "palm-leaf", "temple-sunrise", "high-contrast", "explorer", "scholar", "architect"] as const, DEFAULT_PROFILE.theme),
+    layout: pick(o.layout, LAYOUTS, DEFAULT_PROFILE.layout),
     // Older saves had a boolean "largeText"; true maps to the "large" step.
     fontSize: pick(o.fontSize, FONT_SIZES, o.largeText === true ? "large" : DEFAULT_PROFILE.fontSize),
     onboarded: o.onboarded === true,
