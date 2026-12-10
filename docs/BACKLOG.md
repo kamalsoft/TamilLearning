@@ -56,3 +56,12 @@ Reviewed on screen in the second pass and fixed (2026-12-09):
 | FR-4.1 Minimal-pair word lists | Reviewer must supply and confirm pairs |
 | FR-5.2 Sentence patterns | Reviewer must supply and confirm patterns |
 | FR-9.2 Offline recorded audio | Needs native audio recordings |
+
+## Speaking backlog (2026-12-09)
+
+Not scheduled. Needs an owner decision before work starts.
+
+- **SP-1 Voice cloning.** Play any letter, word, sentence or paragraph in the learner's own recorded voice, including items they have not recorded.
+  - Options: (a) a voice-model service, which means sending the learner's recordings to a third party: needs explicit consent, a privacy note and a decision on the "nothing is uploaded" rule; (b) joining recorded letter clips in-browser, which works only for letters already recorded and sounds less natural.
+  - Blocked by: the owner's choice of option, the consent wording, and the service provider.
+  - Until then: manual recording of every letter, word and typed sentence (the Speaking studio).
