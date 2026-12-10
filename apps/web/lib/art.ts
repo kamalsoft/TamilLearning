@@ -18,22 +18,14 @@ export const ART = {
   empty: { reading: asset("/art/empty-reading.webp"), builder: asset("/art/empty-builder.webp"), pairs: asset("/art/empty-pairs.webp") },
 } as const;
 
-// Demo vocabulary id → illustration. Words without a picture are omitted.
-const WORD_ART: Record<string, string> = {
-  tamarai: asset("/art/word-lotus.webp"),
-  maram: asset("/art/word-tree.webp"),
-  veedu: asset("/art/word-house.webp"),
-  palli: asset("/art/word-school.webp"),
-  nanban: asset("/art/word-friends.webp"),
-  thanneer: asset("/art/word-water-pot.webp"),
-  amma: asset("/art/word-mother.webp"),
-  appa: asset("/art/word-father.webp"),
-  puthakam: asset("/art/word-book.webp"),
-  pazham: asset("/art/word-fruit.webp"),
-};
-
-// Flat SVG pictures for the other words (public/art/words/<id>.svg).
+// Demo vocabulary id → flat SVG picture (public/art/words/<id>.svg). Every demo word has one.
+const WORD_ART: Record<string, string> = {};
 const SVG_WORDS = [
+  "tamarai", "maram", "veedu", "palli", "nanban", "thanneer", "amma", "appa", "puthakam", "pazham",
+  "annan", "akka", "thambi", "thangai", "paatti", "thaatha", "magan", "magal",
+  "paal", "saadam", "arisi", "rotti", "maambazham", "vaazhaipazham",
+  "aasiriyar", "maanavar", "paadam", "paenaa", "kaagitham", "vagupu",
+  "aaru", "kaadu", "malai", "kadal", "vaanam", "sooriyan", "nilavu",
   "naan", "nee", "avan", "aval", "naangal", "avargal",
   "ondru", "irandu", "moonru", "naangu", "aindhu", "ezhu", "ettu", "onbadhu", "pathu",
   "naai", "poonai", "maadu", "meen", "paravai",
