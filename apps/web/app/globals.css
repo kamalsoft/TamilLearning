@@ -761,13 +761,23 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .words-modes { display: flex; gap: 8px; flex-wrap: wrap; }
 .words-layout { display: grid; gap: 16px; align-items: start; min-width: 0; }
 .word-grid-wrap { min-width: 0; }
-.word-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.word-card { width: 100%; height: 100%; min-height: 110px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.words-progress { display: grid; gap: 8px; }
+.words-progress p { margin: 0; }
+.word-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px; }
+.word-card { position: relative; width: 100%; height: 100%; min-height: 176px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px 10px; border-radius: 20px; border: 2px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; text-align: center; cursor: pointer; }
+.word-card:active { transform: scale(0.97); }
 .word-card[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); box-shadow: var(--glow); }
-.word-card-tamil { font-size: 1.25rem; }
-.word-card-meaning { font-size: 0.9rem; }
-.word-detail { display: grid; gap: 10px; justify-items: start; align-content: start; }
-.word-detail-tamil { font-size: 1.6rem; }
+.word-card-art { display: grid; place-items: center; width: 96px; height: 96px; }
+.word-card-letter { font-size: 3.5rem; line-height: 1; color: var(--glyph); }
+.word-card-tamil { font-size: 1.4rem; font-weight: 700; }
+.word-card-meaning { font-size: 0.95rem; }
+.word-card-star { position: absolute; top: 8px; right: 8px; }
+.word-detail { display: grid; gap: 12px; justify-items: center; align-content: start; text-align: center; }
+.word-detail-art { width: 120px; height: 120px; }
+.word-detail-tamil { font-size: 2.2rem; font-weight: 700; }
+.word-detail-meaning { font-size: 1.25rem; }
+.word-detail-actions { display: grid; gap: 8px; width: 100%; }
+.word-detail-actions .btn { min-height: 56px; font-size: 1.1rem; }
 @media (min-width: 900px) {
   .words-layout { grid-template-columns: minmax(0, 1fr) 300px; }
   .word-grid-wrap { grid-column: 1; grid-row: 1; }

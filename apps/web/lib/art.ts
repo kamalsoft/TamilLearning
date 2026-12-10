@@ -32,4 +32,16 @@ const WORD_ART: Record<string, string> = {
   pazham: asset("/art/word-fruit.webp"),
 };
 
+// Flat SVG pictures for the other words (public/art/words/<id>.svg).
+const SVG_WORDS = [
+  "naan", "nee", "avan", "aval", "naangal", "avargal",
+  "ondru", "irandu", "moonru", "naangu", "aindhu", "ezhu", "ettu", "onbadhu", "pathu",
+  "naai", "poonai", "maadu", "meen", "paravai",
+  "uppu", "thayir", "mutta", "sakkarai",
+  "kai", "thalai", "kann", "naal", "nerram",
+  "periya", "chinna", "nalla", "ketta", "puthiya", "pazhaiya", "vellai", "karuppu", "sivappu",
+  "vanakkam", "nandri", "sari", "eppadi",
+];
+for (const id of SVG_WORDS) WORD_ART[id] = asset(`/art/words/${id}.svg`);
+
 export const wordArt = (id: string): string | undefined => WORD_ART[id];
