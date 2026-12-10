@@ -132,6 +132,32 @@
   color-scheme: light;
 }
 
+/* Sky Blue: the default for learners. Sky-blue surfaces, gray text, sunny yellow for highlights. Kid-friendly rounded fonts. */
+:root[data-theme="sky"] {
+  --bg: #eaf6ff;
+  --surface: #ffffff;
+  --surface-2: #d3ecfb;
+  --card: #ffffff;
+  --accent: #0277bd;
+  --accent-soft: #fff1a8;
+  --glyph: #01579b;
+  --on-accent: #ffffff;
+  --text: #3d4854;
+  --muted: #5d6876;
+  --border: #b3d7ec;
+  --success: #2e7d32;
+  --warn: #e65100;
+  --focus: #0277bd;
+  --shadow: 0 4px 16px rgba(2, 119, 189, 0.12);
+  --glow: 0 0 26px rgba(2, 136, 209, 0.3);
+  --accent-text: #01579b;
+  --success-text: #2e7d32;
+  --warn-text: #b23b00;
+  --font-display: var(--font-fredoka);
+  --font-body: var(--font-nunito);
+  color-scheme: light;
+}
+
 :root[data-theme="scholar"] {
   --bg: #f8fafc;
   --surface: #ffffff;
@@ -659,18 +685,36 @@ h1 { text-wrap: balance; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 4px;
 .site-footer .footer-disclaimer li { min-height: 0; }
 .site-footer .footer-legal { margin: 10px 0 0; text-align: center; font-size: 0.8rem; color: var(--muted); }
 
-/* ---- Header: links in the bar on wide screens, behind a menu button on phones ---- */
-.menu-toggle { display: none; }
-.site-menu { display: contents; }
+/* ---- Navigation, Sky pill bar: a pill of links on wide screens, a bottom bar with a More sheet on phones ---- */
+.site-header { gap: 16px; padding: 12px 20px; background: var(--surface); }
+.site-nav { gap: 6px; padding: 4px; border-radius: 999px; background: var(--surface-2); }
+.site-nav a { font-weight: 700; color: var(--muted); border-radius: 999px; padding: 8px 14px; }
+.site-nav a:hover { color: var(--text); background: transparent; }
+.site-nav a::after { display: none; }
+.site-nav a[aria-current="page"] { color: var(--accent-text); background: var(--surface); box-shadow: var(--shadow); }
+.bottom-nav, .more-sheet { display: none; }
 @media (max-width: 799px) {
-  .site-header { flex-wrap: wrap; padding: 10px 16px; }
-  .menu-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
-  .site-menu { display: none; width: 100%; flex-direction: column; gap: 10px; padding-top: 8px; }
-  .site-header.is-open .site-menu { display: flex; }
-  .site-nav { flex-direction: column; margin-right: 0; gap: 2px; }
-  .site-nav a { min-height: 48px; }
-  .site-tools { margin-left: 0; justify-content: space-between; }
-  .site-tools .btn.site-cta { flex: 1 1 auto; text-align: center; justify-content: center; }
+  .site-header { padding: 10px 16px; justify-content: space-between; }
+  .site-header .site-nav, .site-header .site-tools { display: none; }
+  main#main { padding-bottom: 96px; }
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); border-top: var(--border-w) solid var(--border); box-shadow: var(--shadow);
+  }
+  .bottom-link {
+    display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 56px; padding: 4px 2px;
+    border: 0; border-radius: 16px; background: transparent; color: var(--muted); font: inherit; font-size: 0.75rem; font-weight: 700; text-decoration: none; cursor: pointer;
+  }
+  .bottom-link[aria-current="page"] { color: var(--accent-text); background: var(--surface-2); }
+  .bottom-icon { font-size: 1.35rem; line-height: 1; }
+  .more-sheet {
+    display: grid; gap: 8px; position: fixed; left: 8px; right: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 31;
+    max-height: 70vh; overflow-y: auto; padding: 12px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); border: var(--border-w) solid var(--border);
+  }
+  .more-link { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border-radius: 14px; color: var(--text); font-weight: 700; text-decoration: none; background: var(--surface-2); }
+  .more-link[aria-current="page"] { color: var(--accent-text); background: var(--surface); outline: 2px solid var(--accent); }
+  .more-tools { display: flex; justify-content: center; padding-top: 4px; }
 }
 
 /* ---- Landing: fit the screen; the hero takes the height that is left ---- */
@@ -862,3 +906,38 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .speak-letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; }
 .speak-letters .speak-cell { min-height: 52px; padding: 4px; }
 .speak-letters .speak-cell .g { font-size: 1.35rem; }
+
+/* ---- Page layouts (Settings → Layout). html[data-layout] reshapes every page from shared classes. ---- */
+/* Focus: one column, larger type and cards, side panels stack under the content. */
+html[data-layout="focus"] .main { max-width: 760px; padding: 32px 20px 64px; }
+html[data-layout="focus"] .stack { gap: 24px; }
+html[data-layout="focus"] .card { padding: 24px; }
+html[data-layout="focus"] .lead { font-size: 1.1rem; }
+html[data-layout="focus"] .glyph-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
+html[data-layout="focus"] .word-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+html[data-layout="focus"] .alpha-layout,
+html[data-layout="focus"] .speak-layout,
+html[data-layout="focus"] .words-layout { grid-template-columns: minmax(0, 1fr); }
+html[data-layout="focus"] .alpha-detail,
+html[data-layout="focus"] .speak-studio,
+html[data-layout="focus"] .word-detail { position: static; grid-column: auto; grid-row: auto; }
+html[data-layout="focus"] .word-grid-wrap { grid-column: auto; grid-row: auto; }
+/* Compact: wider canvas, tighter gaps, smaller tiles so more fits on one screen. */
+html[data-layout="compact"] .main { max-width: 1280px; padding: 16px 12px 32px; }
+html[data-layout="compact"] .stack { gap: 10px; }
+html[data-layout="compact"] .card { padding: 12px; }
+html[data-layout="compact"] .page-head { gap: 2px; margin-bottom: 0; }
+html[data-layout="compact"] .glyph-grid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 6px; }
+html[data-layout="compact"] .glyph-cell { min-height: 56px; }
+html[data-layout="compact"] .word-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+html[data-layout="compact"] .word-card { min-height: 128px; padding: 10px 8px; }
+html[data-layout="compact"] .word-card-art { width: 64px; height: 64px; }
+html[data-layout="compact"] .word-card-tamil { font-size: 1.15rem; }
+
+/* ---- Settings hub: one large tile per section, showing the current choice ---- */
+.settings-hub { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.settings-tile { display: grid; gap: 6px; align-content: start; justify-items: start; text-align: left; min-height: 104px; padding: 16px; border-radius: var(--radius); border: var(--border-w) solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.settings-tile:hover { border-color: var(--accent); }
+.settings-tile strong { font-size: 1.1rem; }
+.settings-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.settings-head h1 { margin: 0; font-size: 1.4rem; }
