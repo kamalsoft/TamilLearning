@@ -16,7 +16,8 @@ describe("searchWords", () => {
     expect(ids(searchWords(DEMO_WORDS, { query: "மரம்", mode: "any" }))).toEqual(["maram"]);
   });
   it("applies category filter and returns all when query empty", () => {
-    expect(searchWords(DEMO_WORDS, { query: "", mode: "any", category: "Numbers" })).toHaveLength(2);
+    const numbers = DEMO_WORDS.filter((w) => w.category === "Numbers").length;
+    expect(searchWords(DEMO_WORDS, { query: "", mode: "any", category: "Numbers" })).toHaveLength(numbers);
     expect(searchWords(DEMO_WORDS, { query: "", mode: "any", category: "All" })).toHaveLength(DEMO_WORDS.length);
   });
 });

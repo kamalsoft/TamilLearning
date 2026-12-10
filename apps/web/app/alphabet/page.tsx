@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { ALPHABET, CONSONANTS, CONSONANT_GROUPS, KIND_LABELS, VOWEL_SIGNS, VOWELS, type ConsonantGroup, type Letter } from "@/lib/tamil/alphabet";
 import { splitSyllables } from "@/lib/tamil/syllables";
 import { DEMO_WORDS } from "@/lib/vocab/seed";
@@ -27,13 +27,11 @@ export default function AlphabetChart() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Letter | null>(null);
   const [tab, setTab] = useState<TabId>("vowels");
-  const detailRef = useRef<HTMLElement | null>(null);
 
-  // On phones the detail sits above the chart, so scroll it into view when a letter is tapped lower down.
+  // No auto-scroll: moving the page under the finger is what made the layout jump.
   const pick = (l: Letter) => {
     setSelected(l);
     speakTamil(l.glyph);
-    requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
   const searchHits = useMemo(() => {
@@ -70,46 +68,43 @@ export default function AlphabetChart() {
       </PageHeader>
 
       <div className="alpha-layout">
-        <section ref={detailRef} className="card alpha-detail" aria-live="polite" aria-label="Selected letter">
-          {!selected && <p className="muted" style={{ margin: 0 }}>Tap a letter to hear it and see its parts here.</p>}
-          {selected && (
-            <>
-              <div className="alpha-ref-row">
-                <p className="alpha-ref-glyph tamil" aria-hidden="true">{selected.glyph}</p>
-                <div className="alpha-ref-meta">
-                  <h2>{selected.kind === "uyir" ? `${selected.length} vowel` : KIND_LABELS[selected.kind].english}</h2>
-                  {selected.group && <p className="muted" style={{ margin: 0 }}><span className="tamil">{selected.group}</span></p>}
-                  {selected.kind === "uyirmei" && selected.base !== undefined && selected.sign !== undefined && (
-                    <div className="breakdown alpha-breakdown" aria-label="Letter parts">
-                      <span className="part tamil" aria-label={`consonant ${selected.base}`}>{selected.base}</span>
-                      <span className="op" aria-hidden="true">+</span>
-                      <span className="part tamil" aria-label={selected.sign ? "vowel sign" : "no vowel sign"}>{selected.sign || "—"}</span>
-                      <span className="op" aria-hidden="true">=</span>
-                      <span className="part tamil" aria-label={`letter ${selected.glyph}`}>{selected.glyph}</span>
-                    </div>
-                  )}
-                  <button type="button" className="btn primary" onClick={() => speakTamil(selected.glyph)}>Hear letter</button>
-                </div>
+        {/* Same rows whether or not a letter is picked, so the chart below never moves. */}
+        <section className="card alpha-detail" aria-live="polite" aria-label="Selected letter">
+          <div className="alpha-ref-row">
+            <p className="alpha-ref-glyph tamil" aria-hidden="true">{selected ? selected.glyph : "·"}</p>
+            <div className="alpha-ref-meta">
+              <h2>{selected ? (selected.kind === "uyir" ? `${selected.length} vowel` : KIND_LABELS[selected.kind].english) : "Pick a letter"}</h2>
+              <p className="muted alpha-ref-sub">{selected?.group ? <span className="tamil">{selected.group}</span> : " "}</p>
+              <div className="breakdown alpha-breakdown" aria-label={selected?.kind === "uyirmei" ? "Letter parts" : undefined}>
+                {selected?.kind === "uyirmei" && selected.base !== undefined && selected.sign !== undefined && (
+                  <>
+                    <span className="part tamil" aria-label={`consonant ${selected.base}`}>{selected.base}</span>
+                    <span className="op" aria-hidden="true">+</span>
+                    <span className="part tamil" aria-label={selected.sign ? "vowel sign" : "no vowel sign"}>{selected.sign || "—"}</span>
+                    <span className="op" aria-hidden="true">=</span>
+                    <span className="part tamil" aria-label={`letter ${selected.glyph}`}>{selected.glyph}</span>
+                  </>
+                )}
               </div>
-              {examples.length > 0 && (
-                <details className="alpha-fold">
-                  <summary>Words with this letter <span className="badge demo">Demo · unreviewed</span></summary>
-                  <ul className="alpha-examples">
-                    {examples.map((w) => (
-                      <li key={w.id}>
-                        <span className="tamil">{w.tamil}</span>{" "}
-                        <span className="muted tamil">{splitSyllables(w.tamil).join(" · ")}</span> — {w.meaning}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-              <details className="alpha-fold">
-                <summary>Trace it</summary>
-                <TracePad glyph={selected.glyph} />
-              </details>
-            </>
-          )}
+              <button type="button" className="btn primary" disabled={!selected} onClick={() => selected && speakTamil(selected.glyph)}>Hear letter</button>
+            </div>
+          </div>
+          <details className="alpha-fold">
+            <summary>Words with this letter <span className="badge demo">Demo · unreviewed</span></summary>
+            {selected && examples.length === 0 && <p className="muted alpha-examples">No demo words for this letter yet.</p>}
+            <ul className="alpha-examples">
+              {examples.map((w) => (
+                <li key={w.id}>
+                  <span className="tamil">{w.tamil}</span>{" "}
+                  <span className="muted tamil">{splitSyllables(w.tamil).join(" · ")}</span> — {w.meaning}
+                </li>
+              ))}
+            </ul>
+          </details>
+          <details className="alpha-fold">
+            <summary>Trace it</summary>
+            {selected && <TracePad key={selected.id} glyph={selected.glyph} />}
+          </details>
         </section>
 
         <div className="alpha-chart stack">
